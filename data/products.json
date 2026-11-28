@@ -4,14 +4,28 @@
     "name": "HORSE",
     "category": "tshirt",
     "subcategory": "relaxed",
-    "image": "images/tshir.jpeg",
+    "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
     "images": [
-      "images/tshir.jpeg",
-      "images/tshirt1.jpeg",
-      "images/HORSEGREYRLXTSHIRT1.jpeg",
-      "images/HORSEGREYRLXTSHIRT2.jpeg",
-      "images/HORSEGREYRLXTSHIRT3.jpeg",
-      "images/HORSEGREYRLXTSHIRT4.jpeg"
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT4.jpeg"
     ],
     "price": 1179,
     "originalPrice": 1379,
@@ -24,8 +38,8 @@
     ],
     "colors": [
       "RED",
-      "CREAM",
-      "NAVY BLUE",
+      "OFFWHITE",
+      "DARK GREEN",
       "BLACK",
       "BROWN"
     ],
@@ -45,9 +59,12 @@
       {
         "id": "colour-1",
         "name": "RED",
-        "image": "images/tshir.jpeg",
+        "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
-          "images/tshir.jpeg"
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -60,10 +77,13 @@
       },
       {
         "id": "colour-2",
-        "name": "CREAM",
-        "image": "images/tshirt1.jpeg",
+        "name": "OFFWHITE",
+        "image": "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
-          "images/tshirt1.jpeg"
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -76,10 +96,13 @@
       },
       {
         "id": "colour-3",
-        "name": "NAVY BLUE",
-        "image": "images/tshirt1.jpeg",
+        "name": "DARK GREEN",
+        "image": "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
-          "images/tshirt1.jpeg"
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -93,12 +116,12 @@
       {
         "id": "colour-4",
         "name": "BLACK",
-        "image": "images/HORSEGREYRLXTSHIRT1.jpeg",
+        "image": "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
-          "images/HORSEGREYRLXTSHIRT1.jpeg",
-          "images/HORSEGREYRLXTSHIRT2.jpeg",
-          "images/HORSEGREYRLXTSHIRT3.jpeg",
-          "images/HORSEGREYRLXTSHIRT4.jpeg"
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -112,9 +135,12 @@
       {
         "id": "colour-5",
         "name": "BROWN",
-        "image": "images/HORSEGREYRLXTSHIRT1.jpeg",
+        "image": "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
-          "images/HORSEGREYRLXTSHIRT1.jpeg"
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -126,7 +152,7 @@
         "stock": 2
       }
     ],
-    "campaignImage": "images/tshir.jpeg",
+    "campaignImage": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
     "inventorySchemaVersion": 1
   },
   {
@@ -361,9 +387,28 @@
     "name": "TOKYO",
     "category": "tshirt",
     "subcategory": "relaxed",
-    "image": "images/tshirt6.jpeg",
+    "image": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
     "images": [
-      "images/tshirt6.jpeg"
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
     ],
     "price": 879,
     "originalPrice": 1479,
@@ -396,9 +441,12 @@
       {
         "id": "colour-1",
         "name": "BLACK",
-        "image": "images/tshirt6.jpeg",
+        "image": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
         "images": [
-          "images/tshirt6.jpeg"
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -412,9 +460,12 @@
       {
         "id": "colour-2",
         "name": "CREAM",
-        "image": "images/tshirt6.jpeg",
+        "image": "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
         "images": [
-          "images/tshirt6.jpeg"
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -428,9 +479,12 @@
       {
         "id": "colour-3",
         "name": "CHOCKLETE CREAM",
-        "image": "images/tshirt6.jpeg",
+        "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
         "images": [
-          "images/tshirt6.jpeg"
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -444,9 +498,12 @@
       {
         "id": "colour-4",
         "name": "RED",
-        "image": "images/tshirt6.jpeg",
+        "image": "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
         "images": [
-          "images/tshirt6.jpeg"
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -460,9 +517,12 @@
       {
         "id": "colour-5",
         "name": "DARK GREY",
-        "image": "images/tshirt6.jpeg",
+        "image": "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
         "images": [
-          "images/tshirt6.jpeg"
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -474,7 +534,7 @@
         "stock": 1
       }
     ],
-    "campaignImage": "images/tshirt6.jpeg",
+    "campaignImage": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
     "inventorySchemaVersion": 1
   },
   {
@@ -3703,9 +3763,12 @@
     "name": "ZIPPER",
     "category": "winter-wear",
     "subcategory": "hoodies",
-    "image": "images/hoodie1.jpeg",
+    "image": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
     "images": [
-      "images/hoodie1.jpeg"
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE2.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE3.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE4.jpeg"
     ],
     "price": 1879,
     "originalPrice": 2179,
@@ -3736,9 +3799,12 @@
       {
         "id": "colour-1",
         "name": "DARK GREY",
-        "image": "images/hoodie1.jpeg",
+        "image": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
         "images": [
-          "images/hoodie1.jpeg"
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE2.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE3.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -3750,7 +3816,7 @@
         "stock": 3
       }
     ],
-    "campaignImage": "images/hoodie1.jpeg",
+    "campaignImage": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
     "inventorySchemaVersion": 1
   },
   {
@@ -4545,9 +4611,20 @@
     "name": "JACKET",
     "category": "winter-wear",
     "subcategory": "jackets",
-    "image": "images/jacket1.jpeg",
+    "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
     "images": [
-      "images/jacket1.jpeg"
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET4.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET4.jpeg"
     ],
     "price": 2799,
     "originalPrice": 3279,
@@ -4559,8 +4636,8 @@
       "XXL"
     ],
     "colors": [
-      "BROWN",
-      "LIGHT GREY",
+      "CHOCKLETE BROWN",
+      "OFF WHITE",
       "BLACK"
     ],
     "stock": 12,
@@ -4578,10 +4655,13 @@
     "colorVariants": [
       {
         "id": "colour-1",
-        "name": "BROWN",
-        "image": "images/jacket1.jpeg",
+        "name": "CHOCKLETE BROWN",
+        "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
         "images": [
-          "images/jacket1.jpeg"
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -4594,10 +4674,13 @@
       },
       {
         "id": "colour-2",
-        "name": "LIGHT GREY",
-        "image": "images/jacket1.jpeg",
+        "name": "OFF WHITE",
+        "image": "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
         "images": [
-          "images/jacket1.jpeg"
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -4611,9 +4694,12 @@
       {
         "id": "colour-3",
         "name": "BLACK",
-        "image": "images/jacket1.jpeg",
+        "image": "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
         "images": [
-          "images/jacket1.jpeg"
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET4.jpeg"
         ],
         "stockBySize": {
           "S": 0,
@@ -4625,7 +4711,7 @@
         "stock": 4
       }
     ],
-    "campaignImage": "images/jacket1.jpeg",
+    "campaignImage": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
     "inventorySchemaVersion": 1
   },
   {
