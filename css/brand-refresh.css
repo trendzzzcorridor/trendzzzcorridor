@@ -10,7 +10,7 @@ body{background:var(--paper);color:var(--ink);}
 .desktop-navigation{border-color:#494b50;}
 .desktop-navigation a:hover,.desktop-navigation a[aria-current=page]{color:#fff;}
 .new-dot{background:#c9ccd1;}
-.brand-name,.footer-brand{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;letter-spacing:-.025em;}
+.brand-name,.footer-brand{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:normal;letter-spacing:-.025em;}
 .brand-name{font-size:clamp(20px,2.6vw,36px);white-space:nowrap;text-transform:none;}
 .footer-brand{font-size:clamp(28px,3vw,38px);}
 .catalogue-sidebar{background:#f4f4f2;color:#27292d;}
@@ -200,3 +200,33 @@ a.account-text-link:hover,.collection-quick-nav a:hover{color:#505764;letter-spa
 .sku-quantity-feedback{font-size:.8rem;color:var(--muted)}
 .sku-quantity-editor>.button{justify-self:start}
 .sku-quantity-editor>.button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Unified type, subtle image corners and overlay hero navigation. */
+:root{--display-font:var(--body-font)}
+body *:not(svg):not(svg *){font-family:var(--body-font)!important;font-style:normal!important}
+body .brand-name,body .footer-brand{font-family:Georgia,'Times New Roman',serif!important;font-style:normal!important}
+.latest-link{border-bottom:0!important;text-decoration:none!important}
+.product-card-image,.catalogue-tile-image{border-radius:8px;overflow:hidden}
+.product-slider .slider-images,.product-slider .slider-image-link{touch-action:pan-y pinch-zoom}
+.hero-edge-controls{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hero-edge,.hero-motion{position:absolute;pointer-events:auto;border:0;color:#fff;background:rgba(20,20,20,.30);padding:0;display:grid;place-items:center;transition:opacity .2s ease}
+.hero-edge{top:50%;transform:translateY(-50%);width:32px;height:64px;font-size:28px;line-height:1;opacity:0}
+.hero-edge-prev{left:0;border-radius:0 4px 4px 0}
+.hero-edge-next{right:0;border-radius:4px 0 0 4px}
+@media(hover:hover) and (pointer:fine){
+  .product-slider:hover .hero-edge,.product-slider:focus-within .hero-edge{opacity:1}
+}
+.hero-edge:focus-visible{opacity:1;outline-offset:-3px}
+.hero-motion{right:9px;bottom:9px;width:28px;height:28px;border-radius:4px;font-size:12px;opacity:.75}
+.hero-motion:hover,.hero-motion:focus-visible{opacity:1}
+@media(hover:none),(pointer:coarse){.hero-edge{display:none}}
+/* Independent slide layers preserve the existing scroll zoom and badges. */
+.product-card-image.sync-photo-frame{isolation:isolate}
+.sync-photo-layer{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.sync-photo-layer.sync-photo-incoming{z-index:1}
+.sync-photo-frame .product-badge{z-index:2}
+.sync-photo-layer img{width:100%;height:100%;display:block}
+.sync-motion-toolbar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.sync-motion-toggle{border:0;background:transparent;color:var(--muted);font-size:.72rem;padding:6px 0;cursor:pointer}
+.sync-motion-toggle:focus-visible{outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-edge,.hero-motion,.slider-image-link{transition:none!important}}

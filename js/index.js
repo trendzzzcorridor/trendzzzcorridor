@@ -1,6 +1,7 @@
 import { getProducts, getDisplaySettings, displayProducts, categoryConfig, isNewArrival, shuffle, productCard, escapeHTML, imageURL, setupImages, renderError } from './common.js';
 import { createSlider } from './slider.js';
 import { createFilters } from './filters.js';
+import { startSynchronizedCards } from './synchronized-cards.js';
 
 // ==================== BALANCED NEW ARRIVALS START ====================
 export function balancedArrivals(products, count = 16) {
@@ -48,7 +49,6 @@ async function initializeHome() {
     createSlider(document.querySelector('#home-slider'),hero.length?hero:cards.slice(0,settings.HOME_HERO_TOTAL),{home:true});
     const strip=document.querySelector('.collection-strip');
     strip.querySelectorAll('a').forEach(a=>{const entry=Object.entries(categoryConfig).find(([,c])=>a.getAttribute('href')===c.page);if(entry&&!products.some(p=>p.category===entry[0]))a.remove();});
-    strip.querySelectorAll('a>span:first-child').forEach((span,i)=>span.textContent=String(i+1).padStart(2,'0'));
     strip.style.setProperty('--tc-collection-count',String(Math.max(1,strip.children.length)));
     strip.style.setProperty('--tc-mobile-collection-count',String(Math.max(1,Math.min(2,strip.children.length))));
     strip.hidden=!strip.children.length;
@@ -66,6 +66,7 @@ async function initializeHome() {
       setupImages(document.querySelector('#new-arrivals'));
     } });
     renderCatalogue(products,settings); setupImages();
+    startSynchronizedCards(document.querySelector('#main-content'),document.querySelector('#arrival-filters'));
   } catch (error) {
     ['home-slider', 'new-arrivals', 'catalogue-grid'].forEach(id => renderError(document.getElementById(id), error.message));
   }

@@ -1,6 +1,7 @@
 import { getProducts, getDisplaySettings, displayProducts, categoryConfig, escapeHTML, shuffle, productCard, setupImages, renderError } from './common.js';
 import { createSlider } from './slider.js';
 import { createFilters } from './filters.js';
+import { startSynchronizedCards } from './synchronized-cards.js';
 
 // ==================== CATEGORY AND DISCOVERY LISTINGS START ====================
 const category = document.body.dataset.category || '';
@@ -72,6 +73,7 @@ async function initializeProducts() {
     }
     featuredOrder = new Map(shuffle(products.filter(product => product.tags.includes('product-image'))).map((product, index) => [product.id, index]));
     createFilters(document.querySelector('#collection-filters'), products, { category, onChange: renderCollections });
+    startSynchronizedCards(collection,document.querySelector('#collection-filters'));
     scrollToRequestedSection();
   } catch (error) {
     renderError(collection, error.message);

@@ -12,10 +12,11 @@ export function createSlider(container, products, { home = false } = {}) {
   let timer;
   let manuallyPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hoverPaused = false;
+  let touchPaused=false;
   let focusPaused = false;
   container.setAttribute('aria-roledescription', 'carousel');
   container.setAttribute('aria-label', home ? 'The everyday edit' : 'Featured collection');
-  container.innerHTML = `<div class="slider-images">${slides.map((product, slideIndex) => `<a class="slider-image-link ${slideIndex === 0 ? 'active' : ''}" data-slide="${slideIndex}" href="${productURL(product)}" aria-label="Discover ${escapeHTML(product.name)}" tabindex="${slideIndex === 0 ? '0' : '-1'}" aria-hidden="${slideIndex !== 0}"><img src="${escapeHTML(imageURL(product.campaignImage || product.image))}" alt="${escapeHTML(product.name)}" ${slideIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="1600"></a>`).join('')}</div><div class="slider-controls"><span class="slider-number" aria-hidden="true">01 / ${String(slides.length).padStart(2, '0')}</span><div class="slider-dots">${slides.map((product, slideIndex) => `<button type="button" class="slider-dot ${slideIndex === 0 ? 'active' : ''}" aria-label="Show slide ${slideIndex + 1}: ${escapeHTML(product.name)}" aria-pressed="${slideIndex === 0}" data-go="${slideIndex}"></button>`).join('')}</div><div class="slider-arrows"><button type="button" data-previous aria-label="Previous slide">←</button><button type="button" data-pause aria-label="${manuallyPaused ? 'Play' : 'Pause'} slideshow">${manuallyPaused ? '▷' : 'Ⅱ'}</button><button type="button" data-next aria-label="Next slide">→</button></div></div><span class="sr-only slider-announcement" aria-live="polite"></span>`;
+  container.innerHTML = `<div class="slider-images">${slides.map((product, slideIndex) => `<a class="slider-image-link ${slideIndex === 0 ? 'active' : ''}" data-slide="${slideIndex}" href="${productURL(product)}" aria-label="Discover ${escapeHTML(product.name)}" tabindex="${slideIndex === 0 ? '0' : '-1'}" aria-hidden="${slideIndex !== 0}"><img src="${escapeHTML(imageURL(product.campaignImage || product.image))}" alt="${escapeHTML(product.name)}" ${slideIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="1600"></a>`).join('')}</div><div class="hero-edge-controls"><button type="button" class="hero-edge hero-edge-prev" data-previous aria-label="Previous slide" ${slides.length<2?'hidden':''}>‹</button><button type="button" class="hero-edge hero-edge-next" data-next aria-label="Next slide" ${slides.length<2?'hidden':''}>›</button><button type="button" class="hero-motion" data-pause aria-label="${manuallyPaused?'Play':'Pause'} slideshow" ${slides.length<2?'hidden':''}>${manuallyPaused?'▷':'Ⅱ'}</button></div><span class="sr-only slider-announcement" aria-live="polite"></span>`;
   const pauseButton = container.querySelector('[data-pause]');
   function showSlide(nextIndex, announce = false) {
     index = (nextIndex + slides.length) % slides.length;
@@ -24,28 +25,46 @@ export function createSlider(container, products, { home = false } = {}) {
       slide.classList.toggle('active', active); slide.setAttribute('aria-hidden', String(!active)); slide.tabIndex = active ? 0 : -1;
       if (active) slide.querySelector('img').loading = 'eager';
     });
-    container.querySelectorAll('[data-go]').forEach((dot, slideIndex) => { dot.classList.toggle('active', slideIndex === index); dot.setAttribute('aria-pressed', String(slideIndex === index)); });
-    container.querySelector('.slider-number').textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     const heroLink = document.querySelector('[data-hero-product-link]');
     if (home && heroLink) heroLink.href = productURL(slides[index]);
     if (announce) container.querySelector('.slider-announcement').textContent = `Slide ${index + 1} of ${slides.length}: ${slides[index].name}`;
   }
   function schedule() {
     clearInterval(timer);
-    if (!manuallyPaused && !hoverPaused && !focusPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), 3000);
+    if (!manuallyPaused && !hoverPaused && !focusPaused && !touchPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), 3000);
   }
   container.querySelector('[data-next]').addEventListener('click', () => { showSlide(index + 1, true); schedule(); });
   container.querySelector('[data-previous]').addEventListener('click', () => { showSlide(index - 1, true); schedule(); });
-  container.querySelectorAll('[data-go]').forEach(dot => dot.addEventListener('click', () => { showSlide(Number(dot.dataset.go), true); schedule(); }));
   pauseButton.addEventListener('click', () => { manuallyPaused = !manuallyPaused; pauseButton.textContent = manuallyPaused ? '▷' : 'Ⅱ'; pauseButton.setAttribute('aria-label', `${manuallyPaused ? 'Play' : 'Pause'} slideshow`); schedule(); });
-  container.addEventListener('mouseenter', () => { hoverPaused = true; schedule(); });
+  container.addEventListener('mouseenter', () => { if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){hoverPaused = true; schedule();} });
   container.addEventListener('mouseleave', () => { hoverPaused = false; schedule(); });
   container.addEventListener('focusin', () => { focusPaused = true; schedule(); });
   container.addEventListener('focusout', event => { if (!container.contains(event.relatedTarget)) { focusPaused = false; schedule(); } });
   document.addEventListener('visibilitychange', schedule);
-  let touchStart;
-  container.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].screenX; }, { passive: true });
-  container.addEventListener('touchend', event => { const distance = event.changedTouches[0].screenX - touchStart; if (Math.abs(distance) > 60) { showSlide(index + (distance < 0 ? 1 : -1), true); schedule(); } }, { passive: true });
+  const surface=container.querySelector('.slider-images');
+  let touchStart=null,swipedAt=-Infinity;
+  const endTouch=()=>{touchStart=null;touchPaused=false;schedule();};
+  surface.addEventListener('touchstart',event=>{
+    if(event.touches.length!==1){endTouch();return;}
+    const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY,id:t.identifier};touchPaused=true;clearInterval(timer);
+  },{passive:true});
+  surface.addEventListener('touchend',event=>{
+    if(!touchStart)return;
+    const t=[...event.changedTouches].find(t=>t.identifier===touchStart.id);if(!t)return;
+    const dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+    if(slides.length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
+      swipedAt=performance.now();if(event.cancelable)event.preventDefault();showSlide(index+(dx<0?1:-1),true);
+    }
+    endTouch();
+  },{passive:false});
+  surface.addEventListener('touchcancel',endTouch,{passive:true});
+  surface.addEventListener('click',event=>{if(performance.now()-swipedAt<600){event.preventDefault();event.stopImmediatePropagation();}},true);
+  container.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showSlide(index+(event.key==='ArrowLeft'?-1:1),true);schedule();}
+  });
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',event=>{
+    if(event.matches){manuallyPaused=true;pauseButton.textContent='▷';pauseButton.setAttribute('aria-label','Play slideshow');}schedule();
+  });
   setupImages(container); showSlide(0); schedule();
 }
 // ==================== REUSABLE PRODUCT SLIDER END ====================

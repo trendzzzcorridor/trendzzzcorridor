@@ -70,12 +70,22 @@ export function shuffle(items) {
 export function imageURL(value) {
   return typeof value === 'string' && /^images\/[a-z0-9/_-]+\.(jpeg|jpg|png|webp|svg)$/i.test(value) ? value : '';
 }
+// Rotate only within the colour represented by this card.
+export function cardPhotoGallery(product) {
+  const primary=imageURL(product.image);
+  const variants=Array.isArray(product.colorVariants)?product.colorVariants:[];
+  const matches=product.selectedVariantId?variants.filter(v=>v.id===product.selectedVariantId):variants.filter(v=>v.image===product.image);
+  if(matches.length!==1)return primary?[primary]:[];
+  const v=matches[0];
+  if(!primary||imageURL(v.image)!==primary)return primary?[primary]:[];
+  return [...new Set([primary,...(Array.isArray(v.images)?v.images:[])].map(imageURL).filter(Boolean))];
+}
 export function productCard(product) {
   const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
   const subcategory = categoryConfig[product.category]?.subcategories.find(sub => sub.id === product.subcategory)?.label || '';
   return `<article class="product-card" data-product-id="${escapeHTML(product.id)}">
     <a class="product-card-link" href="${productURL(product)}">
-      <div class="product-card-image"><img src="${escapeHTML(imageURL(product.image))}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" width="1200" height="1600">
+      <div class="product-card-image" data-photo-gallery="${escapeHTML(JSON.stringify(cardPhotoGallery(product)))}"><img src="${escapeHTML(imageURL(product.image))}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" width="1200" height="1600">
         ${product.availability === 'COMING_SOON' ? '<span class="product-badge">Coming soon</span>' : product.availability === 'UNAVAILABLE' ? '<span class="product-badge">Availability unavailable</span>' : (product.availability === 'SOLD_OUT' || product.stock === 0) ? '<span class="product-badge">Sold out</span>' : isNewArrival(product) ? '<span class="product-badge">New</span>' : ''}
       </div>
       <div class="product-card-meta"><span>${escapeHTML(subcategory)} / ${escapeHTML(categoryConfig[product.category]?.label)}</span><span class="product-color-count">${product.colors.length ? `${product.colors.length} colour${product.colors.length > 1 ? 's' : ''}` : ''}</span></div>
