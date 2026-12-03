@@ -1,5 +1,5 @@
 import { requireCustomer } from './auth-gate.js';
-import { getProducts, formatPrice, escapeHTML, productCard, setupImages, renderError, addToCart, getCartQuantity, showToast, categoryConfig, imageURL, variantFor, skuQuantity, availabilityFor, displayProducts } from './common.js';
+import { getProducts, formatPrice, escapeHTML, productCard, setupImages, renderError, addToCart, getCartQuantity, showToast, categoryConfig, imageURL, variantFor, skuQuantity, availabilityFor, displayProducts, pricingFor } from './common.js';
 
 // ==================== PRODUCT DETAILS SETUP START ====================
 const detailContainer = document.querySelector('#product-detail');
@@ -18,6 +18,11 @@ function showUnavailable() {
   detailContainer.innerHTML = `<div class="pd-unavailable"><p class="pd-eyebrow">A LITTLE DETOUR</p><h1>Product not found.</h1><p>This piece may have moved, or the link may be incomplete. Discover something else in the collection.</p><a class="pd-primary" href="product.html">Explore the collection</a></div>`;
 }
 
+function priceMarkup(product,choice){
+  const p=pricingFor(product,choice);
+  if(!p)return '<span>Price unavailable</span>';
+  return `<span>${formatPrice(p.price)}</span>${p.originalPrice?`<del>${formatPrice(p.originalPrice)}</del>`:''}${p.discountPercent>0?`<span class="pd-discount">${p.discountPercent}% OFF</span>`:''}`;
+}
 function renderProduct(product) {
   const category = categoryConfig[product.category];
   const subcategory = category?.subcategories.find(item => item.id === product.subcategory);
@@ -61,7 +66,6 @@ function renderProduct(product) {
     selectImage(0);
     startSlideshow();
   };
-  const discount = product.originalPrice > product.price ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
   document.title = `${product.name} — Trendzzz Corridor`;
   document.querySelector('meta[name="description"]').content = product.description || `Discover ${product.name} at Trendzzz Corridor.`;
 
@@ -75,7 +79,7 @@ function renderProduct(product) {
       <section class="pd-info" aria-labelledby="product-name">
         <p class="pd-eyebrow">${escapeHTML(category?.label || product.category)} / ${escapeHTML(subcategory?.label || product.subcategory)}</p>
         <h1 id="product-name">${escapeHTML(product.name)}</h1>
-        <div class="pd-price-row"><span>${formatPrice(product.price)}</span>${discount ? `<del>${formatPrice(product.originalPrice)}</del><span class="pd-discount">${discount}% OFF</span>` : ''}</div>
+        <div class="pd-price-row" aria-live="polite">${priceMarkup(product,firstColor)}</div>
         <p class="pd-tax-note">Sample catalogue price · INR</p>
         <p class="pd-short-description">${escapeHTML(product.description)}</p>
         <p class="pd-stock ${product.stock ? '' : 'is-out'}">${product.availability === 'COMING_SOON' ? 'Coming soon' : product.availability === 'UNAVAILABLE' ? 'Availability temporarily unavailable' : product.availability === 'SOLD_OUT' ? 'Sold out' : product.stock ? `In stock · ${product.stock} available across all options` : 'Currently out of stock'}</p>
@@ -114,6 +118,7 @@ function refreshPurchaseLimits() {
   if (!quantityInput) return;
   const color=detailContainer.querySelector('input[name="color"]:checked')?.value;
   const variant=variantFor(currentProduct,color);
+  detailContainer.querySelector('.pd-price-row').innerHTML=priceMarkup(currentProduct,color);
   detailContainer.querySelectorAll('input[name="size"]').forEach(input=>{
     const state=availabilityFor(currentProduct,color,input.value);
     const count=skuQuantity(currentProduct,color,input.value);
@@ -177,7 +182,14 @@ function bindPurchaseForm(product) {
       const selected=variantFor(product,String(values.get('color')||''));
       const latestVariant=variantFor(latest,selected?.id);
       if(!latest||!latestVariant||latestVariant.name!==selected.name)throw Error('The collection has changed. Refresh before adding this item.');
+      const previousPricing=pricingFor(currentProduct,selected.id);
+      const nextPricing=pricingFor(latest,latestVariant.id);
       currentProduct=latest;
+      if(!nextPricing||previousPricing?.price!==nextPricing.price||previousPricing?.originalPrice!==nextPricing.originalPrice||previousPricing?.discountPercent!==nextPricing.discountPercent){
+        refreshPurchaseLimits();
+        feedback.textContent='The price has changed. Review the updated price and select Add to bag again.';
+        return;
+      }
       const saved=addToCart(latest,String(values.get('size')||''),latestVariant.id,quantity);
       if (!saved) {
         refreshPurchaseLimits();

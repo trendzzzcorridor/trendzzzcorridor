@@ -74,7 +74,10 @@
           "XL": 0,
           "XXL": 0
         },
-        "stock": 2
+        "stock": 2,
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10
       },
       {
         "id": "colour-2",
@@ -93,7 +96,10 @@
           "XL": 0,
           "XXL": 0
         },
-        "stock": 2
+        "stock": 2,
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10
       },
       {
         "id": "colour-3",
@@ -112,7 +118,10 @@
           "XL": 0,
           "XXL": 0
         },
-        "stock": 2
+        "stock": 2,
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10
       },
       {
         "id": "colour-4",
@@ -131,7 +140,10 @@
           "XL": 0,
           "XXL": 0
         },
-        "stock": 4
+        "stock": 4,
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10
       },
       {
         "id": "colour-5",
@@ -150,11 +162,16 @@
           "XL": 0,
           "XXL": 0
         },
-        "stock": 2
+        "stock": 2,
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10
       }
     ],
     "campaignImage": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt2",
@@ -457,7 +474,10 @@
           "XL": 2,
           "XXL": 0
         },
-        "stock": 2
+        "stock": 2,
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10
       },
       {
         "id": "colour-2",
@@ -476,7 +496,10 @@
           "XL": 1,
           "XXL": 0
         },
-        "stock": 1
+        "stock": 1,
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10
       },
       {
         "id": "colour-3",
@@ -495,7 +518,10 @@
           "XL": 1,
           "XXL": 0
         },
-        "stock": 1
+        "stock": 1,
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10
       },
       {
         "id": "colour-4",
@@ -514,7 +540,10 @@
           "XL": 1,
           "XXL": 0
         },
-        "stock": 1
+        "stock": 1,
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10
       },
       {
         "id": "colour-5",
@@ -533,11 +562,16 @@
           "XL": 1,
           "XXL": 0
         },
-        "stock": 1
+        "stock": 1,
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10
       }
     ],
     "campaignImage": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt7",
@@ -1094,11 +1128,16 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 8
+        "stock": 8,
+        "price": 589,
+        "originalPrice": 659,
+        "discountPercent": 10
       }
     ],
     "campaignImage": "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt17",
@@ -1160,7 +1199,10 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 12
+        "stock": 12,
+        "price": 599,
+        "originalPrice": 689,
+        "discountPercent": 13
       },
       {
         "id": "colour-2",
@@ -1179,11 +1221,16 @@
           "XL": 1,
           "XXL": 2
         },
-        "stock": 9
+        "stock": 9,
+        "price": 599,
+        "originalPrice": 689,
+        "discountPercent": 13
       }
     ],
     "campaignImage": "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 13
   },
   {
     "id": "tshirt18",
@@ -1244,7 +1291,10 @@
           "XL": 1,
           "XXL": 3
         },
-        "stock": 7
+        "stock": 7,
+        "price": 619,
+        "originalPrice": 699,
+        "discountPercent": 11
       },
       {
         "id": "colour-2",
@@ -1263,11 +1313,16 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 7
+        "stock": 7,
+        "price": 619,
+        "originalPrice": 699,
+        "discountPercent": 11
       }
     ],
     "campaignImage": "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 11
   },
   {
     "id": "tshirt19",
@@ -1332,7 +1387,10 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 10
+        "stock": 10,
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8
       },
       {
         "id": "colour-2",
@@ -1351,7 +1409,10 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 13
+        "stock": 13,
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8
       },
       {
         "id": "colour-3",
@@ -1370,11 +1431,16 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 10
+        "stock": 10,
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8
       }
     ],
     "campaignImage": "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 8
   },
   {
     "id": "tshirt20",
@@ -1439,7 +1505,10 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 8
+        "stock": 8,
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11
       },
       {
         "id": "colour-2",
@@ -1458,7 +1527,10 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 13
+        "stock": 13,
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11
       },
       {
         "id": "colour-3",
@@ -1477,11 +1549,16 @@
           "XL": 1,
           "XXL": 2
         },
-        "stock": 11
+        "stock": 11,
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11
       }
     ],
     "campaignImage": "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 11
   },
   {
     "id": "tshirt21",
@@ -1541,7 +1618,10 @@
           "XL": 1,
           "XXL": 3
         },
-        "stock": 7
+        "stock": 7,
+        "price": 599,
+        "originalPrice": 669,
+        "discountPercent": 10
       },
       {
         "id": "colour-2",
@@ -1560,11 +1640,16 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 7
+        "stock": 7,
+        "price": 599,
+        "originalPrice": 669,
+        "discountPercent": 10
       }
     ],
     "campaignImage": "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt22",
@@ -1628,7 +1713,10 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 12
+        "stock": 12,
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7
       },
       {
         "id": "colour-2",
@@ -1647,7 +1735,10 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 14
+        "stock": 14,
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7
       },
       {
         "id": "colour-3",
@@ -1666,11 +1757,16 @@
           "XL": 1,
           "XXL": 2
         },
-        "stock": 9
+        "stock": 9,
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7
       }
     ],
     "campaignImage": "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 7
   },
   {
     "id": "tshirt23",
@@ -1739,7 +1835,10 @@
           "XL": 1,
           "XXL": 3
         },
-        "stock": 7
+        "stock": 7,
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7
       },
       {
         "id": "colour-2",
@@ -1758,7 +1857,10 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 9
+        "stock": 9,
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7
       },
       {
         "id": "colour-3",
@@ -1777,7 +1879,10 @@
           "XL": 3,
           "XXL": 2
         },
-        "stock": 9
+        "stock": 9,
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7
       },
       {
         "id": "colour-4",
@@ -1796,11 +1901,16 @@
           "XL": 2,
           "XXL": 3
         },
-        "stock": 14
+        "stock": 14,
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7
       }
     ],
     "campaignImage": "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 7
   },
   {
     "id": "tshirt24",
@@ -3815,11 +3925,16 @@
           "XL": 1,
           "XXL": 1
         },
-        "stock": 3
+        "stock": 3,
+        "price": 1040,
+        "originalPrice": 1299,
+        "discountPercent": 19
       }
     ],
     "campaignImage": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 19
   },
   {
     "id": "hoodie2",
@@ -4672,7 +4787,10 @@
           "XL": 1,
           "XXL": 1
         },
-        "stock": 4
+        "stock": 4,
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20
       },
       {
         "id": "colour-2",
@@ -4691,7 +4809,10 @@
           "XL": 1,
           "XXL": 1
         },
-        "stock": 4
+        "stock": 4,
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20
       },
       {
         "id": "colour-3",
@@ -4710,11 +4831,16 @@
           "XL": 1,
           "XXL": 1
         },
-        "stock": 4
+        "stock": 4,
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20
       }
     ],
     "campaignImage": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
-    "inventorySchemaVersion": 1
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 20
   },
   {
     "id": "jacket2",

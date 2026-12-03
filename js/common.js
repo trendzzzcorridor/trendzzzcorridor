@@ -1,8 +1,9 @@
 import { auth } from './firebase.js';
 import { getFirestore, collection, getDocsFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { normalizeInventoryProduct, variantFor, skuQuantity, availabilityFor, displayProducts, inStockForSize, skuLineKey, overrideKey } from './inventory.js';
-export { variantFor, skuQuantity, availabilityFor, displayProducts, inStockForSize, skuLineKey, overrideKey };
+import { normalizeInventoryProduct, variantFor, skuQuantity, availabilityFor, displayProducts, inStockForSize, skuLineKey, overrideKey, pricingFor, skuLineAmount } from './inventory.js';
+export { variantFor, skuQuantity, availabilityFor, displayProducts, inStockForSize, skuLineKey, overrideKey, pricingFor, skuLineAmount };
+// TZC_COLOUR_PRICING_V1 — V6 publisher compatibility.
 // TZC_SKU_INVENTORY_V1 — V5 publisher compatibility. Legacy sample stock is never sellable.
 
 // ==================== CATALOGUE CONFIGURATION START ====================
@@ -81,7 +82,7 @@ export function cardPhotoGallery(product) {
   return [...new Set([primary,...(Array.isArray(v.images)?v.images:[])].map(imageURL).filter(Boolean))];
 }
 export function productCard(product) {
-  const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+  const discount = product.discountPercent ?? 0;
   const subcategory = categoryConfig[product.category]?.subcategories.find(sub => sub.id === product.subcategory)?.label || '';
   return `<article class="product-card" data-product-id="${escapeHTML(product.id)}">
     <a class="product-card-link" href="${productURL(product)}">
@@ -90,7 +91,7 @@ export function productCard(product) {
       </div>
       <div class="product-card-meta"><span>${escapeHTML(subcategory)} / ${escapeHTML(categoryConfig[product.category]?.label)}</span><span class="product-color-count">${product.colors.length ? `${product.colors.length} colour${product.colors.length > 1 ? 's' : ''}` : ''}</span></div>
       <h3>${escapeHTML(product.name)}</h3>
-      <div class="product-price"><span>${formatPrice(product.price)}</span>${product.originalPrice ? `<del>${formatPrice(product.originalPrice)}</del><span class="product-discount">${discount}% off</span>` : ''}</div>
+      <div class="product-price"><span>${formatPrice(product.price)}</span>${product.originalPrice ? `<del>${formatPrice(product.originalPrice)}</del>${discount>0?`<span class="product-discount">${discount}% off</span>`:''}` : ''}</div>
     </a>
   </article>`;
 }
