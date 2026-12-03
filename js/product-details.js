@@ -1,6 +1,8 @@
 import { requireCustomer } from './auth-gate.js';
 import { getProducts, formatPrice, escapeHTML, productCard, setupImages, renderError, addToCart, getCartQuantity, showToast, categoryConfig, imageURL, variantFor, skuQuantity, availabilityFor, displayProducts, pricingFor } from './common.js';
 
+import { PHOTO_CYCLE_MS, fadePhotoLayers } from './photo-transition.js';
+
 // ==================== PRODUCT DETAILS SETUP START ====================
 const detailContainer = document.querySelector('#product-detail');
 const relatedContainer = document.querySelector('#related-products');
@@ -36,22 +38,57 @@ function renderProduct(product) {
   let images = galleryForColor(firstColor);
   let currentImageIndex = 0;
   let slideTimer = null;
+  let photoRequest=0, detailFade=null;
+  const cancelDetailFade=()=>{
+    photoRequest++;
+    if(detailFade){detailFade.animations.forEach(a=>a.cancel());detailFade.incoming.remove();detailFade=null;}
+  };
   const stopSlideshow = () => { if (slideTimer !== null) { clearInterval(slideTimer); slideTimer = null; } };
   const startSlideshow = () => {
     stopSlideshow();
     if (images.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
-      slideTimer = setInterval(() => selectImage((currentImageIndex + 1) % images.length), 4000);
+      slideTimer = setInterval(() => selectImage((currentImageIndex + 1) % images.length), PHOTO_CYCLE_MS);
     }
   };
-  const selectImage = index => {
+  const selectImage = (index,{immediate=false}={}) => {
     if (!images.length) return;
+    cancelDetailFade();
+    const token=photoRequest;
     currentImageIndex = (index + images.length) % images.length;
     const mainImage = detailContainer.querySelector('#product-main-image');
-    delete mainImage.dataset.fallback;
-    mainImage.classList.remove('image-fallback');
-    mainImage.src = images[currentImageIndex];
-    mainImage.alt = `${product.name} — ${detailContainer.querySelector('input[name="color"]:checked')?.value || firstColor}, view ${currentImageIndex + 1}`;
-    setupImages(detailContainer);
+    const path=images[currentImageIndex];
+    const alt=`${product.name} — ${detailContainer.querySelector('input[name="color"]:checked')?.value || firstColor}, view ${currentImageIndex + 1}`;
+    const applyImmediately=()=>{
+      if(token!==photoRequest||!mainImage.isConnected)return;
+      delete mainImage.dataset.fallback;
+      mainImage.classList.remove('image-fallback');
+      mainImage.src=path;mainImage.alt=alt;
+      setupImages(detailContainer);
+    };
+    if(immediate||document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof mainImage.animate!=='function'||mainImage.getAttribute('src')===path||!mainImage.complete||!mainImage.naturalWidth){
+      applyImmediately();
+    }else{
+      // Decode before fading; invalidate outstanding requests on colour change.
+      const incoming=new Image();incoming.alt=alt;incoming.width=1200;incoming.height=1600;incoming.decoding='async';
+      const ready=async()=>{
+        incoming.onload=null;incoming.onerror=null;
+        try{if(incoming.decode)await incoming.decode();}catch{if(!incoming.naturalWidth){applyImmediately();return;}}
+        if(token!==photoRequest||!mainImage.isConnected)return;
+        if(document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches){applyImmediately();return;}
+        incoming.className='pd-fade-incoming';incoming.setAttribute('aria-hidden','true');
+        mainImage.parentElement.append(incoming);
+        const animations=fadePhotoLayers(mainImage,incoming);
+        detailFade={incoming,animations};
+        Promise.all(animations.map(a=>a.finished)).then(()=>{
+          if(token!==photoRequest||!mainImage.isConnected||detailFade?.incoming!==incoming)return;
+          incoming.id='product-main-image';incoming.classList.remove('pd-fade-incoming');incoming.removeAttribute('aria-hidden');
+          mainImage.replaceWith(incoming);
+          detailFade=null;animations.forEach(a=>a.cancel());setupImages(detailContainer);
+        }).catch(()=>{if(detailFade?.incoming===incoming)cancelDetailFade();});
+      };
+      incoming.onload=ready;incoming.onerror=()=>{incoming.onload=null;incoming.onerror=null;applyImmediately();};
+      incoming.src=path;
+    }
     detailContainer.querySelector('#image-counter').textContent = `${String(currentImageIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
     detailContainer.querySelectorAll('[data-image-index]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.imageIndex) === currentImageIndex)));
   };
@@ -63,7 +100,8 @@ function renderProduct(product) {
     thumbs.hidden = images.length <= 1;
     detailContainer.querySelectorAll('.pd-gallery-arrow').forEach(button => { button.hidden = images.length <= 1; });
     thumbs.querySelectorAll('[data-image-index]').forEach(button => button.addEventListener('click', () => { selectImage(Number(button.dataset.imageIndex)); startSlideshow(); }));
-    selectImage(0);
+    // Switch colours immediately; never crossfade from another colour.
+    selectImage(0,{immediate:true});
     startSlideshow();
   };
   document.title = `${product.name} — Trendzzz Corridor`;
@@ -104,8 +142,10 @@ function renderProduct(product) {
   detailContainer.querySelector('.pd-gallery-prev').addEventListener('click', () => { selectImage(currentImageIndex - 1); startSlideshow(); });
   detailContainer.querySelector('.pd-gallery-next').addEventListener('click', () => { selectImage(currentImageIndex + 1); startSlideshow(); });
   detailContainer.querySelectorAll('input[name="color"]').forEach(input => input.addEventListener('change', () => { if(input.checked){renderGallery(input.value);const url=new URL(location.href);url.searchParams.set('colour',variantFor(product,input.value).id);history.replaceState(null,'',url);detailContainer.querySelector('#quantity').value='1';refreshPurchaseLimits();} }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSlideshow(); else if (detailContainer.querySelector('#product-main-image')) startSlideshow(); });
-  window.addEventListener('pagehide', stopSlideshow);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) {stopSlideshow();selectImage(currentImageIndex,{immediate:true});} else if (detailContainer.querySelector('#product-main-image')) startSlideshow(); });
+  window.addEventListener('pagehide',()=>{stopSlideshow();cancelDetailFade();});
+  window.addEventListener('pageshow',()=>{if(detailContainer.querySelector('#product-main-image')){selectImage(currentImageIndex,{immediate:true});startSlideshow();}});
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{selectImage(currentImageIndex,{immediate:true});startSlideshow();});
   renderGallery(firstColor);
   bindPurchaseForm(product);
 }

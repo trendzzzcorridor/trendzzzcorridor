@@ -1,6 +1,6 @@
 // New synchronized listing gallery; independent of the earlier experiment.
-export const PHOTO_DWELL_MS=7000;
-export const PHOTO_SLIDE_MS=1500;
+import { PHOTO_DWELL_MS, fadePhotoLayers } from './photo-transition.js';
+export { PHOTO_DWELL_MS, PHOTO_FADE_MS } from './photo-transition.js';
 export function sequenceIndex(phase,length){return length>0?Math.min(Math.max(0,phase),length-1):0;}
 export function nextPhase(phase,lengths){return (phase+1)%Math.max(1,...lengths);}
 export function parseGallery(raw){
@@ -76,8 +76,7 @@ export function startSynchronizedCards(root,toolbarAnchor){
         if(!img){s.failed.add(s.gallery[index]);continue;}
         if(!s.visible||!s.frame.isConnected||!states.has(s.frame))continue;
         const incoming=layer(img);incoming.classList.add('sync-photo-incoming');s.incoming=incoming;s.frame.prepend(incoming);
-        const opts={duration:PHOTO_SLIDE_MS,easing:'ease-in-out',fill:'both'};
-        s.animations=[s.front.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],opts),incoming.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],opts)];
+        s.animations=fadePhotoLayers(s.front,incoming);
         const animations=s.animations;
         transitions.push(Promise.all(animations.map(a=>a.finished)).then(()=>{
           if(token!==epoch||!s.visible||!s.frame.isConnected||s.incoming!==incoming)return;

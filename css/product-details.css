@@ -623,3 +623,7 @@
 .pd-gallery-arrow:hover { background:#fff; }
 .pd-gallery-arrow:focus-visible { outline:2px solid #303e32; outline-offset:2px; }
 .pd-gallery-arrow[hidden], .pd-thumbnails[hidden] { display:none!important; }
+
+/* Hero-style crossfade. Keep controls above both photographs. */
+.pd-main-image .pd-fade-incoming{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.pd-main-image .pd-image-counter{z-index:2;}

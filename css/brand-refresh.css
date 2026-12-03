@@ -159,7 +159,7 @@ a.account-text-link:hover,.collection-quick-nav a:hover{color:#505764;letter-spa
   object-position:center!important;
 }
 /* Hero photographs remain stationary within each slide.
-   The shared carousel still changes photographs every three seconds. */
+   The shared carousel uses the same 800ms crossfade and 4.5s dwell as the product tiles. */
 .product-slider .slider-image-link img{
   animation:none;
   transform:none;

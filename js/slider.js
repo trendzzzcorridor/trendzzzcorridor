@@ -1,5 +1,7 @@
 import { escapeHTML, productURL, imageURL, setupImages, shuffle } from './common.js';
 
+import { PHOTO_CYCLE_MS, PHOTO_FADE_MS } from './photo-transition.js';
+
 // ==================== REUSABLE PRODUCT SLIDER START ====================
 // The caller filters by tag/category BEFORE passing products into this slider.
 export function createSlider(container, products, { home = false } = {}) {
@@ -8,6 +10,7 @@ export function createSlider(container, products, { home = false } = {}) {
     return;
   }
   const slides = shuffle(products);
+  container.style.setProperty('--tc-photo-fade-duration', PHOTO_FADE_MS+'ms');
   let index = 0;
   let timer;
   let manuallyPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,7 +34,7 @@ export function createSlider(container, products, { home = false } = {}) {
   }
   function schedule() {
     clearInterval(timer);
-    if (!manuallyPaused && !hoverPaused && !focusPaused && !touchPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), 3000);
+    if (!manuallyPaused && !hoverPaused && !focusPaused && !touchPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), PHOTO_CYCLE_MS);
   }
   container.querySelector('[data-next]').addEventListener('click', () => { showSlide(index + 1, true); schedule(); });
   container.querySelector('[data-previous]').addEventListener('click', () => { showSlide(index - 1, true); schedule(); });
