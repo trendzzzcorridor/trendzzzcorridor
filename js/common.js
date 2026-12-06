@@ -110,7 +110,7 @@ export function setupImages(container = document) {
   });
 }
 export function renderError(container, message) {
-  if (container) container.innerHTML = `<div class="empty-state" role="status"><p class="eyebrow">A little pause</p><h2>${escapeHTML(message)}</h2><p>Please refresh to try again. This site needs a local web server to load its collection.</p><a class="button button-secondary" href="index.html">Back to home</a></div>`;
+  if (container) container.innerHTML = `<div class="empty-state" role="status"><p class="eyebrow">A little pause</p><h2>${escapeHTML(message)}</h2><p>Please refresh to try again.</p><a class="button button-secondary" href="index.html">Back to home</a></div>`;
 }
 export function showToast(message) {
   let toast = document.querySelector('#site-toast');

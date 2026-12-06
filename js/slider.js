@@ -13,14 +13,13 @@ export function createSlider(container, products, { home = false } = {}) {
   container.style.setProperty('--tc-photo-fade-duration', PHOTO_FADE_MS+'ms');
   let index = 0;
   let timer;
-  let manuallyPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let hoverPaused = false;
   let touchPaused=false;
   let focusPaused = false;
   container.setAttribute('aria-roledescription', 'carousel');
   container.setAttribute('aria-label', home ? 'The everyday edit' : 'Featured collection');
-  container.innerHTML = `<div class="slider-images">${slides.map((product, slideIndex) => `<a class="slider-image-link ${slideIndex === 0 ? 'active' : ''}" data-slide="${slideIndex}" href="${productURL(product)}" aria-label="Discover ${escapeHTML(product.name)}" tabindex="${slideIndex === 0 ? '0' : '-1'}" aria-hidden="${slideIndex !== 0}"><img src="${escapeHTML(imageURL(product.campaignImage || product.image))}" alt="${escapeHTML(product.name)}" ${slideIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="1600"></a>`).join('')}</div><div class="hero-edge-controls"><button type="button" class="hero-edge hero-edge-prev" data-previous aria-label="Previous slide" ${slides.length<2?'hidden':''}>‹</button><button type="button" class="hero-edge hero-edge-next" data-next aria-label="Next slide" ${slides.length<2?'hidden':''}>›</button><button type="button" class="hero-motion" data-pause aria-label="${manuallyPaused?'Play':'Pause'} slideshow" ${slides.length<2?'hidden':''}>${manuallyPaused?'▷':'Ⅱ'}</button></div><span class="sr-only slider-announcement" aria-live="polite"></span>`;
-  const pauseButton = container.querySelector('[data-pause]');
+  container.innerHTML = `<div class="slider-images">${slides.map((product, slideIndex) => `<a class="slider-image-link ${slideIndex === 0 ? 'active' : ''}" data-slide="${slideIndex}" href="${productURL(product)}" aria-label="Discover ${escapeHTML(product.name)}" tabindex="${slideIndex === 0 ? '0' : '-1'}" aria-hidden="${slideIndex !== 0}"><img src="${escapeHTML(imageURL(product.campaignImage || product.image))}" alt="${escapeHTML(product.name)}" ${slideIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="1600"></a>`).join('')}</div><div class="hero-edge-controls"><button type="button" class="hero-edge hero-edge-prev" data-previous aria-label="Previous slide" ${slides.length<2?'hidden':''}>‹</button><button type="button" class="hero-edge hero-edge-next" data-next aria-label="Next slide" ${slides.length<2?'hidden':''}>›</button></div><span class="sr-only slider-announcement" aria-live="polite"></span>`;
   function showSlide(nextIndex, announce = false) {
     index = (nextIndex + slides.length) % slides.length;
     container.querySelectorAll('[data-slide]').forEach((slide, slideIndex) => {
@@ -34,11 +33,10 @@ export function createSlider(container, products, { home = false } = {}) {
   }
   function schedule() {
     clearInterval(timer);
-    if (!manuallyPaused && !hoverPaused && !focusPaused && !touchPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), PHOTO_CYCLE_MS);
+    if (!motion.matches && !hoverPaused && !focusPaused && !touchPaused && !document.hidden && slides.length > 1) timer = setInterval(() => showSlide(index + 1), PHOTO_CYCLE_MS);
   }
   container.querySelector('[data-next]').addEventListener('click', () => { showSlide(index + 1, true); schedule(); });
   container.querySelector('[data-previous]').addEventListener('click', () => { showSlide(index - 1, true); schedule(); });
-  pauseButton.addEventListener('click', () => { manuallyPaused = !manuallyPaused; pauseButton.textContent = manuallyPaused ? '▷' : 'Ⅱ'; pauseButton.setAttribute('aria-label', `${manuallyPaused ? 'Play' : 'Pause'} slideshow`); schedule(); });
   container.addEventListener('mouseenter', () => { if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){hoverPaused = true; schedule();} });
   container.addEventListener('mouseleave', () => { hoverPaused = false; schedule(); });
   container.addEventListener('focusin', () => { focusPaused = true; schedule(); });
@@ -65,9 +63,7 @@ export function createSlider(container, products, { home = false } = {}) {
   container.addEventListener('keydown',event=>{
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showSlide(index+(event.key==='ArrowLeft'?-1:1),true);schedule();}
   });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',event=>{
-    if(event.matches){manuallyPaused=true;pauseButton.textContent='▷';pauseButton.setAttribute('aria-label','Play slideshow');}schedule();
-  });
+  motion.addEventListener?.('change',schedule);
   setupImages(container); showSlide(0); schedule();
 }
 // ==================== REUSABLE PRODUCT SLIDER END ====================

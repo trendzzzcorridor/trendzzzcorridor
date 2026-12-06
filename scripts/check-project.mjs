@@ -15,7 +15,7 @@ const expectedCollections = {
   'winter-wear': ['hoodies', 'jackets'],
   shirts: ['printed', 'plain', 'oversized']
 };
-const requiredPages = ['index.html', 'header.html', 'cart.html', 'about-us.html', 'product.html', 'product-details.html', 'tracking.html', 'my-account.html', 'admin-dashboard.html', 'tshirt.html', 'bottom-wear.html', 'winter-wear.html', 'shirts.html', 'privacy-policy.html'];
+const requiredPages = ['index.html', 'header.html', 'cart.html', 'product.html', 'product-details.html', 'tracking.html', 'my-account.html', 'admin-dashboard.html', 'tshirt.html', 'bottom-wear.html', 'winter-wear.html', 'shirts.html', 'privacy-policy.html'];
 const htmlFiles = (await readdir(root)).filter(filename => filename.endsWith('.html'));
 const htmlByFile = new Map();
 const idsByFile = new Map();

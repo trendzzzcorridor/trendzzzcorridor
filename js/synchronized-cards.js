@@ -13,17 +13,9 @@ export function startSynchronizedCards(root,toolbarAnchor){
   if(!root||!('IntersectionObserver' in window)||typeof Element.prototype.animate!=='function')return;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const states=new Map(),visible=new Set();
-  let phase=0,timer=0,scanFrame=0,epoch=0,running=false,manualPause=false,suspended=false;
-  const bar=document.createElement('div');bar.className='sync-motion-toolbar';
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='sync-motion-toggle';
-  bar.append(toggle);(toolbarAnchor||root).before(bar);
-  const blocked=()=>manualPause||motion.matches||document.hidden||suspended||document.body.classList.contains('scroll-locked')||document.body.classList.contains('is-page-leaving');
+  let phase=0,timer=0,scanFrame=0,epoch=0,running=false,suspended=false;
+  const blocked=()=>motion.matches||document.hidden||suspended||document.body.classList.contains('scroll-locked')||document.body.classList.contains('is-page-leaving');
   const layer=img=>{const wrapper=document.createElement('div');wrapper.className='sync-photo-layer';wrapper.append(img);return wrapper;};
-  function refreshButton(){
-    bar.hidden=!states.size;toggle.disabled=motion.matches;
-    toggle.textContent=motion.matches?'Photo rotation off (reduced motion)':manualPause?'Resume photo rotation':'Pause photo rotation';
-    toggle.setAttribute('aria-pressed',String(manualPause||motion.matches));
-  }
   function cancel(s){s.animations.forEach(a=>a.cancel());s.animations=[];s.incoming?.remove();s.incoming=null;}
   function stop(){clearTimeout(timer);timer=0;epoch++;running=false;states.forEach(cancel);}
   function schedule(){clearTimeout(timer);timer=0;if(!blocked()&&!running&&visible.size)timer=window.setTimeout(tick,PHOTO_DWELL_MS);}
@@ -47,7 +39,7 @@ export function startSynchronizedCards(root,toolbarAnchor){
       states.set(frame,s);observer.observe(frame);
     });
     if(phase>=Math.max(1,...[...states.values()].map(s=>s.gallery.length)))phase=0;
-    refreshButton();if(!visible.size)stop();else if(!timer&&!running)schedule();
+    if(!visible.size)stop();else if(!timer&&!running)schedule();
   }
   const queueScan=()=>{if(!scanFrame)scanFrame=requestAnimationFrame(scan);};
   function loadPhoto(path,alt){
@@ -88,8 +80,7 @@ export function startSynchronizedCards(root,toolbarAnchor){
     }finally{if(token===epoch){running=false;schedule();}}
   }
   new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.('.product-card,.product-grid')||n.querySelector?.('.product-card')))))queueScan();}).observe(root,{childList:true,subtree:true});
-  toggle.addEventListener('click',()=>{manualPause=!manualPause;stop();refreshButton();schedule();});
-  const sync=()=>{if(blocked())stop();else if(!timer&&!running)schedule();refreshButton();};
+  const sync=()=>{if(blocked())stop();else if(!timer&&!running)schedule();};
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener?.('change',sync);
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});

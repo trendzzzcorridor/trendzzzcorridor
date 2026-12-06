@@ -50,6 +50,6 @@ export function authMessage(error) {
   if (code === 'auth/email-already-in-use') return 'This email already has an account. Please log in.';
   if (code === 'auth/weak-password') return 'Please use a stronger password.';
   if (code === 'auth/invalid-credential') return 'Email or password is incorrect.';
-  if (code === 'permission-denied') return 'Database access is not enabled yet. Configure Firestore rules before saving your profile.';
+  if (code === 'permission-denied') return 'Your profile could not be saved. Please try again later.';
   return error?.message || 'Something went wrong. Please try again.';
 }

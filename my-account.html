@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Account — Trendzzz Corridor</title>
-  <meta name="description" content="Explore the Trendzzz Corridor account preview, update your local profile, and find your order history.">
+  <meta name="description" content="Manage your Trendzzz Corridor account, profile and shopping bag.">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/account.css"><link rel="stylesheet" href="css/auth-gate.css">
@@ -18,7 +18,7 @@
   <main id="main-content" class="container account-page">
     <!-- ==================== ACCOUNT INTRODUCTION START ==================== -->
     <div class="account-intro">
-      <p class="eyebrow">YOUR PERSONAL EDIT</p>
+      
       <h1>A little more<br><em>you.</em></h1>
       <p>A space for your details and the pieces that make your everyday.</p>
       <a href="product.html" class="account-text-link">Discover the collection </a>
@@ -26,7 +26,7 @@
     <!-- ==================== ACCOUNT INTRODUCTION END ==================== -->
     <!-- ==================== ACCOUNT FORMS START ==================== -->
     <section class="account-panel" aria-label="Your account">
-      <p class="notice">Secure customer account powered by Trendzzz Corridor Firebase. Complete your name and mobile number to shop. Mobile numbers are collected without SMS verification.</p>
+      <p class="notice">Complete your name and mobile number to shop. Mobile numbers are not verified by SMS.</p>
       <div id="account-feedback" class="account-feedback" role="status" aria-live="polite"></div>
       <div id="account-auth"><button type="button" class="button button-secondary account-google-button" id="google-login">Continue with Google</button>
         <div class="account-tabs" role="tablist" aria-label="Account options">
@@ -38,13 +38,13 @@
           <p class="account-muted">Sign in with your email and password, or continue with Google.</p>
           <form id="login-form" class="account-form">
             <label class="field">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="150"></label>
-            <label class="field">Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="8" maxlength="128" aria-describedby="login-password-help"></label>
-            <small id="login-password-help">Enter your account password.</small>
+            <label class="field">Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="8" maxlength="128"></label>
+            
             <button class="button" type="submit">Log in </button>
           </form>
         </div>
         <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
-          <h2>Make yourself at home.</h2>
+          
           <p class="account-muted">Create your secure account. Email verification is required before checkout.</p>
           <form id="register-form" class="account-form">
             <label class="field">Full name<input name="name" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="80"></label>
@@ -63,8 +63,8 @@
           <label class="field">Mobile number (required)<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 9876543210" required></label>
           <button class="button" type="submit">Save profile</button>
         </form>
-        <section class="account-order-history" aria-labelledby="orders-heading"><h3 id="orders-heading">Order history</h3><p>Your order history will appear here once a real account and order service are connected.</p><a class="button button-secondary" href="product.html">Explore the collection</a></section>
-        <p class="account-muted">To request deletion of your customer data, contact Trendzzz Corridor support.</p>
+        <section class="account-order-history" aria-labelledby="orders-heading"><h3 id="orders-heading">Order history</h3><p>No past order history</p><a class="button button-secondary" href="product.html">Explore the collection</a></section>
+        
       </div>
     </section>
     <!-- ==================== ACCOUNT FORMS END ==================== -->
