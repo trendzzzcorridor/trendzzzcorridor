@@ -55,8 +55,9 @@ export async function saveProfile(user, name, phone) {
     phoneVerified: false, updatedAt: new Date().toISOString()
   }, { merge: true });
 }
-export function authMessage(error) {
+export function authMessage(error, { verification = false } = {}) {
   const code = error?.code || '';
+  if (code === 'auth/too-many-requests') return verification ? 'Please wait a while before resending the verification email.' : 'Too many requests. Please wait a while before trying again.';
   if (code === 'auth/email-already-in-use') return 'This email already has an account. Please log in.';
   if (code === 'auth/weak-password') return 'Please use a stronger password.';
   if (code === 'auth/invalid-credential') return 'Email or password is incorrect.';

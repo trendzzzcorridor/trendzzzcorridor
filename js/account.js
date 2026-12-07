@@ -84,7 +84,7 @@ async function run(id,task){
   // Disable submit and action buttons while a request is in flight.
   const buttons=[...document.querySelectorAll('.account-panel button')],before=buttons.map(b=>b.disabled);
   buttons.forEach(b=>b.disabled=true);say(id,'Please wait…');
-  try{await task();}catch(error){say(id,authMessage(error),true);}
+  try{await task();}catch(error){say(id,authMessage(error,{verification:id==='verification-feedback'}),true);}
   finally{
     busy=false;buttons.forEach((b,i)=>b.disabled=before[i]);
     syncProfileActions();
