@@ -1,6 +1,7 @@
-import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage } from './firebase.js';
+import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage, sendCustomerVerification } from './firebase.js';
 import { validateProfile, profileComplete, safeAccountReturn } from './customer-profile.js';
-import { onAuthStateChanged, sendEmailVerification, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { verificationCooldown, VERIFICATION_KEY_PREFIX } from './verification-cooldown.js';
+import { onAuthStateChanged, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 const $=id=>document.getElementById(id);
 const profileForm=$('profile-form'),loginForm=$('login-form'),registerForm=$('register-form');
@@ -9,7 +10,28 @@ const params=new URLSearchParams(location.search);
 const returnTo=safeAccountReturn(params.get('return'));
 let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false;
 const say=(id,message='',error=false)=>{const node=$(id);node.textContent=message;node.dataset.error=String(error);};
-const syncProfileActions=()=>['edit-profile','check-verification','send-verification'].forEach(id=>$(id).disabled=busy||!loaded);
+function syncResendButton(){
+  const button=$('send-verification');
+  const seconds=activeUser&&!activeUser.emailVerified?verificationCooldown.remaining(activeUser.uid):0;
+  const label=seconds>0?'Resend verification email in '+seconds+'s':'Resend verification email';
+  if(button.textContent!==label)button.textContent=label;
+  button.disabled=busy||!loaded||!activeUser||activeUser.emailVerified||seconds>0;
+}
+const syncProfileActions=()=>{
+  ['edit-profile','check-verification'].forEach(id=>$(id).disabled=busy||!loaded);
+  syncResendButton();
+};
+// Derive countdown from the stored expiry, not a decrementing counter.
+let verificationTimer;
+function startVerificationClock(){
+  if(!verificationTimer)verificationTimer=setInterval(syncResendButton,250);
+  syncResendButton();
+}
+window.addEventListener('storage',event=>{if(event.key===null||event.key.startsWith(VERIFICATION_KEY_PREFIX))syncResendButton();});
+document.addEventListener('visibilitychange',syncResendButton);
+window.addEventListener('pagehide',()=>{clearInterval(verificationTimer);verificationTimer=undefined;});
+window.addEventListener('pageshow',startVerificationClock);
+startVerificationClock();
 const clearProfileFeedback=()=>['profile-view-feedback','profile-feedback','verification-feedback','check-verification-feedback','sign-out-feedback'].forEach(id=>say(id));
 function selectTab(index){
   tabs.forEach((tab,i)=>{
@@ -35,6 +57,7 @@ function updateView(){
   $('account-verification').hidden=Boolean(activeUser?.emailVerified);
   $('continue-shopping').hidden=!(returnTo&&loaded&&profileComplete(customerProfile,activeUser)&&activeUser.emailVerified);
   if(returnTo)$('continue-shopping').href=returnTo;
+  syncResendButton();
 }
 function editProfile(prefill){
   if(!activeUser||!loaded)return;
@@ -52,8 +75,8 @@ async function renderUser(user,{redirect=false,complete=false}={}){
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
   $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
   $('continue-shopping').hidden=true;
-  if(!user)return;
   syncProfileActions();
+  if(!user)return;
   $('profile-name').textContent='Loading…';$('profile-email').textContent=user.email||'Not entered';$('profile-phone').textContent='Loading…';
   $('profile-greeting').textContent='Your profile';$('account-verification').hidden=Boolean(user.emailVerified);
   try{
@@ -150,15 +173,25 @@ $('check-verification').addEventListener('click',()=>run('check-verification-fee
     if(!profileForm.hidden)say('profile-feedback','Email verified successfully.');
   }else say('check-verification-feedback','Your email is not verified yet. Open the link in your inbox and try again.',true);
 }));
-$('send-verification').addEventListener('click',()=>run('verification-feedback',async()=>{
+$('send-verification').addEventListener('click',()=>{
+  if(busy||!loaded||!activeUser||activeUser.emailVerified)return;
+  if(verificationCooldown.remaining(activeUser.uid)>0){syncResendButton();return;}
+  return run('verification-feedback',async()=>{
   if(!activeUser)return;
   if(!profileComplete(customerProfile,activeUser)){
     say('verification-feedback','Save your profile before requesting a verification email.',true);return;
   }
-  await reload(activeUser);
-  if(activeUser.emailVerified){updateView();say('profile-view-feedback','Email verified successfully.');return;}
-  await sendEmailVerification(activeUser);say('verification-feedback','Verification email sent. Please check your inbox.');
-}));
+  try{
+    await reload(activeUser);
+    if(activeUser.emailVerified){updateView();say('profile-view-feedback','Email verified successfully.');return;}
+    await sendCustomerVerification(activeUser);say('verification-feedback','Verification email sent. Please check your inbox.');
+  }catch(error){
+    // Reload itself can also be throttled. Keep the same friendly feedback.
+    if(error?.code==='auth/too-many-requests'&&!verificationCooldown.remaining(activeUser.uid))verificationCooldown.start(activeUser.uid);
+    throw error;
+  }finally{syncResendButton();}
+  });
+});
 $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
   await logout();await renderUser(null);selectTab(0);say('login-feedback','Signed out.');
 }));

@@ -2,6 +2,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { validateProfile } from './customer-profile.js';
+import { sendWithCooldown } from './verification-cooldown.js';
 import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const firebaseConfig = {
@@ -21,6 +22,7 @@ export const waitForAuth = () => new Promise(resolve => {
   const unsubscribe = onAuthStateChanged(auth, user => { unsubscribe(); resolve(user); }, () => resolve(null));
 });
 export const emailLogin = (email, password) => signInWithEmailAndPassword(auth, email, password);
+export const sendCustomerVerification = user => sendWithCooldown(user,sendEmailVerification);
 export async function emailRegister(name, email, password, phone) {
   // Validate everything before creating the Auth user; persist the profile
   // before sending verification, so a normal signup already has a phone.
@@ -34,9 +36,9 @@ export async function emailRegister(name, email, password, phone) {
   }
   // The customer document is the source of truth; display name is optional.
   try { await updateProfile(result.user,{displayName:clean.name}); } catch(error) { console.warn('Display name update unavailable',error.code); }
-  try { await sendEmailVerification(result.user); }
+  try { await sendCustomerVerification(result.user); }
   catch(error) {
-    const failure=new Error('Your profile is saved, but the verification email could not be sent. Please use Resend verification email.');
+    const failure=new Error(error?.code==='auth/too-many-requests' ? 'Please wait a while before resending the verification email.' : 'Your profile is saved, but the verification email could not be sent. Please use Resend verification email.');
     failure.registrationStage='verification';throw failure;
   }
   return result;
