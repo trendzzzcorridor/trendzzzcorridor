@@ -9,7 +9,7 @@ const profileForm=$('profile-form'),loginForm=$('login-form'),registerForm=$('re
 const tabs=[...document.querySelectorAll('[data-account-tab]')];
 const params=new URLSearchParams(location.search);
 const returnTo=safeAccountReturn(params.get('return'));
-let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false,stopHistory=null;
+let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false,stopHistory=null,historyEpoch=0;
 const say=(id,message='',error=false)=>{const node=$(id);node.textContent=message;node.dataset.error=String(error);};
 function syncResendButton(){
   const button=$('send-verification');
@@ -72,7 +72,7 @@ function viewProfile(){
 }
 async function renderUser(user,{redirect=false,complete=false}={}){
   const token=++renderEpoch;
-  stopHistory?.();stopHistory=null;$('customer-orders').textContent='No past order history';
+  ++historyEpoch;stopHistory?.();stopHistory=null;$('customer-orders').textContent='No past order history';
   activeUser=user;customerProfile=null;loaded=false;clearProfileFeedback();
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
   $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
@@ -199,11 +199,13 @@ $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
   await logout();await renderUser(null);selectTab(0);say('login-feedback','Signed out.');
 }));
 
-function startHistory(user){
-  stopHistory?.();const root=$('customer-orders'),uid=user.uid;
+async function startHistory(user){
+  const token=++historyEpoch;stopHistory?.();stopHistory=null;const root=$('customer-orders'),uid=user.uid;
   root.textContent='Loading your orders…';
+  try{await user.getIdToken(true);}catch{if(token===historyEpoch)root.textContent='Order history unavailable. Please refresh.';return;}
+  if(token!==historyEpoch||auth.currentUser?.uid!==uid)return;
   stopHistory=watchOrders(uid,orders=>{
-    if(auth.currentUser?.uid!==uid)return;
+    if(token!==historyEpoch||auth.currentUser?.uid!==uid)return;
     root.replaceChildren();if(!orders.length){root.textContent='No past order history';return;}
     for(const order of orders){
       const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent=order.orderId+' · '+statusLabel(order.status);d.append(summary);
@@ -212,5 +214,5 @@ function startHistory(user){
       if(order.status==='PENDING'){try{const a=document.createElement('a');a.href=orderWhatsApp(order);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Continue on WhatsApp';d.append(a);}catch{}}
       root.append(d);
     }
-  },()=>{if(auth.currentUser?.uid===uid)root.textContent='Order history unavailable. Please refresh.';});
+  },()=>{if(token===historyEpoch&&auth.currentUser?.uid===uid)root.textContent='Order history unavailable. Please refresh.';});
 }

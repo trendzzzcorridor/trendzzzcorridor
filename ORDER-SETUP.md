@@ -23,3 +23,5 @@ The functions codebase is isolated and uses callable endpoints tzcDevMutateCart,
 - Dashboard lists newest 200 orders and carts with live listeners; metrics based on those windows except profile count. Customer history shows their own orders. Admin cart amounts are last saved estimates. No marketing messages to abandoned carts; customer contact is for service/order requests. 
 - No production promotion without a separate review of data namespace, functions endpoint, trusted catalogue URL, config and rules. 
 - Source-level focused tests are in tests/order-core.test.mjs. Real Auth, rules emulator, concurrent Firestore transactions, billing, functions deployment and Cloudflare browser end-to-end test require the owner's environment.
+
+Run `node --test tests/order-core.test.mjs tests/order-handlers.test.mjs` for focused tests. Handler tests use a serialized in-memory transaction adapter, not a Firestore emulator. Monotonic cart versions guard against stale responses.

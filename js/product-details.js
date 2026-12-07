@@ -206,8 +206,12 @@ function bindPurchaseForm(product) {
   });
   quantityInput.addEventListener('change', refreshPurchaseLimits);
   form.querySelectorAll('input[name="size"]').forEach(input=>input.addEventListener('change',()=>{quantityInput.value='1';refreshPurchaseLimits();}));
+  let adding=false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if(adding)return;
+    adding=true;
+    try {
     if (!form.reportValidity()) return;
     if (!await requireCustomer()) return;
     const values = new FormData(form);
@@ -246,6 +250,7 @@ function bindPurchaseForm(product) {
       refreshPurchaseLimits();
       feedback.textContent = error.message || 'Your bag could not be updated. Please try again.';
     }
+    }finally{adding=false;}
   });
   form.querySelector('#open-size-guide').addEventListener('click', () => sizeGuide.showModal());
   refreshPurchaseLimits();

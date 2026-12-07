@@ -52,8 +52,8 @@ function quote(rows,lines,inv,strict=true){
     catch(e){if(strict)throw e;return {...l,name:l.name||l.id,unitPaise:0,linePaise:0,available:0,unavailable:true};}
   });
 }
-function cartRecord(uid,profile,items,revision){
-  return {uid,customer:profile,items,revision,itemCount:items.reduce((n,l)=>n+l.quantity,0),subtotalPaise:totalPaise(items),updatedAt:now()};
+function cartRecord(uid,profile,items,revision,previousVersion=0){
+  return {uid,customer:profile,items,revision,version:(Number.isSafeInteger(previousVersion)?previousVersion:0)+1,itemCount:items.reduce((n,l)=>n+l.quantity,0),subtotalPaise:totalPaise(items),updatedAt:now()};
 }
 function validRevision(value){return value==='empty'||(typeof value==='string'&&/^[a-f0-9-]{36}$/.test(value));}
 export const tzcDevMutateCart=wrap(async r=>{
@@ -71,7 +71,7 @@ export const tzcDevMutateCart=wrap(async r=>{
       const changed=items.find(l=>lineKey(l)===lineKey(input.line));
       if(!changed||changed.unavailable||changed.available<changed.quantity)fail('Not enough stock for this option. Refresh and try again.');
     }
-    const next=cartRecord(user.uid,profile,items,revision);tx.set(ref,next);return next;
+    const next=cartRecord(user.uid,profile,items,revision,current.version);tx.set(ref,next);return next;
   });
 });
 export const tzcDevPlaceOrder=wrap(async r=>{
@@ -94,14 +94,18 @@ export const tzcDevPlaceOrder=wrap(async r=>{
     if(!Array.isArray(input.prices)||input.prices.length!==items.length||items.some((l,i)=>input.prices[i]?.key!==lineKey(l)||input.prices[i]?.unitPaise!==l.unitPaise))fail('Prices changed. Review your bag before placing the order.');
     const date=now(),orderId='TZC-DEV-'+input.revision.toUpperCase();
     const order={id:orderRef.id,orderId,uid:user.uid,customer:profile,address,items:items.map(({available,...l})=>l),subtotalPaise,currency:'INR',status:'PENDING',paymentStatus:'UNPAID',stockState:'NONE',createdAt:date,updatedAt:date,events:[{status:'PENDING',at:date,actor:user.uid}],whatsapp:number};
-    tx.create(orderRef,order);tx.set(cartRef,cartRecord(user.uid,profile,[],newRevision));return order;
+    tx.create(orderRef,order);tx.set(cartRef,cartRecord(user.uid,profile,[],newRevision,current.version));return order;
   });
 });
 export const tzcDevOrderStatus=wrap(async r=>{
   const admin=adminAuth(r),{id,next,expectedStatus,expectedUpdatedAt}=r.data||{};
   if(typeof id!=='string'||id.length>180||id.includes('/')||typeof next!=='string')fail('Invalid order.');
   const ref=doc(COL.orders,id);
-  const rows=next==='CONFIRMED'||next==='CANCELLED'?await catalogue():[];
+  const initial=data(await ref.get());if(!initial)fail('Order not found.');
+  if(initial.status===next)return initial;
+  if(initial.status!==expectedStatus||initial.updatedAt!==expectedUpdatedAt)fail('Order changed in another session. Refresh.','aborted');
+  const plannedEffect=stockEffect(initial,next);
+  const rows=plannedEffect?await catalogue():[];
   return db.runTransaction(async tx=>{
     const order=data(await tx.get(ref));if(!order)fail('Order not found.');
     if(order.status===next)return order; // Retry of an already committed transition is harmless.

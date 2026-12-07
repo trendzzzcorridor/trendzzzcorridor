@@ -2,7 +2,7 @@ import {normalizeInventoryProduct,variantFor,skuQuantity,pricingFor,overrideKey,
 export const COL={carts:'devCarts',orders:'devOrders',inventory:'devInventory',availability:'devSkuAvailability',remaining:'devSkuRemaining',settings:'devStoreConfig'};
 export const MAX_LINES=30;
 export const SIZE=['S','M','L','XL','XXL'];
-export const emptyCart=uid=>({uid,revision:'empty',items:[],itemCount:0,subtotalPaise:0});
+export const emptyCart=uid=>({uid,revision:'empty',version:0,items:[],itemCount:0,subtotalPaise:0});
 export function lineKey(item){return overrideKey(item.id,item.variantId,item.size);}
 export function validateLine(item){
   if(!item||typeof item.id!=='string'||!/^[a-z][a-z0-9-]{0,59}$/.test(item.id)||typeof item.variantId!=='string'||!/^colour-([1-9]|10)$/.test(item.variantId)||!SIZE.includes(item.size)||typeof item.color!=='string'||!item.color.trim()||item.color.length>100||!Number.isInteger(item.quantity)||item.quantity<1||item.quantity>99)throw Error('Invalid product, colour, size or quantity.');

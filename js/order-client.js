@@ -5,9 +5,9 @@ import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/10.
 export const DEV_COLLECTIONS={inventory:'devInventory',availability:'devSkuAvailability',remaining:'devSkuRemaining',carts:'devCarts',orders:'devOrders',settings:'devStoreConfig'};
 const db=getFirestore(auth.app),functions=getFunctions(auth.app,'us-central1');
 let activeUid=null,cart=null,stop=null,epoch=0;
-const blank=uid=>({uid,revision:'empty',items:[],itemCount:0,subtotalPaise:0});
+const blank=uid=>({uid,revision:'empty',version:0,items:[],itemCount:0,subtotalPaise:0});
 function changed(){window.dispatchEvent(new CustomEvent('cart-updated'));}
-function accept(record,uid){if(uid!==activeUid||auth.currentUser?.uid!==uid)return;cart=record||blank(uid);changed();}
+function accept(record,uid){if(uid!==activeUid||auth.currentUser?.uid!==uid)return;const next=record||blank(uid);if(cart&&Number(next.version||0)<Number(cart.version||0))return;cart=next;changed();}
 onIdTokenChanged(auth,user=>{
   if(user?.uid===activeUid&&user?.emailVerified)return;
   const token=++epoch;stop?.();stop=null;activeUid=user?.emailVerified?user.uid:null;cart=null;changed();
@@ -27,7 +27,7 @@ export async function loadAccountCart(){
   const result=s.exists()?s.data():blank(user.uid);
   // Auth listener normally ran already; server read is authoritative.
   if(activeUid===user.uid)accept(result,user.uid);
-  return result;
+  return accountCart()||result;
 }
 async function call(name,payload){
   const user=auth.currentUser;if(!user)throw Error('Please log in.');
@@ -40,7 +40,7 @@ export async function changeAccountCart(action,line,revision){
   const uid=auth.currentUser?.uid;
   const result=await call('tzcDevMutateCart',{action,line,revision});
   if(uid)accept(result,uid);
-  return result;
+  return accountCart()||result;
 }
 export async function placeAccountOrder(revision,prices,address){
   return call('tzcDevPlaceOrder',{revision,prices,address});
