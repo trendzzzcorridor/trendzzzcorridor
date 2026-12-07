@@ -143,6 +143,112 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+
+    // Spark-only active carts. No historic or Cloud Functions cart migration.
+    // Each string is productId|variantId|size|quantity|colour.
+    match /devSparkCarts/{uid} {
+      function ownerVerified() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.get('email_verified', false) == true;
+      }
+      function adminReader() {
+        return request.auth != null && request.auth.token.get('admin', false) == true;
+      }
+      function validLine(lines, i) {
+        return lines.size() <= i || (lines[i] is string
+          && lines[i].matches('^[a-z][a-z0-9-]{0,59}[|]colour-([1-9]|10)[|](S|M|L|XL|XXL)[|]([1-9]|[1-9][0-9])[|][^|]{1,100}
+    // Customers can read only their own verified account records.
+    function verifiedCustomer() { return signedIn() && request.auth.token.get('email_verified', false) == true; }
+    match /devCarts/{uid} {
+      allow get: if isDevAdmin() || (verifiedCustomer() && isOwner(uid));
+      allow list: if isDevAdmin();
+      allow write: if false;
+    }
+    match /devOrders/{orderId} {
+      allow get, list: if isDevAdmin() || (verifiedCustomer() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /devStoreConfig/{configId} {
+      allow read: if isDevAdmin();
+      allow write: if false;
+    }
+    // Everything else, including production orders, remains locked.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+));
+      }
+      function validCart() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['uid','revision','version','items','active','updatedAt'])
+          && d.keys().hasAll(['uid','revision','version','items','active','updatedAt'])
+          && d.uid == uid
+          && d.revision is string && d.revision.matches('^[0-9a-f-]{36}
+    // Customers can read only their own verified account records.
+    function verifiedCustomer() { return signedIn() && request.auth.token.get('email_verified', false) == true; }
+    match /devCarts/{uid} {
+      allow get: if isDevAdmin() || (verifiedCustomer() && isOwner(uid));
+      allow list: if isDevAdmin();
+      allow write: if false;
+    }
+    match /devOrders/{orderId} {
+      allow get, list: if isDevAdmin() || (verifiedCustomer() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /devStoreConfig/{configId} {
+      allow read: if isDevAdmin();
+      allow write: if false;
+    }
+    // Everything else, including production orders, remains locked.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+)
+          && d.version is int && d.version >= 1 && d.version <= 9007199254740991
+          && d.updatedAt == request.time
+          && d.items is list && d.items.size() <= 30
+          && d.active is bool && d.active == (d.items.size() > 0)
+          && d.items.toSet().size() == d.items.size()
+          && validLine(d.items, 0)
+          && validLine(d.items, 1)
+          && validLine(d.items, 2)
+          && validLine(d.items, 3)
+          && validLine(d.items, 4)
+          && validLine(d.items, 5)
+          && validLine(d.items, 6)
+          && validLine(d.items, 7)
+          && validLine(d.items, 8)
+          && validLine(d.items, 9)
+          && validLine(d.items, 10)
+          && validLine(d.items, 11)
+          && validLine(d.items, 12)
+          && validLine(d.items, 13)
+          && validLine(d.items, 14)
+          && validLine(d.items, 15)
+          && validLine(d.items, 16)
+          && validLine(d.items, 17)
+          && validLine(d.items, 18)
+          && validLine(d.items, 19)
+          && validLine(d.items, 20)
+          && validLine(d.items, 21)
+          && validLine(d.items, 22)
+          && validLine(d.items, 23)
+          && validLine(d.items, 24)
+          && validLine(d.items, 25)
+          && validLine(d.items, 26)
+          && validLine(d.items, 27)
+          && validLine(d.items, 28)
+          && validLine(d.items, 29);
+      }
+      allow get: if ownerVerified() || adminReader();
+      allow list: if adminReader();
+      allow create: if ownerVerified() && validCart() && request.resource.data.version == 1;
+      allow update: if ownerVerified() && validCart()
+        && request.resource.data.version == resource.data.version + 1
+        && request.resource.data.revision != resource.data.revision;
+      allow delete: if false;
+    }
+
     // Trusted callable backend exclusively writes cart, order and settings records.
     // Customers can read only their own verified account records.
     function verifiedCustomer() { return signedIn() && request.auth.token.get('email_verified', false) == true; }
