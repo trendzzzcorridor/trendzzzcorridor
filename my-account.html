@@ -26,43 +26,66 @@
     <!-- ==================== ACCOUNT INTRODUCTION END ==================== -->
     <!-- ==================== ACCOUNT FORMS START ==================== -->
     <section class="account-panel" aria-label="Your account">
-      <p class="notice">Complete your name and mobile number to shop. Mobile numbers are not verified by SMS.</p>
-      <div id="account-feedback" class="account-feedback" role="status" aria-live="polite"></div>
-      <div id="account-auth"><button type="button" class="button button-secondary account-google-button" id="google-login">Continue with Google</button>
+      <div id="account-auth">
         <div class="account-tabs" role="tablist" aria-label="Account options">
           <button type="button" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel" data-account-tab="login">Login</button>
           <button type="button" id="register-tab" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1" data-account-tab="register">Create account</button>
         </div>
         <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
           <h2>Welcome back.</h2>
-          <p class="account-muted">Sign in with your email and password, or continue with Google.</p>
-          <form id="login-form" class="account-form">
+          <p class="account-muted">Sign in with your email and password.</p>
+          <form id="login-form" class="account-form" novalidate>
             <label class="field">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="150"></label>
             <label class="field">Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="8" maxlength="128"></label>
             
             <button class="button" type="submit">Log in </button>
+            <p id="login-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
         <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
           
-          <p class="account-muted">Create your secure account. Email verification is required before checkout.</p>
-          <form id="register-form" class="account-form">
+          <p class="account-muted">Create your account and verify your email to start shopping.</p>
+          <form id="register-form" class="account-form" novalidate>
             <label class="field">Full name<input name="name" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="80"></label>
             <label class="field">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="150"></label>
+            <label class="field">Mobile number<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 9876543210" required></label>
             <label class="field">Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="128"></label>
             <small>Use a strong unique password.</small>
             <button class="button" type="submit">Create account </button>
+            <p id="register-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
       </div>
-      <div id="account-profile" hidden><p id="account-verification" class="account-verify-message" hidden></p><button type="button" id="send-verification" class="button button-secondary" hidden>Resend verification email</button>
+      <div id="account-profile" hidden>
         <div class="account-profile-heading"><div><p class="eyebrow">CUSTOMER PROFILE</p><h2 id="profile-greeting">Your profile</h2></div><button type="button" class="account-text-link" id="sign-out">Sign out</button></div>
-        <form id="profile-form" class="account-form">
+        <p id="sign-out-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div id="profile-view">
+          <dl class="account-details">
+            <div><dt>Full name</dt><dd id="profile-name">—</dd></div>
+            <div><dt>Email address</dt><dd id="profile-email">—</dd></div>
+            <div><dt>Mobile number</dt><dd id="profile-phone">—</dd></div>
+          </dl>
+          <button type="button" class="button button-secondary" id="edit-profile">Edit profile</button>
+          <p id="profile-view-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <form id="profile-form" class="account-form" novalidate hidden>
           <label class="field">Full name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
           <label class="field">Email address<input name="email" type="email" autocomplete="email" readonly required maxlength="150"></label>
-          <label class="field">Mobile number (required)<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 9876543210" required></label>
+          <label class="field">Mobile number<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 9876543210" required></label>
           <button class="button" type="submit">Save profile</button>
+          <p id="profile-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" id="cancel-profile" class="account-text-link">Back to profile</button>
         </form>
+        <section id="account-verification" class="account-verification-panel" hidden aria-label="Email verification">
+          <p class="account-muted">Verify your email address to start shopping.</p>
+          <div class="account-verification-actions">
+            <button type="button" id="check-verification" class="button button-secondary">Check verification</button>
+            <p id="check-verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" id="send-verification" class="button button-secondary">Resend verification email</button>
+            <p id="verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+        <a id="continue-shopping" class="button" href="product.html" hidden>Continue shopping</a>
         <section class="account-order-history" aria-labelledby="orders-heading"><h3 id="orders-heading">Order history</h3><p>No past order history</p><a class="button button-secondary" href="product.html">Explore the collection</a></section>
         
       </div>

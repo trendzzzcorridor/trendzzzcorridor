@@ -1,4 +1,6 @@
 import { waitForAuth, loadProfile } from './firebase.js';
+import { profileComplete } from './customer-profile.js';
+import { reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 if (!document.querySelector('link[href="css/auth-gate.css"]')) {
   const style = document.createElement('link');
@@ -10,11 +12,12 @@ export async function requireCustomer(next) {
     const user = await waitForAuth();
     if (!user) { showLoginGate(); return false; }
     const profile = await loadProfile(user);
-    if (!profile?.name || !profile?.phone) {
+    if (!profileComplete(profile,user)) {
       window.location.href = 'my-account.html?complete=1&return=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
       return false;
     }
-    if (user.providerData.some(provider => provider.providerId === 'password') && !user.emailVerified) {
+    if (!user.emailVerified) await reload(user);
+    if (!user.emailVerified) {
       window.location.href = 'my-account.html?verify=1&return=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
       return false;
     }

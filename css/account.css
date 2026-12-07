@@ -181,3 +181,16 @@
 }
 
 /* ==================== ACCOUNT LAYOUT END ==================== */
+
+/* Read-only profile by default; editing is an explicit action. */
+.account-details{margin:1.25rem 0;display:grid;gap:0}
+.account-details>div{padding:.9rem 0;border-bottom:1px solid #deded6;min-width:0}
+.account-details dt{color:#72726c;font-size:.75rem;margin-bottom:.3rem}
+.account-details dd{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.account-form .account-feedback,.account-verification-actions .account-feedback,#profile-view .account-feedback{margin:.25rem 0 0}
+.account-form .account-feedback:empty,.account-verification-actions .account-feedback:empty{display:none}
+.account-verification-panel{border-top:1px solid #deded6;margin-top:1.5rem;padding-top:1rem}
+.account-verification-actions{display:grid;gap:.75rem;margin-top:.75rem}
+#continue-shopping{margin-top:1.25rem}
+#cancel-profile{justify-self:start}
+.account-panel button:disabled{cursor:wait;opacity:.65}

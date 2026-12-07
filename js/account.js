@@ -1,93 +1,163 @@
-import { auth, googleLogin, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage } from './firebase.js';
+import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage } from './firebase.js';
+import { validateProfile, profileComplete, safeAccountReturn } from './customer-profile.js';
 import { onAuthStateChanged, sendEmailVerification, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
-const feedback = document.querySelector('#account-feedback');
-const profileForm = document.querySelector('#profile-form');
-const tabs = [...document.querySelectorAll('[data-account-tab]')];
-const params = new URLSearchParams(location.search);
-const returnTo = params.get('return');
-const safeReturn = returnTo && !returnTo.startsWith('/') && !returnTo.includes('://') && /^[a-z0-9._?=&%-]+$/i.test(returnTo) ? returnTo : 'product.html';
-let activeUser = null;
-let customerProfile = null;
-function say(message, error = false) { feedback.textContent = message; feedback.dataset.error = String(error); }
-function selectTab(index) {
-  tabs.forEach((tab, i) => {
-    const selected = i === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+const $=id=>document.getElementById(id);
+const profileForm=$('profile-form'),loginForm=$('login-form'),registerForm=$('register-form');
+const tabs=[...document.querySelectorAll('[data-account-tab]')];
+const params=new URLSearchParams(location.search);
+const returnTo=safeAccountReturn(params.get('return'));
+let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false;
+const say=(id,message='',error=false)=>{const node=$(id);node.textContent=message;node.dataset.error=String(error);};
+const clearProfileFeedback=()=>['profile-view-feedback','profile-feedback','verification-feedback','check-verification-feedback','sign-out-feedback'].forEach(id=>say(id));
+function selectTab(index){
+  tabs.forEach((tab,i)=>{
+    const selected=i===index;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+    $(tab.getAttribute('aria-controls')).hidden=!selected;
   });
 }
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(index));
-  tab.addEventListener('keydown', event => {
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>{if(!busy)selectTab(index);});
+  tab.addEventListener('keydown',event=>{
+    if(busy||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length-1 : (index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
-    selectTab(next); tabs[next].focus();
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    selectTab(next);tabs[next].focus();
   });
 });
-if (params.get('mode') === 'register') selectTab(1);
-async function renderUser(user) {
-  activeUser = user;
-  customerProfile = null;
-  const authenticated = Boolean(user);
-  document.querySelector('#account-auth').hidden = authenticated;
-  document.querySelector('#account-profile').hidden = !authenticated;
-  if (!authenticated) return;
-  profileForm.elements.email.value = user.email || '';
-  profileForm.elements.name.value = user.displayName || '';
-  profileForm.elements.phone.value = '';
-  document.querySelector('#profile-greeting').textContent = 'Complete your profile';
-  try {
-    customerProfile = await loadProfile(user);
-    if (auth.currentUser?.uid !== user.uid) return;
-    profileForm.elements.name.value = customerProfile?.name || user.displayName || '';
-    profileForm.elements.phone.value = customerProfile?.phone || '';
-    document.querySelector('#profile-greeting').textContent = customerProfile?.name ? 'Hello, ' + customerProfile.name.split(' ')[0] + '.' : 'Complete your profile';
-    const requiresVerify = user.providerData.some(p => p.providerId === 'password') && !user.emailVerified;
-    const note = document.querySelector('#account-verification');
-    note.hidden = !requiresVerify;
-    note.textContent = 'Please verify your email address before checkout. Check your inbox, then refresh this page.';
-    document.querySelector('#send-verification').hidden = !requiresVerify;
-    if (params.has('complete') || !customerProfile?.phone) say('Please enter your full name and mobile number to finish setting up your account.');
-    else if (requiresVerify) say('Your profile is saved. Please verify your email before shopping.');
-    else if (returnTo) location.replace(safeReturn);
-    else say('Your account is ready.');
-  } catch (error) { say(authMessage(error), true); }
+if(params.get('mode')==='register')selectTab(1);
+function updateView(){
+  $('profile-name').textContent=customerProfile?.name||activeUser?.displayName||'Not entered';
+  $('profile-email').textContent=activeUser?.email||'Not entered';
+  $('profile-phone').textContent=customerProfile?.phone||'Not entered';
+  $('profile-greeting').textContent=customerProfile?.name?'Hello, '+customerProfile.name.split(' ')[0]+'.':'Your profile';
+  $('account-verification').hidden=Boolean(activeUser?.emailVerified);
+  $('continue-shopping').hidden=!(returnTo&&loaded&&profileComplete(customerProfile,activeUser)&&activeUser.emailVerified);
+  if(returnTo)$('continue-shopping').href=returnTo;
 }
-onAuthStateChanged(auth, renderUser);
-async function run(task) {
-  say('Please wait…');
-  try { await task(); } catch (error) { say(authMessage(error), true); }
+function editProfile(prefill){
+  if(!activeUser||!loaded)return;
+  profileForm.elements.email.value=activeUser.email||'';
+  profileForm.elements.name.value=prefill?.name||customerProfile?.name||activeUser.displayName||'';
+  profileForm.elements.phone.value=prefill?.phone||customerProfile?.phone||'';
+  $('profile-view').hidden=true;profileForm.hidden=false;say('profile-feedback');say('profile-view-feedback');
 }
-document.querySelector('#google-login').addEventListener('click', () => run(async () => { await googleLogin(); }));
-document.querySelector('#login-form').addEventListener('submit', event => {
-  event.preventDefault(); const form=event.currentTarget;
-  if (!form.reportValidity()) return;
-  run(async () => { await emailLogin(form.elements.email.value.trim(), form.elements.password.value); form.reset(); });
-});
-document.querySelector('#register-form').addEventListener('submit', event => {
-  event.preventDefault(); const form=event.currentTarget;
-  if (!form.reportValidity()) return;
-  run(async () => { await emailRegister(form.elements.name.value.trim(), form.elements.email.value.trim(), form.elements.password.value); form.reset(); });
-});
-profileForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!profileForm.reportValidity() || !activeUser) return;
-  run(async () => {
-    await saveProfile(activeUser, profileForm.elements.name.value, profileForm.elements.phone.value);
-    customerProfile = await loadProfile(activeUser);
-    if (activeUser.providerData.some(p => p.providerId === 'password') && !activeUser.emailVerified) say('Profile saved. Verify your email before continuing.');
-    else if (returnTo) location.assign(safeReturn);
-    else say('Profile saved successfully.');
+function viewProfile(){
+  profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();say('profile-feedback');updateView();
+}
+async function renderUser(user,{redirect=false,complete=false}={}){
+  const token=++renderEpoch;
+  activeUser=user;customerProfile=null;loaded=false;clearProfileFeedback();
+  profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
+  $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
+  $('continue-shopping').hidden=true;
+  if(!user)return;
+  $('edit-profile').disabled=true;
+  $('profile-name').textContent='Loading…';$('profile-email').textContent=user.email||'Not entered';$('profile-phone').textContent='Loading…';
+  $('profile-greeting').textContent='Your profile';$('account-verification').hidden=Boolean(user.emailVerified);
+  try{
+    if(!user.emailVerified)await reload(user);
+    const profile=await loadProfile(user);
+    if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
+    customerProfile=profile;loaded=true;updateView();
+    if(!profileComplete(profile,user)){
+      if(complete||params.has('complete')){editProfile();say('profile-feedback','Please enter your full name and mobile number.');}
+      else say('profile-view-feedback','Select Edit profile to complete your details.');
+    }else if(redirect&&returnTo&&user.emailVerified){location.replace(returnTo);}
+  }catch(error){
+    if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
+    $('profile-name').textContent='Unavailable';$('profile-phone').textContent='Unavailable';
+    say('profile-view-feedback','Could not load your profile. Please refresh and try again.',true);
+  }finally{if(token===renderEpoch)$('edit-profile').disabled=!loaded;}
+}
+onAuthStateChanged(auth,user=>{if(!busy)void renderUser(user,{redirect:true});});
+function validForm(form,id){
+  const invalid=[...form.elements].find(field=>field.willValidate&&!field.validity.valid);
+  if(!invalid)return true;
+  const label=invalid.closest('label')?.textContent?.trim()||'Field';
+  say(id,label+': '+invalid.validationMessage,true);invalid.focus();return false;
+}
+async function run(id,task){
+  if(busy)return;
+  busy=true;++renderEpoch;
+  // Disable submit and action buttons while a request is in flight.
+  const buttons=[...document.querySelectorAll('.account-panel button')],before=buttons.map(b=>b.disabled);
+  buttons.forEach(b=>b.disabled=true);say(id,'Please wait…');
+  try{await task();}catch(error){say(id,authMessage(error),true);}
+  finally{
+    busy=false;buttons.forEach((b,i)=>b.disabled=before[i]);
+    $('edit-profile').disabled=Boolean(activeUser)&&!loaded;
+    // Reconcile an unexpected sign-out or account switch during the request.
+    if((auth.currentUser?.uid||null)!==(activeUser?.uid||null))void renderUser(auth.currentUser);
+  }
+}
+loginForm.addEventListener('submit',event=>{
+  event.preventDefault();if(busy||!validForm(loginForm,'login-feedback'))return;
+  run('login-feedback',async()=>{
+    const result=await emailLogin(loginForm.elements.email.value.trim(),loginForm.elements.password.value);
+    loginForm.reset();say('login-feedback');await renderUser(result.user,{redirect:true});
   });
 });
-document.querySelector('#send-verification').addEventListener('click', () => run(async () => {
-  if (!auth.currentUser) return;
-  await reload(auth.currentUser);
-  if (auth.currentUser.emailVerified) { await renderUser(auth.currentUser); return; }
-  await sendEmailVerification(auth.currentUser);
-  say('Verification email sent. Please check your inbox.');
+registerForm.addEventListener('submit',event=>{
+  event.preventDefault();if(busy||!validForm(registerForm,'register-feedback'))return;
+  run('register-feedback',async()=>{
+    const name=registerForm.elements.name.value,phone=registerForm.elements.phone.value;
+    validateProfile(name,phone);
+    const email=registerForm.elements.email.value.trim(),password=registerForm.elements.password.value;
+    try{
+      await emailRegister(name,email,password,phone);
+      // A completed registration returns to the form with its own result.
+      // The customer verifies the email, then signs in normally.
+      await logout();await renderUser(null);registerForm.reset();selectTab(1);
+      say('register-feedback','Account created. Check your inbox to verify your email, then log in.');
+    }catch(error){
+      if(!auth.currentUser)throw error;
+      // Auth and Firestore are not atomic. Keep the new account recoverable
+      // instead of trying to create a duplicate if a later step fails.
+      registerForm.elements.password.value='';say('register-feedback');
+      await renderUser(auth.currentUser,{complete:error.registrationStage==='profile'});
+      if(error.registrationStage==='profile'&&loaded){
+        editProfile({name,phone});say('profile-feedback',error.message,true);
+      }else if(error.registrationStage==='verification'){
+        say('verification-feedback',error.message,true);
+      }else{
+        say('profile-view-feedback',error.registrationStage?error.message:'Your account was created. Please verify your email before shopping.',true);
+      }
+    }
+  });
+});
+$('edit-profile').addEventListener('click',()=>{if(!busy)editProfile();});
+$('cancel-profile').addEventListener('click',()=>{if(!busy)viewProfile();});
+profileForm.addEventListener('submit',event=>{
+  event.preventDefault();if(busy||!activeUser||!loaded||!validForm(profileForm,'profile-feedback'))return;
+  run('profile-feedback',async()=>{
+    const user=activeUser,clean=validateProfile(profileForm.elements.name.value,profileForm.elements.phone.value);
+    await saveProfile(user,clean.name,clean.phone);
+    if(auth.currentUser?.uid!==user.uid)return;
+    customerProfile={...customerProfile,uid:user.uid,email:user.email,...clean};
+    updateView();
+    say('profile-feedback','Profile saved successfully.');
+  });
+});
+$('check-verification').addEventListener('click',()=>run('check-verification-feedback',async()=>{
+  if(!activeUser)return;
+  await reload(activeUser);
+  if(activeUser.emailVerified){
+    if(returnTo&&profileComplete(customerProfile,activeUser)){location.replace(returnTo);return;}
+    $('account-verification').hidden=true;updateView();
+    say('profile-view-feedback','Email verified successfully.');
+    if(!profileForm.hidden)say('profile-feedback','Email verified successfully.');
+  }else say('check-verification-feedback','Your email is not verified yet. Open the link in your inbox and try again.',true);
 }));
-document.querySelector('#sign-out').addEventListener('click', () => run(async () => { await logout(); say('Signed out.'); }));
+$('send-verification').addEventListener('click',()=>run('verification-feedback',async()=>{
+  if(!activeUser)return;
+  if(!profileComplete(customerProfile,activeUser)){
+    say('verification-feedback','Save your profile before requesting a verification email.',true);return;
+  }
+  await reload(activeUser);
+  if(activeUser.emailVerified){updateView();say('profile-view-feedback','Email verified successfully.');return;}
+  await sendEmailVerification(activeUser);say('verification-feedback','Verification email sent. Please check your inbox.');
+}));
+$('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
+  await logout();await renderUser(null);selectTab(0);say('login-feedback','Signed out.');
+}));

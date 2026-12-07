@@ -1,6 +1,7 @@
 // Trendzzz Corridor dedicated Firebase project (public web configuration).
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { validateProfile } from './customer-profile.js';
 import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const firebaseConfig = {
@@ -15,17 +16,29 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
 export const currentUser = () => auth.currentUser;
 export const waitForAuth = () => new Promise(resolve => {
   const unsubscribe = onAuthStateChanged(auth, user => { unsubscribe(); resolve(user); }, () => resolve(null));
 });
-export const googleLogin = () => signInWithPopup(auth, googleProvider);
 export const emailLogin = (email, password) => signInWithEmailAndPassword(auth, email, password);
-export async function emailRegister(name, email, password) {
-  const result = await createUserWithEmailAndPassword(auth, email, password);
-  await updateProfile(result.user, { displayName: name });
-  await sendEmailVerification(result.user);
+export async function emailRegister(name, email, password, phone) {
+  // Validate everything before creating the Auth user; persist the profile
+  // before sending verification, so a normal signup already has a phone.
+  const clean=validateProfile(name,phone);
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  try {
+    await saveProfile(result.user,clean.name,clean.phone);
+  } catch(error) {
+    const failure=new Error('Account created, but your profile could not be saved. Please complete your profile and try again.');
+    failure.registrationStage='profile';throw failure;
+  }
+  // The customer document is the source of truth; display name is optional.
+  try { await updateProfile(result.user,{displayName:clean.name}); } catch(error) { console.warn('Display name update unavailable',error.code); }
+  try { await sendEmailVerification(result.user); }
+  catch(error) {
+    const failure=new Error('Your profile is saved, but the verification email could not be sent. Please use Resend verification email.');
+    failure.registrationStage='verification';throw failure;
+  }
   return result;
 }
 export const logout = () => signOut(auth);
@@ -36,9 +49,7 @@ export async function loadProfile(user) {
 }
 export async function saveProfile(user, name, phone) {
   if (!user) throw new Error('Please sign in.');
-  const cleanName = String(name).trim(), cleanPhone = String(phone).trim();
-  if (cleanName.length < 2 || cleanName.length > 80) throw new Error('Enter your full name.');
-  if (!/^\+?[0-9][0-9\s()-]{7,19}$/.test(cleanPhone)) throw new Error('Enter a valid mobile number with country code if needed.');
+  const {name:cleanName,phone:cleanPhone}=validateProfile(name,phone);
   await setDoc(doc(db, 'customers', user.uid), {
     uid: user.uid, name: cleanName, email: user.email || '', phone: cleanPhone,
     phoneVerified: false, updatedAt: new Date().toISOString()
@@ -46,7 +57,6 @@ export async function saveProfile(user, name, phone) {
 }
 export function authMessage(error) {
   const code = error?.code || '';
-  if (code === 'auth/popup-closed-by-user') return 'Google sign-in was cancelled.';
   if (code === 'auth/email-already-in-use') return 'This email already has an account. Please log in.';
   if (code === 'auth/weak-password') return 'Please use a stronger password.';
   if (code === 'auth/invalid-credential') return 'Email or password is incorrect.';
