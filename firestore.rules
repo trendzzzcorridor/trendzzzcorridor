@@ -83,10 +83,11 @@ service cloud.firestore {
       allow delete: if false;
     }
     // Dev-only stock: never shares the live inventory documents.
+    function isDevAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
     match /devInventory/{productId} {
       // Inventory records contain public product status only; writing remains admin-only.
       allow get, list: if true;
-      allow create, update: if isAdmin()
+      allow create, update: if isDevAdmin()
         && productId.matches('^[a-z][a-z0-9-]{0,59}$')
         && request.resource.data.keys().hasOnly(['productId','status','updatedAt','updatedBy'])
         && request.resource.data.keys().hasAll(['productId','status','updatedAt','updatedBy'])
@@ -99,7 +100,7 @@ service cloud.firestore {
     // Separate colour/size availability overrides. No customer or administrator PII.
     match /devSkuAvailability/{overrideId} {
       allow get, list: if true;
-      allow create, update: if isAdmin()
+      allow create, update: if isDevAdmin()
         && request.resource.data.keys().hasOnly(['productId','variantId','colour','size','status','updatedAt'])
         && request.resource.data.keys().hasAll(['productId','variantId','colour','size','status','updatedAt'])
         && request.resource.data.productId is string
@@ -120,7 +121,7 @@ service cloud.firestore {
     // The published catalogue also clamps counts to its current physical ceiling.
     match /devSkuRemaining/{remainingId} {
       allow get, list: if true;
-      allow create, update: if isAdmin()
+      allow create, update: if isDevAdmin()
         && request.resource.data.keys().hasOnly(['productId','variantId','colour','size','remainingQuantity','physicalCeiling','updatedAt'])
         && request.resource.data.keys().hasAll(['productId','variantId','colour','size','remainingQuantity','physicalCeiling','updatedAt'])
         && request.resource.data.productId is string
@@ -144,18 +145,18 @@ service cloud.firestore {
 
     // Trusted callable backend exclusively writes cart, order and settings records.
     // Customers can read only their own verified account records.
-    function verifiedCustomer() { return signedIn() && request.auth.token.email_verified == true; }
+    function verifiedCustomer() { return signedIn() && request.auth.token.get('email_verified', false) == true; }
     match /devCarts/{uid} {
-      allow get: if isAdmin() || (verifiedCustomer() && isOwner(uid));
-      allow list: if isAdmin();
+      allow get: if isDevAdmin() || (verifiedCustomer() && isOwner(uid));
+      allow list: if isDevAdmin();
       allow write: if false;
     }
     match /devOrders/{orderId} {
-      allow get, list: if isAdmin() || (verifiedCustomer() && resource.data.uid == request.auth.uid);
+      allow get, list: if isDevAdmin() || (verifiedCustomer() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
     match /devStoreConfig/{configId} {
-      allow read: if isAdmin();
+      allow read: if isDevAdmin();
       allow write: if false;
     }
     // Everything else, including production orders, remains locked.
