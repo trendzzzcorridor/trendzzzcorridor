@@ -9,6 +9,7 @@ const params=new URLSearchParams(location.search);
 const returnTo=safeAccountReturn(params.get('return'));
 let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false;
 const say=(id,message='',error=false)=>{const node=$(id);node.textContent=message;node.dataset.error=String(error);};
+const syncProfileActions=()=>['edit-profile','check-verification','send-verification'].forEach(id=>$(id).disabled=busy||!loaded);
 const clearProfileFeedback=()=>['profile-view-feedback','profile-feedback','verification-feedback','check-verification-feedback','sign-out-feedback'].forEach(id=>say(id));
 function selectTab(index){
   tabs.forEach((tab,i)=>{
@@ -52,7 +53,7 @@ async function renderUser(user,{redirect=false,complete=false}={}){
   $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
   $('continue-shopping').hidden=true;
   if(!user)return;
-  $('edit-profile').disabled=true;
+  syncProfileActions();
   $('profile-name').textContent='Loading…';$('profile-email').textContent=user.email||'Not entered';$('profile-phone').textContent='Loading…';
   $('profile-greeting').textContent='Your profile';$('account-verification').hidden=Boolean(user.emailVerified);
   try{
@@ -68,7 +69,7 @@ async function renderUser(user,{redirect=false,complete=false}={}){
     if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
     $('profile-name').textContent='Unavailable';$('profile-phone').textContent='Unavailable';
     say('profile-view-feedback','Could not load your profile. Please refresh and try again.',true);
-  }finally{if(token===renderEpoch)$('edit-profile').disabled=!loaded;}
+  }finally{if(token===renderEpoch)syncProfileActions();}
 }
 onAuthStateChanged(auth,user=>{if(!busy)void renderUser(user,{redirect:true});});
 function validForm(form,id){
@@ -86,7 +87,7 @@ async function run(id,task){
   try{await task();}catch(error){say(id,authMessage(error),true);}
   finally{
     busy=false;buttons.forEach((b,i)=>b.disabled=before[i]);
-    $('edit-profile').disabled=Boolean(activeUser)&&!loaded;
+    syncProfileActions();
     // Reconcile an unexpected sign-out or account switch during the request.
     if((auth.currentUser?.uid||null)!==(activeUser?.uid||null))void renderUser(auth.currentUser);
   }
