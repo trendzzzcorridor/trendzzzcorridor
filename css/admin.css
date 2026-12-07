@@ -470,3 +470,5 @@
 }
 
 /* ==================== EXPORT REVIEW END ==================== */
+
+#admin-private>section{margin:2rem 0} .admin-navigation a{padding:.65rem;border:1px solid #ddd;text-decoration:none}.admin-order-card{border:1px solid #deddd3;padding:1rem;margin:.75rem 0;overflow-wrap:anywhere}.admin-order-card summary{cursor:pointer;font-weight:500}.admin-order-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}.admin-order-feedback{color:#963d2e}.admin-order-card .admin-table-wrap{margin:1rem 0}

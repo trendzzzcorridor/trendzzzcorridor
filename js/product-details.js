@@ -126,7 +126,7 @@ function renderProduct(product) {
           <fieldset class="pd-option-group"><legend class="sr-only">Choose a size</legend><div class="pd-option-list">${product.sizes.map(size => `<label class="pd-option"><input type="radio" name="size" value="${escapeHTML(size)}" required><span>${escapeHTML(size)}<small class="pd-size-stock"></small></span></label>`).join('')}</div></fieldset>
           ${product.colors?.length ? `<fieldset class="pd-option-group"><legend>COLOUR</legend><div class="pd-option-list">${product.colors.map((color, index) => `<label class="pd-option pd-color-option"><input type="radio" name="color" value="${escapeHTML(color)}" ${color === firstColor ? 'checked' : ''}><span>${escapeHTML(color)}</span></label>`).join('')}</div></fieldset>` : ''}
           <div class="pd-purchase-row"><div class="pd-quantity"><button type="button" id="quantity-decrease" aria-label="Decrease quantity">−</button><label class="sr-only" for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="${Math.max(1, availableQuantity(product))}" value="1" step="1" inputmode="numeric" required><button type="button" id="quantity-increase" aria-label="Increase quantity">+</button></div><button type="submit" class="pd-primary" id="add-to-cart" name="action" value="add">Add to bag </button></div>
-          <button type="submit" class="pd-secondary" id="buy-now" name="action" value="buy">Review bag</button>
+          <button type="submit" class="pd-secondary" id="buy-now" name="action" value="buy">Proceed to checkout</button>
           <p id="purchase-feedback" class="pd-feedback" role="status"></p>
         </form>
         
@@ -230,7 +230,7 @@ function bindPurchaseForm(product) {
         feedback.textContent='The price has changed. Review the updated price and select Add to bag again.';
         return;
       }
-      const saved=addToCart(latest,String(values.get('size')||''),latestVariant.id,quantity);
+      const saved=await addToCart(latest,String(values.get('size')||''),latestVariant.id,quantity);
       if (!saved) {
         refreshPurchaseLimits();
         delete feedback.dataset.stockMessage;

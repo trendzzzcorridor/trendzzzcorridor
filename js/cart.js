@@ -1,201 +1,89 @@
-import { requireCustomer } from './auth-gate.js';
-import { getProducts, formatPrice, escapeHTML, setupImages, renderError, getCart, saveCart, showToast, categoryConfig, variantFor, skuQuantity, skuLineKey, productURL, pricingFor, skuLineAmount } from './common.js';
-
-// ==================== CART DATA AND STOCK START ====================
-const cartContainer = document.querySelector('#cart-content');
-const cartNotice = document.querySelector('#cart-notice');
-const checkoutDialog = document.querySelector('#checkout-dialog');
-const checkoutContent = document.querySelector('#checkout-content');
-let productsById = new Map();
-let cartItems = [];
-let isSavingCart = false;
-let cartReady = false;
-let quantityUpdating = false;
-
-function setNotice(message) {
-  cartNotice.textContent = message;
-  cartNotice.hidden = !message;
+import {requireCustomer} from './auth-gate.js';
+import {getProducts,formatPrice,escapeHTML,setupImages,variantFor,skuQuantity,pricingFor,productURL,overrideKey} from './common.js';
+import {auth,loadProfile} from './firebase.js';
+import {accountCart,loadAccountCart,changeAccountCart,placeAccountOrder,orderWhatsApp} from './order-client.js';
+const root=document.querySelector('#cart-content'),notice=document.querySelector('#cart-notice'),dialog=document.querySelector('#checkout-dialog'),content=document.querySelector('#checkout-content');
+const e=escapeHTML,money=p=>formatPrice(p/100);
+let cart=null,products=new Map(),busy=false,ready=false,checkout=null,completed=false,profile=null;
+function say(message){notice.textContent=message;notice.hidden=!message;}
+async function fresh(){
+  const c=await loadAccountCart();
+  const list=await getProducts({refresh:true});
+  if(!list.length||list.some(p=>!p.inventoryVerified))throw Error('Availability could not be verified. Your bag is unchanged.');
+  products=new Map(list.map(p=>[p.id,p]));cart=accountCart()||c;return cart;
 }
-
-function persistCart(items) {
-  isSavingCart = true;
-  let saved = false;
-  try { saved = saveCart(items); } finally { isSavingCart = false; }
-  if (!saved) setNotice('Your browser could not save this bag. Check that browser storage is enabled and try again.');
-  return saved;
+function project(line){
+  const p=products.get(line.id),v=variantFor(p,line.variantId);
+  const valid=v&&v.name===line.color;
+  const price=valid?pricingFor(p,v.id):null;
+  const unitPaise=price?Math.round(price.price*100):0;
+  const available=valid?skuQuantity(p,v.id,line.size):0;
+  return {...line,name:p?.name||line.name||line.id,product:p,variant:valid?v:null,unitPaise,linePaise:unitPaise*line.quantity,available,ok:!!price&&available>=line.quantity};
 }
-
-// Each bag line is limited independently by product + colour ID + size.
-function reconcileCart() {
-  const originalItems = getCart();
-  const stockUsed = new Map();
-  const reconciled = [];
-  for (const item of originalItems) {
-    const product = productsById.get(item.id);
-    const variant=variantFor(product,item.variantId);
-    if (!product || !variant || variant.name!==item.color || !Object.hasOwn(variant.stockBySize,item.size)) continue;
-    const key=skuLineKey(item);
-    const availableStock=Math.max(0,skuQuantity(product,variant.id,item.size)-(stockUsed.get(key)||0));
-    const quantity = Math.min(99, availableStock, Math.floor(Number(item.quantity) || 0));
-    if (quantity < 1) continue;
-    const existing = reconciled.find(entry => skuLineKey(entry)===key);
-    if (existing) {
-      const mergedQuantity = Math.min(99, existing.quantity + quantity);
-      stockUsed.set(key, (stockUsed.get(key) || 0) + mergedQuantity - existing.quantity);
-      existing.quantity = mergedQuantity;
-    } else {
-      reconciled.push({id:item.id,variantId:item.variantId,size:item.size,color:item.color,quantity});
-      stockUsed.set(key, (stockUsed.get(key) || 0) + quantity);
-    }
-  }
-  cartItems = reconciled;
-  if (JSON.stringify(originalItems) !== JSON.stringify(reconciled)) {
-    if (persistCart(reconciled)) setNotice('Your bag has been updated to match the current catalogue. Unavailable options were removed and quantities were adjusted to available stock.');
-  }
+function lines(){return (cart?.items||[]).map(project);}
+function subtotal(ls){return ls.reduce((n,l)=>n+l.linePaise,0);}
+function render(){
+  const ls=lines();
+  document.querySelector('#bag-item-count').textContent='('+ls.reduce((n,l)=>n+l.quantity,0)+')';
+  if(!ls.length){root.innerHTML='<section class="cart-empty"><h2>Your bag is empty.</h2><a class="cart-primary" href="product.html">Explore the collection</a></section>';return;}
+  root.innerHTML='<div class="cart-layout"><section class="cart-items" aria-label="Items in your bag">'+ls.map((l,i)=>{
+    const link=l.product?productURL({...l.product,selectedVariantId:l.variantId}):'product.html';
+    return '<article class="cart-item" data-index="'+i+'">'+(l.variant?'<a class="cart-item-image" href="'+e(link)+'"><img src="'+e(l.variant.image)+'" alt="'+e(l.name)+'"></a>':'')+'<div class="cart-item-detail"><h2>'+e(l.name)+'</h2><p class="cart-item-options">'+e(l.color)+' / '+e(l.size)+'</p><p>'+money(l.unitPaise)+' each</p><p>'+ (l.ok?'':'<strong>Only '+l.available+' available. Adjust or remove this item.</strong>')+'</p><div class="cart-item-bottom"><div class="cart-quantity"><button type="button" data-action="decrease" aria-label="Decrease quantity" '+(l.quantity<=1?'disabled':'')+'>−</button><input type="number" data-quantity min="1" max="'+Math.max(1,Math.min(99,l.available))+'" value="'+l.quantity+'" aria-label="Quantity"><button type="button" data-action="increase" aria-label="Increase quantity" '+(l.quantity>=Math.min(99,l.available)?'disabled':'')+'>+</button></div><button type="button" class="cart-remove" data-action="remove">Remove</button></div></div><p class="cart-line-total">'+money(l.linePaise)+'</p></article>';
+  }).join('')+'</section><aside class="cart-summary"><h2>Order summary</h2><dl class="cart-totals"><div><dt>Subtotal</dt><dd>'+money(subtotal(ls))+'</dd></div><div><dt>Delivery</dt><dd>To be confirmed</dd></div></dl><p class="cart-summary-note">No payment is taken now. Confirm your order and delivery charges with us on WhatsApp.</p><button type="button" id="open-checkout" class="cart-primary" '+(ls.every(l=>l.ok)?'':'disabled')+'>Proceed to checkout</button></aside></div>';
+  setupImages(root);
 }
-
-function totalQuantity() { return cartItems.reduce((total, item) => total + item.quantity, 0); }
-function subtotal() { return cartItems.reduce((cents,item)=>cents+Math.round(skuLineAmount(productsById.get(item.id),item)*100),0)/100; }
-function maximumForItem(item) {
-  const otherQuantity = cartItems.filter(entry => entry !== item && skuLineKey(entry)===skuLineKey(item)).reduce((total, entry) => total + entry.quantity, 0);
-  return Math.max(0, Math.min(99, skuQuantity(productsById.get(item.id),item.variantId,item.size)-otherQuantity));
+async function mutate(action,index,quantity){
+  if(busy||!cart)return;
+  const line=cart.items[index];if(!line)return;
+  busy=true;root.setAttribute('aria-busy','true');
+  try{cart=await changeAccountCart(action,{id:line.id,variantId:line.variantId,color:line.color,size:line.size,quantity:action==='remove'?line.quantity:quantity},cart.revision);say('');}
+  catch(error){say(error.message||'Unable to update your bag. Refresh and try again.');try{await fresh();}catch{}}
+  finally{busy=false;root.removeAttribute('aria-busy');render();}
 }
-// ==================== CART DATA AND STOCK END ====================
-
-// ==================== CART RENDERING START ====================
-function renderCart() {
-  document.querySelector('#bag-item-count').textContent = `(${totalQuantity()})`;
-  if (!cartItems.length) {
-    cartContainer.innerHTML = `<section class="cart-empty"><div class="cart-empty-mark" aria-hidden="true">tc.</div><h2>A little room for something good.</h2><p>Your bag is empty. Find the pieces you’ll keep coming back to.</p><a href="product.html" class="cart-primary">Explore the collection </a></section>`;
-    return;
-  }
-  cartContainer.innerHTML = `<div class="cart-layout"><section class="cart-items" aria-label="Items in your bag"><div class="cart-table-labels"><span>YOUR SELECTION</span><span>TOTAL</span></div>${cartItems.map((item, index) => {
-    const product = productsById.get(item.id);
-    const variant=variantFor(product,item.variantId);
-    const productUrl=productURL({...product,selectedVariantId:item.variantId});
-    return `<article class="cart-item" data-cart-index="${index}"><a href="${productUrl}" class="cart-item-image" tabindex="-1" aria-hidden="true"><img src="${escapeHTML(variant.image)}" alt="${escapeHTML(product.name)}" width="1200" height="1600" loading="lazy"></a><div class="cart-item-detail"><p class="cart-item-category">${escapeHTML(categoryConfig[product.category]?.label || product.category)}</p><h2><a href="${productUrl}">${escapeHTML(product.name)}</a></h2><p class="cart-item-options">Size: ${escapeHTML(item.size)}${item.color ? ` <span aria-hidden="true">/</span> Colour: ${escapeHTML(item.color)}` : ''}</p><p class="cart-unit-price">${formatPrice(pricingFor(product,item.variantId).price)} each</p><div class="cart-item-bottom"><div class="cart-quantity"><button type="button" data-cart-action="decrease" aria-label="Decrease quantity of ${escapeHTML(product.name)}, size ${escapeHTML(item.size)}" ${item.quantity <= 1 ? 'disabled' : ''}>−</button><label class="sr-only" for="cart-quantity-${index}">Quantity for ${escapeHTML(product.name)}, size ${escapeHTML(item.size)}${item.color ? `, ${escapeHTML(item.color)}` : ''}</label><input id="cart-quantity-${index}" type="number" value="${item.quantity}" min="1" max="${maximumForItem(item)}" step="1" inputmode="numeric" data-cart-quantity><button type="button" data-cart-action="increase" aria-label="Increase quantity of ${escapeHTML(product.name)}, size ${escapeHTML(item.size)}" ${item.quantity >= maximumForItem(item) ? 'disabled' : ''}>+</button></div><button type="button" class="cart-remove" data-cart-action="remove" aria-label="Remove ${escapeHTML(product.name)}, size ${escapeHTML(item.size)} from bag">Remove</button></div></div><p class="cart-line-total">${formatPrice(skuLineAmount(product,item))}</p></article>`;
-  }).join('')}</section><aside class="cart-summary" aria-labelledby="summary-heading"><h2 id="summary-heading">Order summary</h2><dl class="cart-totals"><div><dt>Subtotal (${totalQuantity()} ${totalQuantity() === 1 ? 'item' : 'items'})</dt><dd>${formatPrice(subtotal())}</dd></div><div><dt>Delivery</dt><dd>Not yet calculated</dd></div><div class="cart-total"><dt>Bag total</dt><dd>${formatPrice(subtotal())}</dd></div></dl><p class="cart-summary-note">Online ordering is not available yet.</p><button type="button" class="cart-primary" id="open-checkout">Review bag </button></aside></div>`;
-  setupImages(cartContainer);
-}
-// ==================== CART RENDERING END ====================
-
-// ==================== CART INTERACTIONS START ====================
-async function updateQuantity(index, requestedQuantity, focusSelector) {
-  const originalItem=cartItems[index];
-  if(!originalItem||quantityUpdating)return;
-  quantityUpdating=true;
-  try {
-    const fresh=await getProducts({refresh:true});
-    if(!fresh.length||fresh.some(p=>!p.inventoryVerified))throw Error('Availability cannot be verified. Your saved bag has not been changed.');
-    productsById=new Map(fresh.map(p=>[p.id,p]));
-    reconcileCart();
-    index=cartItems.findIndex(item=>skuLineKey(item)===skuLineKey(originalItem));
-    if(index<0){renderCart();return;}
-  const item=cartItems[index];
-  const maximum = maximumForItem(item);
-  const validQuantity = Number.isInteger(requestedQuantity) && requestedQuantity >= 1 && requestedQuantity <= maximum;
-  const quantity = Math.max(1, Math.min(maximum, Math.floor(Number(requestedQuantity) || 1)));
-  if (!validQuantity) setNotice(`Choose a whole quantity from 1 to ${maximum} for this item. Your quantity has been adjusted.`);
-  else setNotice('');
-  const nextItems = cartItems.map((entry, entryIndex) => entryIndex === index ? { ...entry, quantity } : { ...entry });
-  persistCart(nextItems);
-  cartItems = nextItems;
-  renderCart();
-  if (focusSelector) cartContainer.querySelector(focusSelector)?.focus();
-  }catch(error){setNotice(error.message);renderCart();}
-  finally{quantityUpdating=false;}
-}
-
-cartContainer.addEventListener('click', event => {
-  if(quantityUpdating)return;
-  const checkoutButton = event.target.closest('#open-checkout');
-  if (checkoutButton) { openCheckout(); return; }
-  const button = event.target.closest('[data-cart-action]');
-  if (!button) return;
-  const index = Number(button.closest('[data-cart-index]').dataset.cartIndex);
-  const item = cartItems[index];
-  if (!item) return;
-  const action = button.dataset.cartAction;
-  if (action === 'remove') {
-    const nextItems = cartItems.filter((entry, entryIndex) => entryIndex !== index);
-    const saved = persistCart(nextItems);
-    cartItems = nextItems;
-    if (saved) { setNotice('Item removed from your bag.'); showToast('Item removed'); }
-    renderCart();
-    (cartContainer.querySelector(`[data-cart-index="${Math.min(index, cartItems.length - 1)}"] .cart-remove`) || cartContainer.querySelector('.cart-primary'))?.focus();
-    return;
-  }
-  updateQuantity(index, item.quantity + (action === 'increase' ? 1 : -1), `[data-cart-index="${index}"] [data-cart-action="${action}"]`);
+root.addEventListener('click',event=>{
+  if(busy)return;
+  if(event.target.closest('#open-checkout')){void openCheckout();return;}
+  const b=event.target.closest('[data-action]');if(!b)return;
+  const i=Number(b.closest('[data-index]').dataset.index),line=cart.items[i];if(!line)return;
+  void mutate(b.dataset.action==='remove'?'remove':'set',i,line.quantity+(b.dataset.action==='increase'?1:-1));
 });
-
-cartContainer.addEventListener('change', event => {
-  if (!event.target.matches('[data-cart-quantity]')) return;
-  const index = Number(event.target.closest('[data-cart-index]').dataset.cartIndex);
-  updateQuantity(index, Number(event.target.value), `#cart-quantity-${index}`);
-});
-
-function refreshFromStorage() {
-  if (!cartReady || isSavingCart) return;
-  reconcileCart();
-  renderCart();
-  if (checkoutDialog.open) renderCheckout();
+root.addEventListener('change',event=>{if(!event.target.matches('[data-quantity]'))return;const i=Number(event.target.closest('[data-index]').dataset.index),n=Number(event.target.value);if(!Number.isInteger(n)||n<1||n>99){render();say('Choose a whole quantity between 1 and 99.');return;}void mutate('set',i,n);});
+function showCheckout(ls){
+  checkout={revision:cart.revision,prices:ls.map(l=>({key:overrideKey(l.id,l.variantId,l.size),unitPaise:l.unitPaise}))};completed=false;
+  content.innerHTML='<h2 id="checkout-title">Checkout</h2><p>'+e(profile.name)+'<br>'+e(profile.email)+'<br>'+e(profile.phone)+'</p><ul class="cart-dialog-list">'+ls.map(l=>'<li><span>'+e(l.name)+'<small>'+e(l.color)+' / '+e(l.size)+' · Quantity '+l.quantity+'</small></span><span>'+money(l.linePaise)+'</span></li>').join('')+'</ul><div class="cart-dialog-total"><span>Product total</span><span>'+money(subtotal(ls))+'</span></div><p>Delivery charges and payment will be confirmed with our team.</p><form id="place-order-form" class="checkout-fields"><h3>Delivery address</h3><label>House / street<input name="street" required minlength="5" maxlength="200" autocomplete="street-address"></label><label>Landmark (optional)<input name="landmark" maxlength="100"></label><label>City<input name="city" required maxlength="80" minlength="2" autocomplete="address-level2"></label><label>State<input name="state" required maxlength="80" minlength="2" autocomplete="address-level1"></label><label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" inputmode="numeric" autocomplete="postal-code"></label><p>Country: India</p><p>Your order request and contact details will be saved for our team. WhatsApp will open with your product selection. No payment is collected now.</p><button class="cart-primary" type="submit">Place order</button><p id="place-order-feedback" role="status" aria-live="polite"></p></form>';
+  if(!dialog.open)dialog.showModal();
 }
-window.addEventListener('storage', refreshFromStorage);
-window.addEventListener('cart-updated', refreshFromStorage);
-// ==================== CART INTERACTIONS END ====================
-
-// ==================== DEMO CHECKOUT START ====================
-function renderCheckout() {
-  if (!cartItems.length) {
-    checkoutContent.innerHTML = `<h2 id="checkout-title">Your bag is empty.</h2><p>Explore the collection to add items to your bag.</p><a class="cart-primary" href="product.html">Explore the collection</a>`;
-    return;
-  }
-  checkoutContent.innerHTML = `<h2 id="checkout-title">One last look.</h2><p>Online ordering and payment are not available yet.</p><ul class="cart-dialog-list">${cartItems.map(item => {
-    const product = productsById.get(item.id);
-    return `<li><span>${escapeHTML(product.name)}<small>${escapeHTML(item.size)}${item.color ? ` / ${escapeHTML(item.color)}` : ''} · Quantity ${item.quantity}</small></span><span>${formatPrice(skuLineAmount(product,item))}</span></li>`;
-  }).join('')}</ul><div class="cart-dialog-total"><span>Bag total</span><span>${formatPrice(subtotal())}</span></div><p>Delivery and final charges have not been calculated.</p><button type="button" class="cart-primary" id="finish-checkout-preview">Back to bag </button>`;
-}
-
-async function openCheckout() {
-  if (!await requireCustomer()) return;
+async function openCheckout(){
+  if(busy)return;busy=true;
   try{
-    const fresh=await getProducts({refresh:true});
-    if(!fresh.length||fresh.some(p=>!p.inventoryVerified))throw Error('Availability cannot be verified. Your saved bag has not been changed.');
-    productsById=new Map(fresh.map(p=>[p.id,p]));
-    reconcileCart();renderCart();renderCheckout();
-    if(!checkoutDialog.open)checkoutDialog.showModal();
-  }catch(error){setNotice(error.message);}
+    if(!await requireCustomer())return;
+    await fresh();render();const ls=lines();
+    if(!ls.length||!ls.every(l=>l.ok))throw Error('Review the available options in your bag first.');
+    profile=await loadProfile(auth.currentUser);
+    if(!profile)throw Error('Complete your profile first.');
+    showCheckout(ls);say('');
+  }catch(error){say(error.message||'Could not open checkout.');}finally{busy=false;}
 }
-
-checkoutDialog.querySelector('[data-close-checkout]').addEventListener('click', () => checkoutDialog.close());
-checkoutDialog.addEventListener('click', event => {
-  if (event.target.closest('#finish-checkout-preview')) {
-    checkoutDialog.close();
-    return;
-  }
-  if (event.target !== checkoutDialog) return;
-  const bounds = checkoutDialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) checkoutDialog.close();
+content.addEventListener('submit',async event=>{
+  if(!event.target.matches('#place-order-form'))return;event.preventDefault();
+  if(busy||completed||!checkout||!event.target.reportValidity())return;
+  const form=event.target,feedback=form.querySelector('#place-order-feedback'),button=form.querySelector('button[type=submit]');
+  const attempt=checkout;busy=true;button.disabled=true;feedback.textContent='Saving your order…';
+  try{
+    const address=Object.fromEntries(new FormData(form));
+    const order=await placeAccountOrder(attempt.revision,attempt.prices,address);
+    completed=true;checkout=null;
+    const url=orderWhatsApp(order);
+    content.innerHTML='<h2 id="checkout-title">Order request received</h2><p>'+e(order.orderId)+'</p><p>Your request is saved. Tap Send in WhatsApp to contact us. No stock is reserved until confirmation.</p><a class="cart-primary" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a><p><a href="my-account.html">View order history</a></p>';
+    // Persisted request first. Same-window navigation avoids popup blockers; history retains the link.
+    location.assign(url);
+  }catch(error){feedback.textContent=(error.message||'Could not save order.')+' If the response was interrupted, retry this same request or check My account before ordering again.';}
+  finally{busy=false;button.disabled=false;if(completed){cart=accountCart()||cart;render();}}
 });
-checkoutDialog.addEventListener('close', () => cartContainer.querySelector('#open-checkout')?.focus());
-// ==================== DEMO CHECKOUT END ====================
-
-// ==================== CART LOADING START ====================
-async function initializeCart() {
-  if (!await requireCustomer()) return;
-  try {
-    const products = await getProducts();
-    if(!products.length||products.some(p=>!p.inventoryVerified))throw Error('Inventory verification unavailable; preserve saved bag.');
-    productsById = new Map(products.map(product => [product.id, product]));
-    reconcileCart();
-    renderCart();
-    cartReady = true;
-    if (new URLSearchParams(window.location.search).get('checkout') === '1' && cartItems.length) openCheckout();
-  } catch (error) {
-    renderError(cartContainer, 'We could not load the catalogue to calculate your bag. Your saved bag has not been changed. Please refresh the page and try again.');
-  }
-}
-
-initializeCart();
-// ==================== CART LOADING END ====================
-
+dialog.querySelector('[data-close-checkout]').addEventListener('click',()=>{if(!busy)dialog.close();});
+dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+window.addEventListener('cart-updated',()=>{if(!ready||busy)return;const next=accountCart();if(!next){cart=null;render();return;}cart=next;render();if(dialog.open&&!completed&&checkout&&checkout.revision!==cart.revision){dialog.close();checkout=null;say('Your bag changed. Please review it again.');}});
+(async()=>{
+  try{if(!await requireCustomer()){root.textContent='Log in to view your shopping bag.';return;}await fresh();ready=true;render();if(new URLSearchParams(location.search).get('checkout')==='1'&&cart.items.length)await openCheckout();}
+  catch(error){root.textContent='Could not load your account bag. Please refresh and try again.';say(error.message||'Order service unavailable.');}
+})();

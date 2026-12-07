@@ -2,6 +2,8 @@ import { auth, emailLogin, logout, authMessage } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, collection, doc, getDocs, getDocsFromServer, setDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getProducts, overrideKey } from './common.js';
+import { DEV_COLLECTIONS } from './order-client.js';
+import { startAdminOrders,stopAdminOrders } from './admin-orders.js';
 import { validRemainingQuantity, remainingRecordMatches } from './inventory.js';
 const db = getFirestore(auth.app);
 const $ = id => document.getElementById(id);
@@ -10,6 +12,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&
 let authorized = false;
 onAuthStateChanged(auth, async user => {
   authorized = false;
+  stopAdminOrders();
   $('admin-private').hidden = true;
   $('admin-signin').hidden = true;
   if (!user) { status('Please sign in with an approved administrator account.'); $('admin-signin').hidden = false; return; }
@@ -23,6 +26,7 @@ onAuthStateChanged(auth, async user => {
     authorized = true;
     $('admin-private').hidden = false;
     status('Administrator verified: ' + (user.email || 'approved account'));
+    startAdminOrders(renderInventory);
     await Promise.all([renderInventory(), renderCustomers()]);
   } catch (error) { status('Administrator verification failed: ' + authMessage(error)); }
 });
@@ -37,7 +41,7 @@ $('admin-signout').addEventListener('click', () => logout());
 async function renderInventory() {
   const root=$('admin-inventory-list');
   try{
-    const [products,masters,sku,quantities]=await Promise.all([getProducts({refresh:true}),getDocsFromServer(collection(db,'inventory')),getDocsFromServer(collection(db,'skuAvailability')),getDocsFromServer(collection(db,'skuRemaining'))]);
+    const [products,masters,sku,quantities]=await Promise.all([getProducts({refresh:true}),getDocsFromServer(collection(db,DEV_COLLECTIONS.inventory)),getDocsFromServer(collection(db,DEV_COLLECTIONS.availability)),getDocsFromServer(collection(db,DEV_COLLECTIONS.remaining))]);
     if(!authorized)return;
     const byId=new Map(masters.docs.map(d=>[d.id,d.data()]));
     const bySku=new Map(sku.docs.map(d=>[d.id,d.data()]));
@@ -67,9 +71,9 @@ async function renderInventory() {
         try{
           const payload={productId:product.id,status:select.value,updatedAt:new Date().toISOString()};
           if(variant){
-            await setDoc(doc(db,'skuAvailability',key),{...payload,variantId:variant.id,colour:variant.name,size});
+            await setDoc(doc(db,DEV_COLLECTIONS.availability,key),{...payload,variantId:variant.id,colour:variant.name,size});
           }else{
-            await setDoc(doc(db,'inventory',product.id),{...payload,updatedBy:auth.currentUser.uid});
+            await setDoc(doc(db,DEV_COLLECTIONS.inventory,product.id),{...payload,updatedBy:auth.currentUser.uid});
           }
           status('Saved '+label+'. The store uses the override on its next verified inventory read.');
           await renderInventory();
@@ -131,7 +135,7 @@ async function renderInventory() {
           const fresh=latest?.colorVariants.find(v=>v.id===variant.id&&v.name===variant.name);
           if(!latest?.inventoryVerified||!fresh||Object.keys(fresh.stockBySize).length!==fields.length||fields.some(f=>fresh.stockBySize[f.size]!==f.physical))throw Error('The published stock or colour has changed. Refresh the dashboard before editing.');
           await runTransaction(db,async transaction=>{
-            const refs=fields.map(f=>doc(db,'skuRemaining',f.key));
+            const refs=fields.map(f=>doc(db,DEV_COLLECTIONS.remaining,f.key));
             const snapshots=await Promise.all(refs.map(ref=>transaction.get(ref)));
             // Check every size in this colour, not only the edited ones, so
             // a concurrent sale cannot silently invalidate the target total.
@@ -143,7 +147,7 @@ async function renderInventory() {
             const updatedAt=new Date().toISOString();
             for(const f of edits){
               if(!validRemainingQuantity(f.remaining,f.physical))throw Error('Quantity exceeds the physical stock limit.');
-              transaction.set(doc(db,'skuRemaining',f.key),{productId:product.id,variantId:variant.id,colour:variant.name,size:f.size,remainingQuantity:f.remaining,physicalCeiling:f.physical,updatedAt});
+              transaction.set(doc(db,DEV_COLLECTIONS.remaining,f.key),{productId:product.id,variantId:variant.id,colour:variant.name,size:f.size,remainingQuantity:f.remaining,physicalCeiling:f.physical,updatedAt});
             }
           });
           status('Saved remaining stock for '+product.name+' / '+variant.name+'. Customers see it on the next verified inventory read.');

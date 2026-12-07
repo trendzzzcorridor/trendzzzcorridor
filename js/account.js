@@ -1,4 +1,5 @@
 import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage, sendCustomerVerification } from './firebase.js';
+import { watchOrders,orderWhatsApp,statusLabel } from './order-client.js';
 import { validateProfile, profileComplete, safeAccountReturn } from './customer-profile.js';
 import { verificationCooldown, VERIFICATION_KEY_PREFIX } from './verification-cooldown.js';
 import { onAuthStateChanged, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -8,7 +9,7 @@ const profileForm=$('profile-form'),loginForm=$('login-form'),registerForm=$('re
 const tabs=[...document.querySelectorAll('[data-account-tab]')];
 const params=new URLSearchParams(location.search);
 const returnTo=safeAccountReturn(params.get('return'));
-let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false;
+let activeUser=null,customerProfile=null,busy=false,renderEpoch=0,loaded=false,stopHistory=null;
 const say=(id,message='',error=false)=>{const node=$(id);node.textContent=message;node.dataset.error=String(error);};
 function syncResendButton(){
   const button=$('send-verification');
@@ -71,6 +72,7 @@ function viewProfile(){
 }
 async function renderUser(user,{redirect=false,complete=false}={}){
   const token=++renderEpoch;
+  stopHistory?.();stopHistory=null;$('customer-orders').textContent='No past order history';
   activeUser=user;customerProfile=null;loaded=false;clearProfileFeedback();
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
   $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
@@ -84,6 +86,7 @@ async function renderUser(user,{redirect=false,complete=false}={}){
     const profile=await loadProfile(user);
     if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
     customerProfile=profile;loaded=true;updateView();
+    if(user.emailVerified)startHistory(user);
     if(!profileComplete(profile,user)){
       if(complete||params.has('complete')){editProfile();say('profile-feedback','Please enter your full name and mobile number.');}
       else say('profile-view-feedback','Select Edit profile to complete your details.');
@@ -168,7 +171,7 @@ $('check-verification').addEventListener('click',()=>run('check-verification-fee
   await reload(activeUser);
   if(activeUser.emailVerified){
     if(returnTo&&profileComplete(customerProfile,activeUser)){location.replace(returnTo);return;}
-    $('account-verification').hidden=true;updateView();
+    $('account-verification').hidden=true;updateView();startHistory(activeUser);
     say('profile-view-feedback','Email verified successfully.');
     if(!profileForm.hidden)say('profile-feedback','Email verified successfully.');
   }else say('check-verification-feedback','Your email is not verified yet. Open the link in your inbox and try again.',true);
@@ -195,3 +198,19 @@ $('send-verification').addEventListener('click',()=>{
 $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
   await logout();await renderUser(null);selectTab(0);say('login-feedback','Signed out.');
 }));
+
+function startHistory(user){
+  stopHistory?.();const root=$('customer-orders'),uid=user.uid;
+  root.textContent='Loading your orders…';
+  stopHistory=watchOrders(uid,orders=>{
+    if(auth.currentUser?.uid!==uid)return;
+    root.replaceChildren();if(!orders.length){root.textContent='No past order history';return;}
+    for(const order of orders){
+      const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent=order.orderId+' · '+statusLabel(order.status);d.append(summary);
+      for(const l of order.items){const p=document.createElement('p');p.textContent=l.name+' / '+l.color+' / '+l.size+' × '+l.quantity;d.append(p);}
+      const total=document.createElement('p');total.textContent='Product total: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(order.subtotalPaise/100)+' · '+statusLabel(order.status);d.append(total);
+      if(order.status==='PENDING'){try{const a=document.createElement('a');a.href=orderWhatsApp(order);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Continue on WhatsApp';d.append(a);}catch{}}
+      root.append(d);
+    }
+  },()=>{if(auth.currentUser?.uid===uid)root.textContent='Order history unavailable. Please refresh.';});
+}

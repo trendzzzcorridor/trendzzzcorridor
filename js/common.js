@@ -1,4 +1,5 @@
 import { auth } from './firebase.js';
+import {DEV_COLLECTIONS,accountCartItems,loadAccountCart,changeAccountCart} from './order-client.js';
 import { getFirestore, collection, getDocsFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 import { normalizeInventoryProduct, variantFor, skuQuantity, availabilityFor, displayProducts, inStockForSize, skuLineKey, overrideKey, pricingFor, skuLineAmount } from './inventory.js';
@@ -39,7 +40,7 @@ export async function getProducts({refresh=false}={}) {
     const ids=new Set();
     let availability=new Map(),overrides=new Map(),remaining=new Map(),verified=true;
     try{
-      const [master,sku,quantities]=await Promise.all([getDocsFromServer(collection(inventoryDb,'inventory')),getDocsFromServer(collection(inventoryDb,'skuAvailability')),getDocsFromServer(collection(inventoryDb,'skuRemaining'))]);
+      const [master,sku,quantities]=await Promise.all([getDocsFromServer(collection(inventoryDb,DEV_COLLECTIONS.inventory)),getDocsFromServer(collection(inventoryDb,DEV_COLLECTIONS.availability)),getDocsFromServer(collection(inventoryDb,DEV_COLLECTIONS.remaining))]);
       availability=new Map(master.docs.map(d=>[d.id,d.data().status]));
       overrides=new Map(sku.docs.map(d=>[d.id,d.data()]));
       remaining=new Map(quantities.docs.map(d=>[d.id,d.data()]));
@@ -139,39 +140,15 @@ export function writeStorage(key, value) {
   catch { unsavedStorageKeys.add(key); return false; }
 }
 // Start a new bag namespace: old sample colour names/IDs cannot safely migrate.
-export const CART_KEY = 'tzc-cart-v2';
-export function getCart() {
-  const stored = readStorage(CART_KEY, []);
-  if (!Array.isArray(stored)) return [];
-  const valid = [];
-  stored.forEach(item => {
-    if (!item || typeof item.id !== 'string' || typeof item.size !== 'string' || !Number.isInteger(item.quantity) || item.quantity < 1) return;
-    const color = typeof item.color === 'string' ? item.color : '';
-    const variantId = typeof item.variantId === 'string' ? item.variantId : '';
-    if (!color || !/^colour-(?:[1-9]|10)$/.test(variantId)) return;
-    const previous = valid.find(line => line.id === item.id && line.variantId === variantId && line.size === item.size && line.color === color);
-    if (previous) previous.quantity = Math.min(99, previous.quantity + item.quantity);
-    else valid.push({ id: item.id, variantId, size: item.size, color, quantity: Math.min(99, item.quantity) });
-  });
-  return valid;
-}
-export function saveCart(items) {
-  const saved = writeStorage(CART_KEY, items);
-  window.dispatchEvent(new CustomEvent('cart-updated'));
-  if (!saved) showToast('Browser storage is unavailable. Your bag is saved for this page only.');
-  return saved;
-}
-export const getCartQuantity = (id, variantId, size) => getCart().filter(item=>item.id===id&&(!variantId||item.variantId===variantId)&&(!size||item.size===size)).reduce((sum,item)=>sum+item.quantity,0);
-export function addToCart(product,size,color,quantity) {
-  const variant=variantFor(product,color);
-  if(!variant||!Object.hasOwn(variant.stockBySize,size))throw Error('Please choose an offered colour and size.');
-  if(!product.inventoryVerified)throw Error('Availability cannot be verified. Refresh and try again.');
-  if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw Error('Choose a quantity between 1 and 99.');
-  const items=getCart();
-  const key={id:product.id,variantId:variant.id,color:variant.name,size};
-  const line=items.find(item=>skuLineKey(item)===skuLineKey(key));
-  if((line?.quantity||0)+quantity>Math.min(99,skuQuantity(product,variant.id,size)))throw Error('There is not enough stock for this colour and size.');
-  if(line)line.quantity+=quantity;else items.push({...key,quantity});
-  return saveCart(items);
+// Legacy unowned browser bags are intentionally not migrated between accounts.
+export const CART_KEY='tzc-cart-v2';
+export const getCart=accountCartItems;
+export const getCartQuantity=(id,variantId,size)=>getCart().filter(i=>i.id===id&&(!variantId||i.variantId===variantId)&&(!size||i.size===size)).reduce((n,i)=>n+i.quantity,0);
+export async function addToCart(product,size,color,quantity){
+  const v=variantFor(product,color);
+  if(!v||!product.inventoryVerified||!Object.hasOwn(v.stockBySize,size))throw Error('Please choose an available colour and size.');
+  const current=await loadAccountCart();
+  await changeAccountCart('add',{id:product.id,variantId:v.id,color:v.name,size,quantity},current.revision);
+  return true;
 }
 // ==================== SAFE LOCAL STORAGE AND CART END ====================
