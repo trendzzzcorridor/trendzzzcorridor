@@ -71,7 +71,7 @@ function viewProfile(){
 }
 async function renderUser(user,{redirect=false,redirectHome=false,complete=false}={}){
   const token=++renderEpoch;
-  ++historyEpoch;stopHistory?.();stopHistory=null;$('customer-orders').textContent='Orders are confirmed on WhatsApp.';
+  ++historyEpoch;stopHistory?.();stopHistory=null;$('customer-orders').textContent='No past orders.';
   activeUser=user;customerProfile=null;loaded=false;clearProfileFeedback();
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
   // During an explicit login, keep the login panel visible until verification and profile checks finish.
@@ -214,5 +214,5 @@ $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
 
 async function startHistory(user){
   ++historyEpoch;stopHistory?.();stopHistory=null;
-  if(auth.currentUser?.uid===user.uid)$('customer-orders').textContent='Orders are confirmed with our team on WhatsApp. Online order history is not enabled yet.';
+  if(auth.currentUser?.uid===user.uid)$('customer-orders').textContent='No past orders.';
 }

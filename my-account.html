@@ -7,6 +7,7 @@
   <meta name="description" content="Manage your Trendzzz Corridor account, profile and shopping bag.">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/account.css"><link rel="stylesheet" href="css/auth-gate.css">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/brand-refresh.css">
@@ -57,8 +58,19 @@
         </div>
       </div>
       <div id="account-profile" hidden>
+        <section class="account-order-history" aria-labelledby="orders-heading"><h2 id="orders-heading">Order history</h2><div id="customer-orders"><p>No past orders.</p></div><a class="cart-primary account-bag-link" href="cart.html">Your Bag</a></section>
         <div class="account-profile-heading"><div><p class="eyebrow">CUSTOMER PROFILE</p><h2 id="profile-greeting">Your profile</h2></div><button type="button" class="account-text-link" id="sign-out">Sign out</button></div>
         <p id="sign-out-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <section id="account-verification" class="account-verification-panel" hidden aria-label="Email verification">
+          <p class="account-muted">Verify your email address to start shopping.</p>
+          <div class="account-verification-actions">
+            <button type="button" id="check-verification" class="button button-secondary">Check verification</button>
+            <p id="check-verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" id="send-verification" class="button button-secondary">Resend verification email</button>
+            <p id="verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+        <a id="continue-shopping" class="button" href="product.html" hidden>Continue shopping</a>
         <div id="profile-view">
           <dl class="account-details">
             <div><dt>Full name</dt><dd id="profile-name">—</dd></div>
@@ -76,17 +88,8 @@
           <p id="profile-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           <button type="button" id="cancel-profile" class="account-text-link">Back to profile</button>
         </form>
-        <section id="account-verification" class="account-verification-panel" hidden aria-label="Email verification">
-          <p class="account-muted">Verify your email address to start shopping.</p>
-          <div class="account-verification-actions">
-            <button type="button" id="check-verification" class="button button-secondary">Check verification</button>
-            <p id="check-verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-            <button type="button" id="send-verification" class="button button-secondary">Resend verification email</button>
-            <p id="verification-feedback" class="account-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-          </div>
-        </section>
-        <a id="continue-shopping" class="button" href="product.html" hidden>Continue shopping</a>
-        <section class="account-order-history" aria-labelledby="orders-heading"><h3 id="orders-heading">Order history</h3><div id="customer-orders"><p>Orders are confirmed on WhatsApp. Online order history is not enabled yet.</p></div><a class="button button-secondary" href="product.html">Explore the collection</a></section>
+
+
         
       </div>
     </section>

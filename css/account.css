@@ -146,14 +146,18 @@
 }
 
 .account-order-history {
-  border-top: 1px solid #deded6;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
+  border-bottom: 1px solid #deded6;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
 }
 
-.account-order-history h3 {
-  font-size: 1rem;
-  font-weight: 500;
+.account-order-history h2 {
+  margin: 0 0 .65rem;
+}
+
+.account-order-history .account-bag-link {
+  margin-top: .9rem;
+  min-width: 8rem;
 }
 
 .account-order-history p {
