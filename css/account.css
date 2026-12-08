@@ -202,3 +202,10 @@
 .account-manual-order{border:1px solid #deded6;padding:.9rem;margin:.7rem 0}
 .account-manual-order strong{font-size:.95rem;font-weight:600}
 .account-manual-order ul{padding-left:1.1rem;margin:.5rem 0;font-size:.85rem;line-height:1.65;overflow-wrap:anywhere}
+
+/* Each historical product links to its original catalogue colour. */
+.account-manual-order ul{list-style:none;padding-left:0}
+.account-order-product-link{display:block;padding:.65rem .15rem;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.account-order-product-link:hover{color:#505764}
+.account-order-product-link:focus-visible{outline:2px solid #292b30;outline-offset:2px}
+.account-manual-order li+li{border-top:1px solid #deded6}

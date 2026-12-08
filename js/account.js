@@ -2,6 +2,7 @@ import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, auth
 import { validateProfile, profileComplete, safeAccountReturn } from './customer-profile.js';
 import {watchManualOrders} from './manual-order-client.js';
 import {statusLabel} from './manual-order-core.js';
+import {productURL} from './common.js';
 import { verificationCooldown, VERIFICATION_KEY_PREFIX } from './verification-cooldown.js';
 import { onAuthStateChanged, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
@@ -230,7 +231,13 @@ async function startHistory(user){
       const heading=document.createElement('strong');heading.textContent=statusLabel(order.status);card.append(heading);
       const date=document.createElement('p');date.textContent=order.createdAt?.toDate?.().toLocaleDateString()||'';card.append(date);
       const list=document.createElement('ul');
-      for(const l of order.items){const item=document.createElement('li');item.textContent=l.name+' / '+l.color+' / '+l.size+' × '+l.quantity;list.append(item);}
+      for(const l of order.items){
+        const item=document.createElement('li'),link=document.createElement('a');
+        link.className='account-order-product-link';
+        link.href=productURL({id:l.id,selectedVariantId:l.variantId});
+        link.textContent=l.name+' / '+l.color+' / '+l.size+' × '+l.quantity;
+        item.append(link);list.append(item);
+      }
       card.append(list);root.append(card);
     }
   },()=>{if(token===historyEpoch&&auth.currentUser?.uid===uid)root.textContent='Order history unavailable. Refresh to try again.';});
