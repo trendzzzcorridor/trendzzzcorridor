@@ -13,4 +13,4 @@
 3. Local: `git switch dev && git pull --ff-only origin dev`; `node --test tests/spark-cart.test.mjs`. Run existing regression checks; some pre-existing sample/localStorage tests may not match the current Firebase code. Verify Cloudflare dev deploy and test two customer sessions plus admin before using live data.
 4. Test add/update/remove, reload and another device, simultaneous edit conflict, empty cart, unavailable stock, admin manual inventory, WhatsApp mobile/desktop and no monetary amounts in message. Confirm production has not changed.
 
-Admin active-cart view is capped at 200 active bags. No new Firestore composite index is required for its single equality query. Each stored cart supports up to 30 distinct options, 1–99 pieces per option.
+Admin customer directory loads profiles once per refresh. Each expanded customer subscribes to their current devSparkCarts document; closing or signing out stops that listener. Active bag count is an aggregate at refresh. No 200-cart display cap. No historical cart data or prices are shown in the customer bag.

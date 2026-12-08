@@ -1,6 +1,6 @@
 import { auth, emailLogin, logout, authMessage } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDocs, getDocsFromServer, setDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDocsFromServer, setDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getProducts, overrideKey } from './common.js';
 import { DEV_COLLECTIONS } from './order-client.js';
 import { startAdminOrders,stopAdminOrders } from './admin-orders.js';
@@ -9,8 +9,9 @@ const db = getFirestore(auth.app);
 const $ = id => document.getElementById(id);
 const status = message => { $('admin-access-message').textContent = message; };
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-let authorized = false;
+let authorized = false, authEpoch = 0;
 onAuthStateChanged(auth, async user => {
+  const generation = ++authEpoch;
   authorized = false;
   stopAdminOrders();
   $('admin-private').hidden = true;
@@ -18,6 +19,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) { status('Please sign in with an approved administrator account.'); $('admin-signin').hidden = false; return; }
   try {
     const token = await user.getIdTokenResult(true);
+    if (generation !== authEpoch || auth.currentUser?.uid !== user.uid) return;
     if (token.claims.admin !== true) {
       status('Access denied. This account has no administrator role. Contact the store owner.');
       $('admin-signin').hidden = false;
@@ -26,9 +28,9 @@ onAuthStateChanged(auth, async user => {
     authorized = true;
     $('admin-private').hidden = false;
     status('Administrator verified: ' + (user.email || 'approved account'));
-    startAdminOrders(renderInventory);
-    await Promise.all([renderInventory(), renderCustomers()]);
-  } catch (error) { status('Administrator verification failed: ' + authMessage(error)); }
+    startAdminOrders();
+    await renderInventory();
+  } catch (error) { if (generation === authEpoch) status('Administrator verification failed: ' + authMessage(error)); }
 });
 $('admin-signin-form').addEventListener('submit', async event => {
   event.preventDefault();
@@ -171,29 +173,4 @@ async function renderInventory() {
       root.append(panel);
     }
   }catch(error){root.textContent='Inventory unavailable. Deploy the approved Firestore rules and refresh: '+authMessage(error);}
-}
-async function renderCustomers() {
-  const root = $('admin-customers-list');
-  try {
-    const snapshot = await getDocs(collection(db,'customers'));
-    if (!authorized) return;
-    root.replaceChildren();
-    if (snapshot.empty) { root.textContent = 'No customer profiles yet.'; return; }
-    const table = document.createElement('table');
-    table.className = 'admin-table';
-    table.innerHTML = '<thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>';
-    const tbody = document.createElement('tbody');
-    snapshot.forEach(record => {
-      const data = record.data();
-      const tr = document.createElement('tr');
-      for (const key of ['name','email','phone']) {
-        const td = document.createElement('td');
-        td.textContent = data[key] || '—';
-        tr.append(td);
-      }
-      tbody.append(tr);
-    });
-    table.append(tbody);
-    root.append(table);
-  } catch (error) { root.textContent = 'Customer directory unavailable: ' + authMessage(error); }
 }

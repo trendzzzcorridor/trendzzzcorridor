@@ -30,7 +30,7 @@ onIdTokenChanged(auth,user=>{
   stop=onSnapshot(ref(uid),{includeMetadataChanges:true},s=>{
     if(token!==epoch||s.metadata.fromCache||s.metadata.hasPendingWrites)return;
     try{accept(unpack(s,uid),uid);}catch{cart=null;changed();}
-  },()=>{if(token===epoch){cart=null;changed();}});
+  },()=>{if(token===epoch){stop=null;cart=null;changed();}});
 });
 export function accountCart(){return cart&&activeUid===auth.currentUser?.uid?cart:null;}
 export function accountCartItems(){return (accountCart()?.items||[]).map(l=>({...l}));}
@@ -38,7 +38,8 @@ async function verifiedUser(){
   const user=await waitForAuth();
   if(!user)throw Error('Please log in.');
   if(!user.emailVerified)throw Error('Verify your email first.');
-  await user.getIdToken();
+  const token=await user.getIdTokenResult();
+  if(token.claims.email_verified!==true)await user.getIdToken(true);
   if(auth.currentUser?.uid!==user.uid)throw Error('Your account has changed. Please log in again.');
   return user;
 }
@@ -81,5 +82,14 @@ export function watchCarts(onData,onError){
     for(const d of s.docs){try{const c=unpack(d,d.id);if(c.items.length)carts.push(c);}catch{invalid++;}}
     carts.sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
     onData(carts,invalid);
+  },onError);
+}
+
+// Admin reads one current bag only when its customer is expanded.
+// Never treat a cached snapshot or a failed read as an empty bag.
+export function watchCustomerCart(uid,onData,onError){
+  return onSnapshot(ref(uid),{includeMetadataChanges:true},s=>{
+    if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;
+    try{onData(unpack(s,uid));}catch(error){onError(error);}
   },onError);
 }
