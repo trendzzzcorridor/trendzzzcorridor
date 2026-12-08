@@ -69,12 +69,13 @@ function editProfile(prefill){
 function viewProfile(){
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();say('profile-feedback');updateView();
 }
-async function renderUser(user,{redirect=false,complete=false}={}){
+async function renderUser(user,{redirect=false,redirectHome=false,complete=false}={}){
   const token=++renderEpoch;
   ++historyEpoch;stopHistory?.();stopHistory=null;$('customer-orders').textContent='Orders are confirmed on WhatsApp.';
   activeUser=user;customerProfile=null;loaded=false;clearProfileFeedback();
   profileForm.hidden=true;$('profile-view').hidden=false;profileForm.reset();
-  $('account-auth').hidden=Boolean(user);$('account-profile').hidden=!user;
+  // During an explicit login, keep the login panel visible until verification and profile checks finish.
+  $('account-auth').hidden=Boolean(user)&&!redirectHome;$('account-profile').hidden=!user||redirectHome;
   $('continue-shopping').hidden=true;
   syncProfileActions();
   if(!user)return;
@@ -84,14 +85,22 @@ async function renderUser(user,{redirect=false,complete=false}={}){
     if(!user.emailVerified)await reload(user);
     const profile=await loadProfile(user);
     if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
-    customerProfile=profile;loaded=true;updateView();
+    customerProfile=profile;loaded=true;
+    if(redirectHome&&user.emailVerified&&profileComplete(profile,user)){
+      location.replace('index.html');return;
+    }
+    // Legacy incomplete profiles and unverified accounts retain the recovery tools.
+    $('account-auth').hidden=true;$('account-profile').hidden=false;updateView();
     if(user.emailVerified)startHistory(user);
     if(!profileComplete(profile,user)){
       if(complete||params.has('complete')){editProfile();say('profile-feedback','Please enter your full name and mobile number.');}
       else say('profile-view-feedback','Select Edit profile to complete your details.');
+    }else if(!user.emailVerified&&redirectHome){
+      say('check-verification-feedback','Please verify your email before shopping. Check your inbox or resend the verification email.');
     }else if(redirect&&returnTo&&user.emailVerified){location.replace(returnTo);}
   }catch(error){
     if(token!==renderEpoch||auth.currentUser?.uid!==user.uid)return;
+    $('account-auth').hidden=true;$('account-profile').hidden=false;
     $('profile-name').textContent='Unavailable';$('profile-phone').textContent='Unavailable';
     say('profile-view-feedback','Could not load your profile. Please refresh and try again.',true);
   }finally{if(token===renderEpoch)syncProfileActions();}
@@ -121,7 +130,9 @@ loginForm.addEventListener('submit',event=>{
   event.preventDefault();if(busy||!validForm(loginForm,'login-feedback'))return;
   run('login-feedback',async()=>{
     const result=await emailLogin(loginForm.elements.email.value.trim(),loginForm.elements.password.value);
-    loginForm.reset();say('login-feedback');await renderUser(result.user,{redirect:true});
+    loginForm.reset();say('login-feedback','Checking your account…');
+    await renderUser(result.user,{redirectHome:true,complete:true});
+    say('login-feedback');
   });
 });
 registerForm.addEventListener('submit',event=>{
@@ -132,10 +143,13 @@ registerForm.addEventListener('submit',event=>{
     const email=registerForm.elements.email.value.trim(),password=registerForm.elements.password.value;
     try{
       await emailRegister(name,email,password,phone);
-      // A completed registration returns to the form with its own result.
-      // The customer verifies the email, then signs in normally.
-      await logout();await renderUser(null);registerForm.reset();selectTab(1);
-      say('register-feedback','Account created. Check your inbox to verify your email, then log in.');
+      // Transfer credentials into the login fields in this same document only.
+      // No password persistence, clipboard access or automatic login.
+      await logout();await renderUser(null);registerForm.reset();selectTab(0);
+      loginForm.elements.email.value=email;
+      loginForm.elements.password.value=password;
+      say('register-feedback');
+      say('login-feedback','Account successfully created! Check your email (including spam) for the verification link. After verifying, return to this tab and click Log in.');
     }catch(error){
       if(!auth.currentUser)throw error;
       // Auth and Firestore are not atomic. Keep the new account recoverable
@@ -169,7 +183,7 @@ $('check-verification').addEventListener('click',()=>run('check-verification-fee
   if(!activeUser)return;
   await reload(activeUser);
   if(activeUser.emailVerified){
-    if(returnTo&&profileComplete(customerProfile,activeUser)){location.replace(returnTo);return;}
+    if(profileComplete(customerProfile,activeUser)){location.replace('index.html');return;}
     $('account-verification').hidden=true;updateView();startHistory(activeUser);
     say('profile-view-feedback','Email verified successfully.');
     if(!profileForm.hidden)say('profile-feedback','Email verified successfully.');
@@ -195,7 +209,7 @@ $('send-verification').addEventListener('click',()=>{
   });
 });
 $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
-  await logout();await renderUser(null);selectTab(0);say('login-feedback','Signed out.');
+  await logout();await renderUser(null);loginForm.reset();registerForm.reset();selectTab(0);say('login-feedback','Signed out.');
 }));
 
 async function startHistory(user){
