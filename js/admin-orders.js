@@ -26,7 +26,7 @@ function itemTable(items,products){
 }
 function startOne(card,profile){
   const uid=profile.uid,token=epoch;
-  if(!alive(token)||!card.open||listeners.has(uid))return;
+  if(!alive(token)||!card.isConnected||!card.open||listeners.has(uid))return;
   const status=card.querySelector('.admin-bag-status'),items=card.querySelector('.admin-bag-items');
   const entry={stop:null,sequence:0};listeners.set(uid,entry);
   const current=()=>alive(token)&&listeners.get(uid)===entry&&card.open&&card.isConnected;
@@ -64,7 +64,7 @@ function renderCustomers(){
     const card=document.createElement('details');card.className='admin-customer-card';card.dataset.uid=p.uid;
     card.innerHTML='<summary><span class="admin-customer-identity"><strong>'+e(p.name||'Unnamed customer')+'</strong><small>'+e(p.email||'—')+'</small></span><span class="admin-customer-phone">'+e(p.phone||'—')+'</span></summary><div class="admin-customer-body"><div class="admin-bag-heading"><h3>Current shopping bag</h3></div><p class="admin-bag-status" role="status">Open to load bag.</p><div class="admin-bag-items"></div>'+contact(p.phone)+'</div>';
     card.open=opened.has(p.uid);root.append(card);
-    card.addEventListener('toggle',()=>{if(card.open)startOne(card,p);else{stopOne(p.uid);card.querySelector('.admin-bag-items').replaceChildren();}});
+    card.addEventListener('toggle',()=>{if(!card.isConnected||!alive())return;if(card.open)startOne(card,p);else{stopOne(p.uid);card.querySelector('.admin-bag-items').replaceChildren();}});
     if(card.open)startOne(card,p);
   }
 }
