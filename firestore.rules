@@ -201,9 +201,70 @@ service cloud.firestore {
       allow get: if ownerVerified() || adminReader();
       allow list: if adminReader();
       allow create: if ownerVerified() && validCart() && request.resource.data.version == 1;
-      allow update: if ownerVerified() && validCart()
+      allow update: if (ownerVerified() || adminReader()) && validCart()
         && request.resource.data.version == resource.data.version + 1
         && request.resource.data.revision != resource.data.revision;
+      allow delete: if false;
+    }
+
+    // Manual order history on Spark. Admins write; customers read their own verified account only.
+    match /devManualOrders/{uid}/orders/{orderId} {
+      function validOrderLine(lines, i) {
+        return lines.size() <= i || (lines[i] is string
+          && lines[i].matches('^[a-z][a-z0-9-]{0,59}[|]colour-([1-9]|10)[|](S|M|L|XL|XXL)[|]([1-9]|[1-9][0-9])[|][^|\\r\\n]{1,100}[|][^|\\r\\n]{1,160}$'));
+      }
+      function validOrderStatus(status) {
+        return status in ['CONFIRMED','PACKED','SHIPPED','DELIVERED','CANCELLED'];
+      }
+      function validNewOrder() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['uid','source','bagRevision','items','status','removedFromBag','createdBy','createdAt','updatedAt'])
+          && d.keys().hasAll(['uid','source','bagRevision','items','status','removedFromBag','createdBy','createdAt','updatedAt'])
+          && d.uid == uid && d.createdBy == request.auth.uid
+          && exists(/databases/$(database)/documents/customers/$(uid))
+          && ((d.source == 'MANUAL' && d.bagRevision == '' && orderId.matches('^manual-[0-9a-f-]{36}$'))
+              || (d.source == 'BAG' && d.bagRevision is string && d.bagRevision.matches('^[0-9a-f-]{36}$') && orderId == 'bag-' + d.bagRevision))
+          && d.removedFromBag is bool && validOrderStatus(d.status)
+          && d.createdAt == request.time && d.updatedAt == request.time
+          && d.items is list && d.items.size() >= 1 && d.items.size() <= 30
+          && d.items.toSet().size() == d.items.size()
+          && validOrderLine(d.items, 0)
+          && validOrderLine(d.items, 1)
+          && validOrderLine(d.items, 2)
+          && validOrderLine(d.items, 3)
+          && validOrderLine(d.items, 4)
+          && validOrderLine(d.items, 5)
+          && validOrderLine(d.items, 6)
+          && validOrderLine(d.items, 7)
+          && validOrderLine(d.items, 8)
+          && validOrderLine(d.items, 9)
+          && validOrderLine(d.items, 10)
+          && validOrderLine(d.items, 11)
+          && validOrderLine(d.items, 12)
+          && validOrderLine(d.items, 13)
+          && validOrderLine(d.items, 14)
+          && validOrderLine(d.items, 15)
+          && validOrderLine(d.items, 16)
+          && validOrderLine(d.items, 17)
+          && validOrderLine(d.items, 18)
+          && validOrderLine(d.items, 19)
+          && validOrderLine(d.items, 20)
+          && validOrderLine(d.items, 21)
+          && validOrderLine(d.items, 22)
+          && validOrderLine(d.items, 23)
+          && validOrderLine(d.items, 24)
+          && validOrderLine(d.items, 25)
+          && validOrderLine(d.items, 26)
+          && validOrderLine(d.items, 27)
+          && validOrderLine(d.items, 28)
+          && validOrderLine(d.items, 29);
+      }
+      allow get, list: if isDevAdmin() || (isOwner(uid) && request.auth.token.get('email_verified', false) == true);
+      allow create: if isDevAdmin() && validNewOrder();
+      allow update: if isDevAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && validOrderStatus(request.resource.data.status)
+        && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }
 

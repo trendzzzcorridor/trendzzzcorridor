@@ -14,3 +14,9 @@
 4. Test add/update/remove, reload and another device, simultaneous edit conflict, empty cart, unavailable stock, admin manual inventory, WhatsApp mobile/desktop and no monetary amounts in message. Confirm production has not changed.
 
 Admin customer directory loads profiles once per refresh. Each expanded customer subscribes to their current devSparkCarts document; closing or signing out stops that listener. Active bag count is an aggregate at refresh. No 200-cart display cap. No historical cart data or prices are shown in the customer bag.
+
+## Manual orders (Spark)
+- The admin can confirm a current bag, create a multi-product order, remove individual bag options, and update order status. Customers read their own latest 100 manual orders from devManualOrders/{uid}/orders/{id}. No historical Cloud Functions orders are imported.
+- Confirm bag defaults to removing the ordered quantities. Manual entry defaults to leaving the bag unchanged; the optional removal subtracts only matching quantities. Cart writes and order creation are atomic; a changed bag revision blocks the operation. A bag revision can be confirmed only once. No stock or payment changes occur automatically.
+- Publish the updated Firestore rules (after comparing the currently deployed version). The only cart permission change is administrator update access; no cart deletion or customer order writes. New manual order documents are admin-only create/status update, owner-verified read, no delete.
+- Test both admin actions, customer isolation, quantity removal, a changed cart revision, duplicate confirmation, no stock mutation, and status display. The latest 100 orders are displayed; older documents remain stored. Cancellation does not restore cart or stock automatically.

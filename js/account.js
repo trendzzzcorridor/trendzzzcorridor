@@ -1,5 +1,7 @@
 import { auth, emailLogin, emailRegister, logout, loadProfile, saveProfile, authMessage, sendCustomerVerification } from './firebase.js';
 import { validateProfile, profileComplete, safeAccountReturn } from './customer-profile.js';
+import {watchManualOrders} from './manual-order-client.js';
+import {statusLabel} from './manual-order-core.js';
 import { verificationCooldown, VERIFICATION_KEY_PREFIX } from './verification-cooldown.js';
 import { onAuthStateChanged, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
@@ -214,5 +216,22 @@ $('sign-out').addEventListener('click',()=>run('sign-out-feedback',async()=>{
 
 async function startHistory(user){
   ++historyEpoch;stopHistory?.();stopHistory=null;
-  if(auth.currentUser?.uid===user.uid)$('customer-orders').textContent='No past orders.';
+  const token=historyEpoch,uid=user.uid,root=$('customer-orders');
+  if(auth.currentUser?.uid!==uid)return;
+  root.textContent='Loading order history…';
+  try{await user.getIdToken();}catch{if(token===historyEpoch)root.textContent='Order history unavailable. Refresh to try again.';return;}
+  if(token!==historyEpoch||auth.currentUser?.uid!==uid)return;
+  stopHistory=watchManualOrders(uid,records=>{
+    if(token!==historyEpoch||auth.currentUser?.uid!==uid)return;
+    root.replaceChildren();
+    if(!records.length){root.textContent='No past orders.';return;}
+    for(const order of records){
+      const card=document.createElement('article');card.className='account-manual-order';
+      const heading=document.createElement('strong');heading.textContent=statusLabel(order.status);card.append(heading);
+      const date=document.createElement('p');date.textContent=order.createdAt?.toDate?.().toLocaleDateString()||'';card.append(date);
+      const list=document.createElement('ul');
+      for(const l of order.items){const item=document.createElement('li');item.textContent=l.name+' / '+l.color+' / '+l.size+' × '+l.quantity;list.append(item);}
+      card.append(list);root.append(card);
+    }
+  },()=>{if(token===historyEpoch&&auth.currentUser?.uid===uid)root.textContent='Order history unavailable. Refresh to try again.';});
 }

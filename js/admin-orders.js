@@ -1,6 +1,7 @@
 import {auth} from './firebase.js';
 import {watchCustomerCart,DEV_COLLECTIONS} from './order-client.js';
-import {BUSINESS_WHATSAPP} from './spark-cart-core.js';
+import {BUSINESS_WHATSAPP,key} from './spark-cart-core.js';
+import {mountManualOrders} from './admin-manual-orders.js';
 import {escapeHTML,getProducts,variantFor,imageURL} from './common.js';
 import {getFirestore,collection,getDocsFromServer,getCountFromServer,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const db=getFirestore(auth.app),$=id=>document.getElementById(id),e=escapeHTML;
@@ -11,7 +12,7 @@ function metrics(){
   $('dashboard-overview').innerHTML=[['Registered customer profiles',customerCount??'—'],['Active bags at last refresh',cartCount??'—']].map(([name,n])=>'<div class="admin-metric"><p>'+e(name)+'</p><strong>'+e(n)+'</strong></div>').join('');
 }
 function stopOne(uid){
-  const entry=listeners.get(uid);if(entry){listeners.delete(uid);entry.stop?.();}
+  const entry=listeners.get(uid);if(entry){listeners.delete(uid);entry.stop?.();entry.manual?.dispose();}
 }
 function stopAll(){for(const uid of [...listeners.keys()])stopOne(uid);}
 function contact(phone){
@@ -19,9 +20,9 @@ function contact(phone){
   return /^[1-9]\d{7,14}$/.test(n)?'<a class="button button-secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+n+'">WhatsApp customer</a>':'';
 }
 function itemTable(items,products){
-  return '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Colour</th><th>Size</th><th>Qty</th></tr></thead><tbody>'+items.map(l=>{
+  return '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Colour</th><th>Size</th><th>Qty</th><th>Action</th></tr></thead><tbody>'+items.map(l=>{
     const p=products.get(l.id),v=variantFor(p,l.variantId),img=imageURL(v?.image);
-    return '<tr><td><div class="admin-bag-product">'+(img?'<img loading="lazy" alt="" src="'+e(img)+'">':'')+'<div><strong>'+e(p?.name||l.id)+'</strong><small>'+e(l.id)+'</small></div></div></td><td>'+e(l.color)+'</td><td>'+e(l.size)+'</td><td>'+e(l.quantity)+'</td></tr>';
+    return '<tr><td><div class="admin-bag-product">'+(img?'<img loading="lazy" alt="" src="'+e(img)+'">':'')+'<div><strong>'+e(p?.name||l.id)+'</strong><small>'+e(l.id)+'</small></div></div></td><td>'+e(l.color)+'</td><td>'+e(l.size)+'</td><td>'+e(l.quantity)+'</td><td><button type="button" class="admin-text-button" data-remove-line="'+e(key(l))+'">Remove</button></td></tr>';
   }).join('')+'</tbody></table></div>';
 }
 function startOne(card,profile){
@@ -30,17 +31,19 @@ function startOne(card,profile){
   const status=card.querySelector('.admin-bag-status'),items=card.querySelector('.admin-bag-items');
   const entry={stop:null,sequence:0};listeners.set(uid,entry);
   const current=()=>alive(token)&&listeners.get(uid)===entry&&card.open&&card.isConnected;
+  entry.manual=mountManualOrders(card.querySelector('.admin-manual-orders'),uid,current);
+  items.onclick=event=>{const button=event.target.closest('[data-remove-line]');if(button&&current())void entry.manual.removeLine(button.dataset.removeLine);};
   status.dataset.error='false';status.textContent='Connecting to live bag…';items.replaceChildren();
   const fail=error=>{
     if(!current())return;
-    ++entry.sequence;items.replaceChildren();status.dataset.error='true';
+    ++entry.sequence;entry.manual.setBag(null);items.replaceChildren();status.dataset.error='true';
     const code=error?.code||'invalid-data';
     status.textContent=code==='permission-denied'?'Bag access denied. Check the published devSparkCarts rules and administrator sign-in.':'Bag unavailable ('+code+'). Close and reopen this customer to retry.';
     console.warn('Customer bag listener failed:',code);
   };
   try{
     entry.stop=watchCustomerCart(uid,async bag=>{
-      if(!current())return;const seq=++entry.sequence;
+      if(!current())return;const seq=++entry.sequence;entry.manual.setBag(bag);
       status.dataset.error='false';
       const date=bag.updatedAt?.toDate?.();
       status.textContent=bag.items.length?bag.itemCount+' pieces · '+bag.items.length+' options'+(date?' · Updated '+date.toLocaleString():''):'Bag is empty — no current items.';
@@ -62,7 +65,7 @@ function renderCustomers(){
   if(!matching.length){root.textContent=profiles.length?'No matching customers.':'No customer profiles yet.';return;}
   for(const p of matching){
     const card=document.createElement('details');card.className='admin-customer-card';card.dataset.uid=p.uid;
-    card.innerHTML='<summary><span class="admin-customer-identity"><strong>'+e(p.name||'Unnamed customer')+'</strong><small>'+e(p.email||'—')+'</small></span><span class="admin-customer-phone">'+e(p.phone||'—')+'</span></summary><div class="admin-customer-body"><div class="admin-bag-heading"><h3>Current shopping bag</h3></div><p class="admin-bag-status" role="status">Open to load bag.</p><div class="admin-bag-items"></div>'+contact(p.phone)+'</div>';
+    card.innerHTML='<summary><span class="admin-customer-identity"><strong>'+e(p.name||'Unnamed customer')+'</strong><small>'+e(p.email||'—')+'</small></span><span class="admin-customer-phone">'+e(p.phone||'—')+'</span></summary><div class="admin-customer-body"><div class="admin-bag-heading"><h3>Current shopping bag</h3></div><p class="admin-bag-status" role="status">Open to load bag.</p><div class="admin-bag-items"></div>'+contact(p.phone)+'<div class="admin-manual-orders"></div></div>';
     card.open=opened.has(p.uid);root.append(card);
     card.addEventListener('toggle',()=>{if(!card.isConnected||!alive())return;if(card.open)startOne(card,p);else{stopOne(p.uid);card.querySelector('.admin-bag-items').replaceChildren();}});
     if(card.open)startOne(card,p);
