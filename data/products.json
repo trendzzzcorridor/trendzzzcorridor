@@ -1,7 +1,7 @@
 [
   {
     "id": "tshirt1",
-    "name": "HORSE - 12",
+    "name": "HORSE",
     "category": "tshirt",
     "subcategory": "relaxed",
     "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
@@ -33,17 +33,16 @@
       "S",
       "M",
       "L",
-      "XL",
-      "XXL"
+      "XL"
     ],
     "colors": [
       "RED",
       "OFFWHITE",
-      "DARK GREEN",
+      "EMERALD GREEN",
       "BLACK",
       "BROWN"
     ],
-    "stock": 12,
+    "stock": 11,
     "description": "An easy everyday tee with a soft crew neckline, a relaxed silhouette and a clean finish. Designed to pair with denim or your favourite joggers.",
     "tags": [
       "main-index",
@@ -72,10 +71,9 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
+          "M": 0,
           "L": 1,
-          "XL": 0,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 2
       },
@@ -94,16 +92,15 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
+          "M": 0,
           "L": 1,
-          "XL": 0,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 2
       },
       {
         "id": "colour-3",
-        "name": "DARK GREEN",
+        "name": "EMERALD GREEN",
         "image": "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
         "images": [
           "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
@@ -116,10 +113,9 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
+          "M": 0,
           "L": 1,
-          "XL": 0,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 2
       },
@@ -138,12 +134,11 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 2,
-          "L": 2,
-          "XL": 0,
-          "XXL": 0
+          "M": 0,
+          "L": 1,
+          "XL": 2
         },
-        "stock": 4
+        "stock": 3
       },
       {
         "id": "colour-5",
@@ -160,10 +155,9 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
+          "M": 0,
           "L": 1,
-          "XL": 0,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 2
       }
@@ -434,13 +428,12 @@
       "S",
       "M",
       "L",
-      "XL",
-      "XXL"
+      "XL"
     ],
     "colors": [
       "BLACK",
       "CREAM",
-      "WHITE",
+      "OFF-WHITE",
       "RED",
       "DARK GREY"
     ],
@@ -474,8 +467,7 @@
           "S": 0,
           "M": 0,
           "L": 0,
-          "XL": 2,
-          "XXL": 0
+          "XL": 2
         },
         "stock": 2
       },
@@ -496,14 +488,13 @@
           "S": 0,
           "M": 0,
           "L": 0,
-          "XL": 1,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 1
       },
       {
         "id": "colour-3",
-        "name": "WHITE",
+        "name": "OFF-WHITE",
         "image": "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
         "images": [
           "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
@@ -518,8 +509,7 @@
           "S": 0,
           "M": 0,
           "L": 0,
-          "XL": 1,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 1
       },
@@ -540,8 +530,7 @@
           "S": 0,
           "M": 0,
           "L": 0,
-          "XL": 1,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 1
       },
@@ -562,8 +551,7 @@
           "S": 0,
           "M": 0,
           "L": 0,
-          "XL": 1,
-          "XXL": 0
+          "XL": 1
         },
         "stock": 1
       }
@@ -1097,7 +1085,7 @@
     "colors": [
       "White"
     ],
-    "stock": 8,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1126,12 +1114,12 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 2,
-          "XL": 3,
-          "XXL": 2
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 8
+        "stock": 0
       }
     ],
     "campaignImage": "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
@@ -1168,7 +1156,7 @@
       "BLACK",
       "RED"
     ],
-    "stock": 21,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1196,13 +1184,13 @@
         "originalPrice": 689,
         "discountPercent": 13,
         "stockBySize": {
-          "S": 2,
-          "M": 2,
-          "L": 3,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 12
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1219,12 +1207,12 @@
         "discountPercent": 13,
         "stockBySize": {
           "S": 0,
-          "M": 3,
-          "L": 3,
-          "XL": 1,
-          "XXL": 2
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 9
+        "stock": 0
       }
     ],
     "campaignImage": "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
@@ -1261,7 +1249,7 @@
       "RED",
       "WHITE"
     ],
-    "stock": 14,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1290,12 +1278,12 @@
         "discountPercent": 11,
         "stockBySize": {
           "S": 0,
-          "M": 2,
-          "L": 1,
-          "XL": 1,
-          "XXL": 3
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 7
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1312,12 +1300,12 @@
         "discountPercent": 11,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 1,
-          "XL": 2,
-          "XXL": 3
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 7
+        "stock": 0
       }
     ],
     "campaignImage": "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
@@ -1359,7 +1347,7 @@
       "RED",
       "LIGHT BLUE"
     ],
-    "stock": 33,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1387,13 +1375,13 @@
         "originalPrice": 599,
         "discountPercent": 8,
         "stockBySize": {
-          "S": 2,
-          "M": 2,
-          "L": 1,
-          "XL": 3,
-          "XXL": 2
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 10
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1409,13 +1397,13 @@
         "originalPrice": 599,
         "discountPercent": 8,
         "stockBySize": {
-          "S": 3,
-          "M": 3,
-          "L": 2,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 13
+        "stock": 0
       },
       {
         "id": "colour-3",
@@ -1432,12 +1420,12 @@
         "discountPercent": 8,
         "stockBySize": {
           "S": 0,
-          "M": 3,
-          "L": 2,
-          "XL": 3,
-          "XXL": 2
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 10
+        "stock": 0
       }
     ],
     "campaignImage": "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
@@ -1479,7 +1467,7 @@
       "BLACK",
       "RED"
     ],
-    "stock": 32,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1508,12 +1496,12 @@
         "discountPercent": 11,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 2,
-          "XL": 3,
-          "XXL": 2
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 8
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1529,13 +1517,13 @@
         "originalPrice": 689,
         "discountPercent": 11,
         "stockBySize": {
-          "S": 3,
-          "M": 2,
-          "L": 3,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 13
+        "stock": 0
       },
       {
         "id": "colour-3",
@@ -1551,13 +1539,13 @@
         "originalPrice": 689,
         "discountPercent": 11,
         "stockBySize": {
-          "S": 2,
-          "M": 3,
-          "L": 3,
-          "XL": 1,
-          "XXL": 2
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 11
+        "stock": 0
       }
     ],
     "campaignImage": "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
@@ -1594,7 +1582,7 @@
       "BLACK",
       "WHITE"
     ],
-    "stock": 14,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1623,12 +1611,12 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 2,
-          "L": 1,
-          "XL": 1,
-          "XXL": 3
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 7
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1645,12 +1633,12 @@
         "discountPercent": 10,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 1,
-          "XL": 2,
-          "XXL": 3
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 7
+        "stock": 0
       }
     ],
     "campaignImage": "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
@@ -1692,7 +1680,7 @@
       "BROWN",
       "RED"
     ],
-    "stock": 35,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1719,13 +1707,13 @@
         "originalPrice": 649,
         "discountPercent": 7,
         "stockBySize": {
-          "S": 4,
-          "M": 1,
-          "L": 2,
-          "XL": 3,
-          "XXL": 2
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 12
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1741,13 +1729,13 @@
         "originalPrice": 649,
         "discountPercent": 7,
         "stockBySize": {
-          "S": 4,
-          "M": 2,
-          "L": 3,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 14
+        "stock": 0
       },
       {
         "id": "colour-3",
@@ -1764,12 +1752,12 @@
         "discountPercent": 7,
         "stockBySize": {
           "S": 0,
-          "M": 3,
-          "L": 3,
-          "XL": 1,
-          "XXL": 2
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 9
+        "stock": 0
       }
     ],
     "campaignImage": "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
@@ -1816,7 +1804,7 @@
       "RED",
       "WHITE"
     ],
-    "stock": 39,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -1844,12 +1832,12 @@
         "discountPercent": 7,
         "stockBySize": {
           "S": 0,
-          "M": 2,
-          "L": 1,
-          "XL": 1,
-          "XXL": 3
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 7
+        "stock": 0
       },
       {
         "id": "colour-2",
@@ -1865,13 +1853,13 @@
         "originalPrice": 639,
         "discountPercent": 7,
         "stockBySize": {
-          "S": 2,
-          "M": 1,
-          "L": 1,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 9
+        "stock": 0
       },
       {
         "id": "colour-3",
@@ -1887,13 +1875,13 @@
         "originalPrice": 639,
         "discountPercent": 7,
         "stockBySize": {
-          "S": 1,
-          "M": 2,
-          "L": 1,
-          "XL": 3,
-          "XXL": 2
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 9
+        "stock": 0
       },
       {
         "id": "colour-4",
@@ -1909,13 +1897,13 @@
         "originalPrice": 639,
         "discountPercent": 7,
         "stockBySize": {
-          "S": 4,
-          "M": 3,
-          "L": 2,
-          "XL": 2,
-          "XXL": 3
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
         },
-        "stock": 14
+        "stock": 0
       }
     ],
     "campaignImage": "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
@@ -3905,7 +3893,7 @@
     "colors": [
       "DARK GREY"
     ],
-    "stock": 3,
+    "stock": 4,
     "description": "A soft pullover layer with a roomy hood, ribbed cuffs and a kangaroo pocket. The relaxed shape leaves comfortable space for your favourite tee underneath.",
     "tags": [
       "main-index",
@@ -3936,11 +3924,11 @@
         "stockBySize": {
           "S": 0,
           "M": 1,
-          "L": 0,
+          "L": 1,
           "XL": 1,
           "XXL": 1
         },
-        "stock": 3
+        "stock": 4
       }
     ],
     "campaignImage": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
@@ -4769,7 +4757,7 @@
       "OFF WHITE",
       "BLACK"
     ],
-    "stock": 12,
+    "stock": 24,
     "description": "A clean zip-front bomber with a lightly structured silhouette, ribbed collar and practical side pockets. An understated outer layer for cooler days.",
     "tags": [
       "main-index",
@@ -4799,12 +4787,12 @@
         "discountPercent": 20,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 1,
-          "XL": 1,
-          "XXL": 1
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
         },
-        "stock": 4
+        "stock": 8
       },
       {
         "id": "colour-2",
@@ -4821,12 +4809,12 @@
         "discountPercent": 20,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 1,
-          "XL": 1,
-          "XXL": 1
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
         },
-        "stock": 4
+        "stock": 8
       },
       {
         "id": "colour-3",
@@ -4843,12 +4831,12 @@
         "discountPercent": 20,
         "stockBySize": {
           "S": 0,
-          "M": 1,
-          "L": 1,
-          "XL": 1,
-          "XXL": 1
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
         },
-        "stock": 4
+        "stock": 8
       }
     ],
     "campaignImage": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
