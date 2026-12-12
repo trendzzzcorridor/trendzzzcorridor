@@ -40,7 +40,7 @@
 .pd-main-image {
   position: relative;
   background: #eae8e1;
-  aspect-ratio: 4/5;
+  aspect-ratio: 3/4;
   overflow: hidden;
 }
 
@@ -70,7 +70,8 @@
 
 .pd-thumbnail {
   width: 70px;
-  height: 86px;
+  height: auto;
+  aspect-ratio: 3/4;
   padding: 3px;
   border: 1px solid transparent;
   background: transparent;
@@ -557,12 +558,13 @@
   }
 
   .pd-main-image {
-    aspect-ratio: 4/5;
+    aspect-ratio: 3/4;
   }
 
   .pd-thumbnail {
     width: 57px;
-    height: 70px;
+    height: auto;
+  aspect-ratio: 3/4;
   }
 
   .pd-info h1 {
@@ -613,3 +615,15 @@
 }
 
 /* ==================== RESPONSIVE PRODUCT PAGE END ==================== */
+
+/* Per-colour image carousel */
+.pd-gallery-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:42px; height:48px; border:0; background:rgba(255,255,255,.85); color:#20231f; font-size:30px; cursor:pointer; display:grid; place-items:center; }
+.pd-gallery-prev { left:12px; }
+.pd-gallery-next { right:12px; }
+.pd-gallery-arrow:hover { background:#fff; }
+.pd-gallery-arrow:focus-visible { outline:2px solid #303e32; outline-offset:2px; }
+.pd-gallery-arrow[hidden], .pd-thumbnails[hidden] { display:none!important; }
+
+/* Hero-style crossfade. Keep controls above both photographs. */
+.pd-main-image .pd-fade-incoming{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.pd-main-image .pd-image-counter{z-index:2;}

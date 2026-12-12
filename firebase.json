@@ -1,0 +1,21 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "tzc-dev-orders",
+      "predeploy": [
+        "cp js/inventory.js functions/inventory.js",
+        "cp js/customer-profile.js functions/customer-profile.js"
+      ],
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ]
+}

@@ -1,29 +1,51 @@
 [
   {
     "id": "tshirt1",
-    "name": "Essential Relaxed Tee",
+    "name": "OVERSIZED HORSE BACK PRINT T-SHIRT",
     "category": "tshirt",
     "subcategory": "relaxed",
-    "image": "images/tshir.jpeg",
+    "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
     "images": [
-      "images/tshir.jpeg",
-      "images/tshirt1.jpeg"
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEREDDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT4.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT2.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT3.jpeg",
+      "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT4.jpeg"
     ],
-    "price": 1179,
-    "originalPrice": 1379,
+    "price": 539,
+    "originalPrice": 599,
     "sizes": [
       "S",
-      "M"
+      "M",
+      "L",
+      "XL"
     ],
     "colors": [
-      "Ecru",
-      "Black",
-      "Olive",
-      "dark black"
+      "RED",
+      "OFFWHITE",
+      "EMERALD GREEN",
+      "BLACK",
+      "BROWN"
     ],
-    "stock": 12,
+    "stock": 11,
     "description": "An easy everyday tee with a soft crew neckline, a relaxed silhouette and a clean finish. Designed to pair with denim or your favourite joggers.",
     "tags": [
+      "main-index",
       "new-arrival",
       "product-image",
       "tshirt-heading"
@@ -35,22 +57,115 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Ecru",
-        "image": "images/tshir.jpeg"
+        "id": "colour-1",
+        "name": "RED",
+        "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+        "images": [
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEREDDROPSHOULDERREGULARTSHIRT4.jpeg"
+        ],
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 1,
+          "XL": 1
+        },
+        "stock": 2
       },
       {
-        "name": "Black",
-        "image": "images/tshirt1.jpeg"
+        "id": "colour-2",
+        "name": "OFFWHITE",
+        "image": "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
+        "images": [
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEOFFWHITEDROPSHOULDERREGULARTSHIRT4.jpeg"
+        ],
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 1,
+          "XL": 1
+        },
+        "stock": 2
       },
       {
-        "name": "Olive",
-        "image": "images/tshirt1.jpeg"
+        "id": "colour-3",
+        "name": "EMERALD GREEN",
+        "image": "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
+        "images": [
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEDARKGREENDROPSHOULDERREGULARTSHIRT4.jpeg"
+        ],
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 1,
+          "XL": 1
+        },
+        "stock": 2
       },
       {
-        "name": "dark black",
-        "image": "images/tshirt1.jpeg"
+        "id": "colour-4",
+        "name": "BLACK",
+        "image": "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
+        "images": [
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEBLACKDROPSHOULDERREGULARTSHIRT4.jpeg"
+        ],
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 1,
+          "XL": 2
+        },
+        "stock": 3
+      },
+      {
+        "id": "colour-5",
+        "name": "BROWN",
+        "image": "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
+        "images": [
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT1.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT2.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT3.jpeg",
+          "images/HORSEBROWNDROPSHOULDERREGULARTSHIRT4.jpeg"
+        ],
+        "price": 539,
+        "originalPrice": 599,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 1,
+          "XL": 1
+        },
+        "stock": 2
       }
-    ]
+    ],
+    "campaignImage": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt2",
@@ -83,19 +198,28 @@
     "createdAt": "2026-09-11",
     "material": "100% cotton jersey, 220 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt2.jpeg"
+        "image": "images/tshirt2.jpeg",
+        "images": [
+          "images/tshirt2.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt2.jpeg"
+        "image": "images/tshirt2.jpeg",
+        "images": [
+          "images/tshirt2.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt2.jpeg"
+        "image": "images/tshirt2.jpeg",
+        "images": [
+          "images/tshirt2.jpeg"
+        ]
       }
     ]
   },
@@ -133,19 +257,28 @@
     "createdAt": "2026-09-08",
     "material": "100% cotton jersey, 220 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt3.jpeg"
+        "image": "images/tshirt3.jpeg",
+        "images": [
+          "images/tshirt3.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt3.jpeg"
+        "image": "images/tshirt3.jpeg",
+        "images": [
+          "images/tshirt3.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt3.jpeg"
+        "image": "images/tshirt3.jpeg",
+        "images": [
+          "images/tshirt3.jpeg"
+        ]
       }
     ]
   },
@@ -180,19 +313,28 @@
     "createdAt": "2026-09-05",
     "material": "100% cotton jersey, 220 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt4.jpeg"
+        "image": "images/tshirt4.jpeg",
+        "images": [
+          "images/tshirt4.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt4.jpeg"
+        "image": "images/tshirt4.jpeg",
+        "images": [
+          "images/tshirt4.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt4.jpeg"
+        "image": "images/tshirt4.jpeg",
+        "images": [
+          "images/tshirt4.jpeg"
+        ]
       }
     ]
   },
@@ -227,48 +369,78 @@
     "createdAt": "2026-09-02",
     "material": "100% cotton jersey, 220 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt5.jpeg"
+        "image": "images/tshirt5.jpeg",
+        "images": [
+          "images/tshirt5.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt5.jpeg"
+        "image": "images/tshirt5.jpeg",
+        "images": [
+          "images/tshirt5.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt5.jpeg"
+        "image": "images/tshirt5.jpeg",
+        "images": [
+          "images/tshirt5.jpeg"
+        ]
       }
     ]
   },
   {
     "id": "tshirt6",
-    "name": "Essential Relaxed Tee — Classic",
+    "name": "OVERSIZED TOKYO BACKPRINT T-SHIRT",
     "category": "tshirt",
     "subcategory": "relaxed",
-    "image": "images/tshirt6.jpeg",
+    "image": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
     "images": [
-      "images/tshirt6.jpeg"
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT4.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+      "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
     ],
-    "price": 879,
-    "originalPrice": 1479,
+    "price": 499,
+    "originalPrice": 559,
     "sizes": [
       "S",
       "M",
       "L",
-      "XL",
-      "XXL"
+      "XL"
     ],
     "colors": [
-      "Ecru",
-      "Black",
-      "Olive"
+      "BLACK",
+      "CREAM",
+      "OFF-WHITE",
+      "RED",
+      "DARK GREY"
     ],
-    "stock": 12,
+    "stock": 6,
     "description": "An easy everyday tee with a soft crew neckline, a relaxed silhouette and a clean finish. Designed to pair with denim or your favourite joggers.",
     "tags": [
+      "main-index",
       "new-arrival",
       "product-image"
     ],
@@ -276,21 +448,118 @@
     "createdAt": "2026-08-30",
     "material": "100% cotton jersey, 220 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "INACTIVE",
+    "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Ecru",
-        "image": "images/tshirt6.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+        "images": [
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
+        ],
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 2
+        },
+        "stock": 2
       },
       {
-        "name": "Black",
-        "image": "images/tshirt6.jpeg"
+        "id": "colour-2",
+        "name": "CREAM",
+        "image": "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+        "images": [
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOCREAMDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
+        ],
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 1
+        },
+        "stock": 1
       },
       {
-        "name": "Olive",
-        "image": "images/tshirt6.jpeg"
+        "id": "colour-3",
+        "name": "OFF-WHITE",
+        "image": "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+        "images": [
+          "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOWHITEDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
+        ],
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 1
+        },
+        "stock": 1
+      },
+      {
+        "id": "colour-4",
+        "name": "RED",
+        "image": "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+        "images": [
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYOREDDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
+        ],
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 1
+        },
+        "stock": 1
+      },
+      {
+        "id": "colour-5",
+        "name": "DARK GREY",
+        "image": "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+        "images": [
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT2.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT3.jpeg",
+          "images/TOKYODARKGREYDROPSHOULDEROVERSIZEDTSHIRT4.jpeg"
+        ],
+        "price": 499,
+        "originalPrice": 559,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 1
+        },
+        "stock": 1
       }
-    ]
+    ],
+    "campaignImage": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt7",
@@ -328,15 +597,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt7.jpeg"
+        "image": "images/tshirt7.jpeg",
+        "images": [
+          "images/tshirt7.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt7.jpeg"
+        "image": "images/tshirt7.jpeg",
+        "images": [
+          "images/tshirt7.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt7.jpeg"
+        "image": "images/tshirt7.jpeg",
+        "images": [
+          "images/tshirt7.jpeg"
+        ]
       }
     ]
   },
@@ -376,15 +654,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt8.jpeg"
+        "image": "images/tshirt8.jpeg",
+        "images": [
+          "images/tshirt8.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt8.jpeg"
+        "image": "images/tshirt8.jpeg",
+        "images": [
+          "images/tshirt8.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt8.jpeg"
+        "image": "images/tshirt8.jpeg",
+        "images": [
+          "images/tshirt8.jpeg"
+        ]
       }
     ]
   },
@@ -423,15 +710,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt9.jpeg"
+        "image": "images/tshirt9.jpeg",
+        "images": [
+          "images/tshirt9.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt9.jpeg"
+        "image": "images/tshirt9.jpeg",
+        "images": [
+          "images/tshirt9.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt9.jpeg"
+        "image": "images/tshirt9.jpeg",
+        "images": [
+          "images/tshirt9.jpeg"
+        ]
       }
     ]
   },
@@ -469,15 +765,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt10.jpeg"
+        "image": "images/tshirt10.jpeg",
+        "images": [
+          "images/tshirt10.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt10.jpeg"
+        "image": "images/tshirt10.jpeg",
+        "images": [
+          "images/tshirt10.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt10.jpeg"
+        "image": "images/tshirt10.jpeg",
+        "images": [
+          "images/tshirt10.jpeg"
+        ]
       }
     ]
   },
@@ -517,15 +822,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt11.jpeg"
+        "image": "images/tshirt11.jpeg",
+        "images": [
+          "images/tshirt11.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt11.jpeg"
+        "image": "images/tshirt11.jpeg",
+        "images": [
+          "images/tshirt11.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt11.jpeg"
+        "image": "images/tshirt11.jpeg",
+        "images": [
+          "images/tshirt11.jpeg"
+        ]
       }
     ]
   },
@@ -565,15 +879,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt12.jpeg"
+        "image": "images/tshirt12.jpeg",
+        "images": [
+          "images/tshirt12.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt12.jpeg"
+        "image": "images/tshirt12.jpeg",
+        "images": [
+          "images/tshirt12.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt12.jpeg"
+        "image": "images/tshirt12.jpeg",
+        "images": [
+          "images/tshirt12.jpeg"
+        ]
       }
     ]
   },
@@ -611,15 +934,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt13.jpeg"
+        "image": "images/tshirt13.jpeg",
+        "images": [
+          "images/tshirt13.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt13.jpeg"
+        "image": "images/tshirt13.jpeg",
+        "images": [
+          "images/tshirt13.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt13.jpeg"
+        "image": "images/tshirt13.jpeg",
+        "images": [
+          "images/tshirt13.jpeg"
+        ]
       }
     ]
   },
@@ -655,15 +987,24 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt14.jpeg"
+        "image": "images/tshirt14.jpeg",
+        "images": [
+          "images/tshirt14.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt14.jpeg"
+        "image": "images/tshirt14.jpeg",
+        "images": [
+          "images/tshirt14.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt14.jpeg"
+        "image": "images/tshirt14.jpeg",
+        "images": [
+          "images/tshirt14.jpeg"
+        ]
       }
     ]
   },
@@ -699,29 +1040,41 @@
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/tshirt15.jpeg"
+        "image": "images/tshirt15.jpeg",
+        "images": [
+          "images/tshirt15.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt15.jpeg"
+        "image": "images/tshirt15.jpeg",
+        "images": [
+          "images/tshirt15.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/tshirt15.jpeg"
+        "image": "images/tshirt15.jpeg",
+        "images": [
+          "images/tshirt15.jpeg"
+        ]
       }
     ]
   },
   {
     "id": "tshirt16",
-    "name": "Everyday Oversized Tee",
+    "name": "AMG RELAXED TSHIRT",
     "category": "tshirt",
-    "subcategory": "oversized",
-    "image": "images/tshirt16.jpeg",
+    "subcategory": "relaxed",
+    "image": "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
     "images": [
-      "images/tshirt16.jpeg"
+      "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
+      "images/AMGDTFPRINTWHITERLXTSHIRT2.jpeg",
+      "images/AMGDTFPRINTWHITERLXTSHIRT3.jpeg",
+      "images/AMGDTFPRINTWHITERLXTSHIRT4.jpeg"
     ],
-    "price": 1179,
-    "originalPrice": 1579,
+    "price": 589,
+    "originalPrice": 659,
     "sizes": [
       "S",
       "M",
@@ -730,11 +1083,9 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "White"
     ],
-    "stock": 15,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
       "main-index",
@@ -749,30 +1100,51 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt16.jpeg"
-      },
-      {
-        "name": "Ecru",
-        "image": "images/tshirt16.jpeg"
-      },
-      {
-        "name": "Black",
-        "image": "images/tshirt16.jpeg"
+        "id": "colour-1",
+        "name": "White",
+        "image": "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
+        "images": [
+          "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
+          "images/AMGDTFPRINTWHITERLXTSHIRT2.jpeg",
+          "images/AMGDTFPRINTWHITERLXTSHIRT3.jpeg",
+          "images/AMGDTFPRINTWHITERLXTSHIRT4.jpeg"
+        ],
+        "price": 589,
+        "originalPrice": 659,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/AMGDTFPRINTWHITERLXTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt17",
-    "name": "Everyday Oversized Tee — Studio",
+    "name": "BALLUCCI OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt17.jpeg",
+    "image": "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt17.jpeg"
+      "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+      "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT2.jpeg",
+      "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT3.jpeg",
+      "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT4.jpeg",
+      "images/BALLUCCIDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/BALLUCCIDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/BALLUCCIDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/BALLUCCIDTFPRINTREDOVERTSHIRT4.jpeg"
     ],
-    "price": 1279,
-    "originalPrice": 1779,
+    "price": 599,
+    "originalPrice": 689,
     "sizes": [
       "S",
       "M",
@@ -781,13 +1153,13 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "BLACK",
+      "RED"
     ],
-    "stock": 22,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
+      "main-index",
       "new-arrival",
       "product-image",
       "tshirt-heading"
@@ -799,30 +1171,73 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt17.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+          "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT2.jpeg",
+          "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT3.jpeg",
+          "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 689,
+        "discountPercent": 13,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt17.jpeg"
-      },
-      {
-        "name": "Black",
-        "image": "images/tshirt17.jpeg"
+        "id": "colour-2",
+        "name": "RED",
+        "image": "images/BALLUCCIDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/BALLUCCIDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/BALLUCCIDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/BALLUCCIDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/BALLUCCIDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 689,
+        "discountPercent": 13,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/BALLUCCIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 13
   },
   {
     "id": "tshirt18",
-    "name": "Everyday Oversized Tee — Weekender",
+    "name": "SPIDER OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt18.jpeg",
+    "image": "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt18.jpeg"
+      "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/SPIDERDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/SPIDERDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/SPIDERDTFPRINTREDOVERTSHIRT4.jpeg",
+      "images/SPIDERDTFPRINTWHITEOVERTSHIRT1.jpeg",
+      "images/SPIDERDTFPRINTWHITEOVERTSHIRT2.jpeg",
+      "images/SPIDERDTFPRINTWHITEOVERTSHIRT3.jpeg",
+      "images/SPIDERDTFPRINTWHITEOVERTSHIRT4.jpeg"
     ],
-    "price": 1379,
-    "originalPrice": 1979,
+    "price": 619,
+    "originalPrice": 699,
     "sizes": [
       "S",
       "M",
@@ -831,13 +1246,13 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "RED",
+      "WHITE"
     ],
-    "stock": 29,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
+      "main-index",
       "new-arrival",
       "product-image",
       "tshirt-heading"
@@ -849,45 +1264,96 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt18.jpeg"
+        "id": "colour-1",
+        "name": "RED",
+        "image": "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/SPIDERDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/SPIDERDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/SPIDERDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 619,
+        "originalPrice": 699,
+        "discountPercent": 11,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt18.jpeg"
-      },
-      {
-        "name": "Black",
-        "image": "images/tshirt18.jpeg"
+        "id": "colour-2",
+        "name": "WHITE",
+        "image": "images/SPIDERDTFPRINTWHITEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/SPIDERDTFPRINTWHITEOVERTSHIRT1.jpeg",
+          "images/SPIDERDTFPRINTWHITEOVERTSHIRT2.jpeg",
+          "images/SPIDERDTFPRINTWHITEOVERTSHIRT3.jpeg",
+          "images/SPIDERDTFPRINTWHITEOVERTSHIRT4.jpeg"
+        ],
+        "price": 619,
+        "originalPrice": 699,
+        "discountPercent": 11,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/SPIDERDTFPRINTREDOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 11
   },
   {
     "id": "tshirt19",
-    "name": "Everyday Oversized Tee — Daily",
+    "name": "FERRARI OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt19.jpeg",
+    "image": "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt19.jpeg"
+      "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+      "images/FERRARIDTFPRINTBLACKOVERTSHIRT2.jpeg",
+      "images/FERRARIDTFPRINTBLACKOVERTSHIRT3.jpeg",
+      "images/FERRARIDTFPRINTBLACKOVERTSHIRT4.jpeg",
+      "images/FERRARIDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/FERRARIDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/FERRARIDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/FERRARIDTFPRINTREDOVERTSHIRT4.jpeg",
+      "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT1.jpeg",
+      "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT2.jpeg",
+      "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT3.jpeg",
+      "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT4.jpeg"
     ],
-    "price": 1479,
-    "originalPrice": null,
+    "price": 549,
+    "originalPrice": 599,
     "sizes": [
       "S",
       "M",
-      "L"
+      "L",
+      "XL",
+      "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "BLACK",
+      "RED",
+      "LIGHT BLUE"
     ],
-    "stock": 36,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
+      "main-index",
       "new-arrival",
-      "product-image"
+      "product-image",
+      "tshirt-heading"
     ],
     "newArrival": true,
     "createdAt": "2026-09-04",
@@ -896,45 +1362,118 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt19.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+          "images/FERRARIDTFPRINTBLACKOVERTSHIRT2.jpeg",
+          "images/FERRARIDTFPRINTBLACKOVERTSHIRT3.jpeg",
+          "images/FERRARIDTFPRINTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt19.jpeg"
+        "id": "colour-2",
+        "name": "RED",
+        "image": "images/FERRARIDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/FERRARIDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/FERRARIDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/FERRARIDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/FERRARIDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Black",
-        "image": "images/tshirt19.jpeg"
+        "id": "colour-3",
+        "name": "LIGHT BLUE",
+        "image": "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT1.jpeg",
+          "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT2.jpeg",
+          "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT3.jpeg",
+          "images/FERRARIFTDPRINTLIGHTBLUEOVERTSHIRT4.jpeg"
+        ],
+        "price": 549,
+        "originalPrice": 599,
+        "discountPercent": 8,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/FERRARIDTFPRINTBLACKOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 8
   },
   {
     "id": "tshirt20",
-    "name": "Everyday Oversized Tee — Signature",
+    "name": "GTR NISSAN OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt20.jpeg",
+    "image": "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt20.jpeg"
+      "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
+      "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT2.jpeg",
+      "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT3.jpeg",
+      "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT4.jpeg",
+      "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+      "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT2.jpeg",
+      "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT3.jpeg",
+      "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT4.jpeg",
+      "images/GTRNISSANDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/GTRNISSANDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/GTRNISSANDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/GTRNISSANDTFPRINTREDOVERTSHIRT4.jpeg"
     ],
-    "price": 1579,
-    "originalPrice": 1799,
+    "price": 609,
+    "originalPrice": 689,
     "sizes": [
+      "S",
       "M",
       "L",
-      "XL"
+      "XL",
+      "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "WHITE",
+      "BLACK",
+      "RED"
     ],
-    "stock": 43,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
+      "main-index",
       "new-arrival",
-      "product-image"
+      "product-image",
+      "tshirt-heading"
     ],
     "newArrival": true,
     "createdAt": "2026-09-01",
@@ -943,30 +1482,95 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt20.jpeg"
+        "id": "colour-1",
+        "name": "WHITE",
+        "image": "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
+          "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT2.jpeg",
+          "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT3.jpeg",
+          "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT4.jpeg"
+        ],
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt20.jpeg"
+        "id": "colour-2",
+        "name": "BLACK",
+        "image": "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+          "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT2.jpeg",
+          "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT3.jpeg",
+          "images/GTRNISSANDTFPRINTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Black",
-        "image": "images/tshirt20.jpeg"
+        "id": "colour-3",
+        "name": "RED",
+        "image": "images/GTRNISSANDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/GTRNISSANDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/GTRNISSANDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/GTRNISSANDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/GTRNISSANDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 609,
+        "originalPrice": 689,
+        "discountPercent": 11,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/GTRNISAANDTFPRINTWHITEOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 11
   },
   {
     "id": "tshirt21",
-    "name": "Everyday Oversized Tee — Classic",
+    "name": "INFINITE PETALS OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt21.jpeg",
+    "image": "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt21.jpeg"
+      "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
+      "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT2.jpeg",
+      "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT3.jpeg",
+      "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT4.jpeg",
+      "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT1.jpeg",
+      "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT2.jpeg",
+      "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT3.jpeg",
+      "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT4.jpeg"
     ],
-    "price": 1179,
-    "originalPrice": 1679,
+    "price": 599,
+    "originalPrice": 669,
     "sizes": [
       "S",
       "M",
@@ -975,15 +1579,16 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "BLACK",
+      "WHITE"
     ],
-    "stock": 15,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
+      "main-index",
       "new-arrival",
-      "product-image"
+      "product-image",
+      "tshirt-heading"
     ],
     "newArrival": true,
     "createdAt": "2026-08-29",
@@ -992,30 +1597,77 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt21.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
+          "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT2.jpeg",
+          "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT3.jpeg",
+          "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 669,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt21.jpeg"
-      },
-      {
-        "name": "Black",
-        "image": "images/tshirt21.jpeg"
+        "id": "colour-2",
+        "name": "WHITE",
+        "image": "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT1.jpeg",
+          "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT2.jpeg",
+          "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT3.jpeg",
+          "images/INFINITEPETALSDTFPRTWHITEOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 669,
+        "discountPercent": 10,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/INFINITEPETALSDTFPRTBLACKOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 10
   },
   {
     "id": "tshirt22",
-    "name": "Everyday Oversized Tee — Modern",
+    "name": "JAPAN OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt22.jpeg",
+    "image": "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt22.jpeg"
+      "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+      "images/JAPANDTFPRINTBLACKOVERTSHIRT2.jpeg",
+      "images/JAPANDTFPRINTBLACKOVERTSHIRT3.jpeg",
+      "images/JAPANDTFPRINTBLACKOVERTSHIRT4.jpeg",
+      "images/JAPANDTFPRINTBROWNOVERTSHIRT1.jpeg",
+      "images/JAPANDTFPRINTBROWNOVERTSHIRT2.jpeg",
+      "images/JAPANDTFPRINTBROWNOVERTSHIRT3.jpeg",
+      "images/JAPANDTFPRINTBROWNOVERTSHIRT4.jpeg",
+      "images/JAPANDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/JAPANDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/JAPANDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/JAPANDTFPRINTREDOVERTSHIRT4.jpeg"
     ],
-    "price": 1279,
-    "originalPrice": 1579,
+    "price": 599,
+    "originalPrice": 649,
     "sizes": [
       "S",
       "M",
@@ -1024,14 +1676,16 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "BLACK",
+      "BROWN",
+      "RED"
     ],
-    "stock": 22,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
-      "product-image"
+      "main-index",
+      "product-image",
+      "tshirt-heading"
     ],
     "newArrival": false,
     "createdAt": "2026-08-26",
@@ -1040,30 +1694,103 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt22.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+          "images/JAPANDTFPRINTBLACKOVERTSHIRT2.jpeg",
+          "images/JAPANDTFPRINTBLACKOVERTSHIRT3.jpeg",
+          "images/JAPANDTFPRINTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt22.jpeg"
+        "id": "colour-2",
+        "name": "BROWN",
+        "image": "images/JAPANDTFPRINTBROWNOVERTSHIRT1.jpeg",
+        "images": [
+          "images/JAPANDTFPRINTBROWNOVERTSHIRT1.jpeg",
+          "images/JAPANDTFPRINTBROWNOVERTSHIRT2.jpeg",
+          "images/JAPANDTFPRINTBROWNOVERTSHIRT3.jpeg",
+          "images/JAPANDTFPRINTBROWNOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Black",
-        "image": "images/tshirt22.jpeg"
+        "id": "colour-3",
+        "name": "RED",
+        "image": "images/JAPANDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/JAPANDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/JAPANDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/JAPANDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/JAPANDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 599,
+        "originalPrice": 649,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/JAPANDTFPRINTBLACKOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 7
   },
   {
     "id": "tshirt23",
-    "name": "Everyday Oversized Tee — Essential",
+    "name": "MCLAREN OVERSIZED TSHIRT",
     "category": "tshirt",
     "subcategory": "oversized",
-    "image": "images/tshirt23.jpeg",
+    "image": "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
     "images": [
-      "images/tshirt23.jpeg"
+      "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
+      "images/MCLARENDTFPRINTBLACKOVERTSHIRT2.jpeg",
+      "images/MCLARENDTFPRINTBLACKOVERTSHIRT3.jpeg",
+      "images/MCLARENDTFPRINTBLACKOVERTSHIRT4.jpeg",
+      "images/MCLARENDTFPRINTORANGEOVERTSHIRT1.jpeg",
+      "images/MCLARENDTFPRINTORANGEOVERTSHIRT2.jpeg",
+      "images/MCLARENDTFPRINTORANGEOVERTSHIRT3.jpeg",
+      "images/MCLARENDTFPRINTORANGEOVERTSHIRT4.jpeg",
+      "images/MCLARENDTFPRINTREDOVERTSHIRT1.jpeg",
+      "images/MCLARENDTFPRINTREDOVERTSHIRT2.jpeg",
+      "images/MCLARENDTFPRINTREDOVERTSHIRT3.jpeg",
+      "images/MCLARENDTFPRINTREDOVERTSHIRT4.jpeg",
+      "images/MCLARENDTFPRINTWHITEOVERTSHIRT1.jpeg",
+      "images/MCLARENDTFPRINTWHITEOVERTSHIRT2.jpeg",
+      "images/MCLARENDTFPRINTWHITEOVERTSHIRT3.jpeg",
+      "images/MCLARENDTFPRINTWHITEOVERTSHIRT4.jpeg"
     ],
-    "price": 1379,
-    "originalPrice": null,
+    "price": 589,
+    "originalPrice": 639,
     "sizes": [
       "S",
       "M",
@@ -1072,14 +1799,17 @@
       "XXL"
     ],
     "colors": [
-      "Olive",
-      "Ecru",
-      "Black"
+      "BLACK",
+      "ORANGE",
+      "RED",
+      "WHITE"
     ],
-    "stock": 29,
+    "stock": 0,
     "description": "A substantial cotton tee with dropped shoulders and a generous, boxy fit. An effortless foundation for a thoughtfully considered everyday wardrobe.",
     "tags": [
-      "product-image"
+      "main-index",
+      "product-image",
+      "tshirt-heading"
     ],
     "newArrival": false,
     "createdAt": "2026-08-23",
@@ -1088,18 +1818,98 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Olive",
-        "image": "images/tshirt23.jpeg"
+        "id": "colour-1",
+        "name": "BLACK",
+        "image": "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
+        "images": [
+          "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
+          "images/MCLARENDTFPRINTBLACKOVERTSHIRT2.jpeg",
+          "images/MCLARENDTFPRINTBLACKOVERTSHIRT3.jpeg",
+          "images/MCLARENDTFPRINTBLACKOVERTSHIRT4.jpeg"
+        ],
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Ecru",
-        "image": "images/tshirt23.jpeg"
+        "id": "colour-2",
+        "name": "ORANGE",
+        "image": "images/MCLARENDTFPRINTORANGEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/MCLARENDTFPRINTORANGEOVERTSHIRT1.jpeg",
+          "images/MCLARENDTFPRINTORANGEOVERTSHIRT2.jpeg",
+          "images/MCLARENDTFPRINTORANGEOVERTSHIRT3.jpeg",
+          "images/MCLARENDTFPRINTORANGEOVERTSHIRT4.jpeg"
+        ],
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       },
       {
-        "name": "Black",
-        "image": "images/tshirt23.jpeg"
+        "id": "colour-3",
+        "name": "RED",
+        "image": "images/MCLARENDTFPRINTREDOVERTSHIRT1.jpeg",
+        "images": [
+          "images/MCLARENDTFPRINTREDOVERTSHIRT1.jpeg",
+          "images/MCLARENDTFPRINTREDOVERTSHIRT2.jpeg",
+          "images/MCLARENDTFPRINTREDOVERTSHIRT3.jpeg",
+          "images/MCLARENDTFPRINTREDOVERTSHIRT4.jpeg"
+        ],
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
+      },
+      {
+        "id": "colour-4",
+        "name": "WHITE",
+        "image": "images/MCLARENDTFPRINTWHITEOVERTSHIRT1.jpeg",
+        "images": [
+          "images/MCLARENDTFPRINTWHITEOVERTSHIRT1.jpeg",
+          "images/MCLARENDTFPRINTWHITEOVERTSHIRT2.jpeg",
+          "images/MCLARENDTFPRINTWHITEOVERTSHIRT3.jpeg",
+          "images/MCLARENDTFPRINTWHITEOVERTSHIRT4.jpeg"
+        ],
+        "price": 589,
+        "originalPrice": 639,
+        "discountPercent": 7,
+        "stockBySize": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        },
+        "stock": 0
       }
-    ]
+    ],
+    "campaignImage": "images/MCLARENDTFPRINTBLACKOVERTSHIRT1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 7
   },
   {
     "id": "tshirt24",
@@ -1135,15 +1945,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt24.jpeg"
+        "image": "images/tshirt24.jpeg",
+        "images": [
+          "images/tshirt24.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt24.jpeg"
+        "image": "images/tshirt24.jpeg",
+        "images": [
+          "images/tshirt24.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt24.jpeg"
+        "image": "images/tshirt24.jpeg",
+        "images": [
+          "images/tshirt24.jpeg"
+        ]
       }
     ]
   },
@@ -1181,15 +2000,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt25.jpeg"
+        "image": "images/tshirt25.jpeg",
+        "images": [
+          "images/tshirt25.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt25.jpeg"
+        "image": "images/tshirt25.jpeg",
+        "images": [
+          "images/tshirt25.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt25.jpeg"
+        "image": "images/tshirt25.jpeg",
+        "images": [
+          "images/tshirt25.jpeg"
+        ]
       }
     ]
   },
@@ -1229,15 +2057,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt26.jpeg"
+        "image": "images/tshirt26.jpeg",
+        "images": [
+          "images/tshirt26.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt26.jpeg"
+        "image": "images/tshirt26.jpeg",
+        "images": [
+          "images/tshirt26.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt26.jpeg"
+        "image": "images/tshirt26.jpeg",
+        "images": [
+          "images/tshirt26.jpeg"
+        ]
       }
     ]
   },
@@ -1277,15 +2114,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt27.jpeg"
+        "image": "images/tshirt27.jpeg",
+        "images": [
+          "images/tshirt27.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt27.jpeg"
+        "image": "images/tshirt27.jpeg",
+        "images": [
+          "images/tshirt27.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt27.jpeg"
+        "image": "images/tshirt27.jpeg",
+        "images": [
+          "images/tshirt27.jpeg"
+        ]
       }
     ]
   },
@@ -1323,15 +2169,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt28.jpeg"
+        "image": "images/tshirt28.jpeg",
+        "images": [
+          "images/tshirt28.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt28.jpeg"
+        "image": "images/tshirt28.jpeg",
+        "images": [
+          "images/tshirt28.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt28.jpeg"
+        "image": "images/tshirt28.jpeg",
+        "images": [
+          "images/tshirt28.jpeg"
+        ]
       }
     ]
   },
@@ -1367,15 +2222,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt29.jpeg"
+        "image": "images/tshirt29.jpeg",
+        "images": [
+          "images/tshirt29.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt29.jpeg"
+        "image": "images/tshirt29.jpeg",
+        "images": [
+          "images/tshirt29.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt29.jpeg"
+        "image": "images/tshirt29.jpeg",
+        "images": [
+          "images/tshirt29.jpeg"
+        ]
       }
     ]
   },
@@ -1411,15 +2275,24 @@
     "colorVariants": [
       {
         "name": "Olive",
-        "image": "images/tshirt30.jpeg"
+        "image": "images/tshirt30.jpeg",
+        "images": [
+          "images/tshirt30.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/tshirt30.jpeg"
+        "image": "images/tshirt30.jpeg",
+        "images": [
+          "images/tshirt30.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/tshirt30.jpeg"
+        "image": "images/tshirt30.jpeg",
+        "images": [
+          "images/tshirt30.jpeg"
+        ]
       }
     ]
   },
@@ -1458,19 +2331,28 @@
     "createdAt": "2026-09-12",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger1.jpeg"
+        "image": "images/jogger1.jpeg",
+        "images": [
+          "images/jogger1.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger1.jpeg"
+        "image": "images/jogger1.jpeg",
+        "images": [
+          "images/jogger1.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger1.jpeg"
+        "image": "images/jogger1.jpeg",
+        "images": [
+          "images/jogger1.jpeg"
+        ]
       }
     ]
   },
@@ -1508,19 +2390,28 @@
     "createdAt": "2026-09-09",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger2.jpeg"
+        "image": "images/jogger2.jpeg",
+        "images": [
+          "images/jogger2.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger2.jpeg"
+        "image": "images/jogger2.jpeg",
+        "images": [
+          "images/jogger2.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger2.jpeg"
+        "image": "images/jogger2.jpeg",
+        "images": [
+          "images/jogger2.jpeg"
+        ]
       }
     ]
   },
@@ -1558,19 +2449,28 @@
     "createdAt": "2026-09-06",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger3.jpeg"
+        "image": "images/jogger3.jpeg",
+        "images": [
+          "images/jogger3.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger3.jpeg"
+        "image": "images/jogger3.jpeg",
+        "images": [
+          "images/jogger3.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger3.jpeg"
+        "image": "images/jogger3.jpeg",
+        "images": [
+          "images/jogger3.jpeg"
+        ]
       }
     ]
   },
@@ -1605,19 +2505,28 @@
     "createdAt": "2026-09-03",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger4.jpeg"
+        "image": "images/jogger4.jpeg",
+        "images": [
+          "images/jogger4.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger4.jpeg"
+        "image": "images/jogger4.jpeg",
+        "images": [
+          "images/jogger4.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger4.jpeg"
+        "image": "images/jogger4.jpeg",
+        "images": [
+          "images/jogger4.jpeg"
+        ]
       }
     ]
   },
@@ -1652,19 +2561,28 @@
     "createdAt": "2026-08-31",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger5.jpeg"
+        "image": "images/jogger5.jpeg",
+        "images": [
+          "images/jogger5.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger5.jpeg"
+        "image": "images/jogger5.jpeg",
+        "images": [
+          "images/jogger5.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger5.jpeg"
+        "image": "images/jogger5.jpeg",
+        "images": [
+          "images/jogger5.jpeg"
+        ]
       }
     ]
   },
@@ -1701,19 +2619,28 @@
     "createdAt": "2026-08-28",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger6.jpeg"
+        "image": "images/jogger6.jpeg",
+        "images": [
+          "images/jogger6.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger6.jpeg"
+        "image": "images/jogger6.jpeg",
+        "images": [
+          "images/jogger6.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger6.jpeg"
+        "image": "images/jogger6.jpeg",
+        "images": [
+          "images/jogger6.jpeg"
+        ]
       }
     ]
   },
@@ -1749,19 +2676,28 @@
     "createdAt": "2026-08-25",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger7.jpeg"
+        "image": "images/jogger7.jpeg",
+        "images": [
+          "images/jogger7.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger7.jpeg"
+        "image": "images/jogger7.jpeg",
+        "images": [
+          "images/jogger7.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger7.jpeg"
+        "image": "images/jogger7.jpeg",
+        "images": [
+          "images/jogger7.jpeg"
+        ]
       }
     ]
   },
@@ -1797,19 +2733,28 @@
     "createdAt": "2026-08-22",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger8.jpeg"
+        "image": "images/jogger8.jpeg",
+        "images": [
+          "images/jogger8.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger8.jpeg"
+        "image": "images/jogger8.jpeg",
+        "images": [
+          "images/jogger8.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger8.jpeg"
+        "image": "images/jogger8.jpeg",
+        "images": [
+          "images/jogger8.jpeg"
+        ]
       }
     ]
   },
@@ -1843,19 +2788,28 @@
     "createdAt": "2026-08-19",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger9.jpeg"
+        "image": "images/jogger9.jpeg",
+        "images": [
+          "images/jogger9.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger9.jpeg"
+        "image": "images/jogger9.jpeg",
+        "images": [
+          "images/jogger9.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger9.jpeg"
+        "image": "images/jogger9.jpeg",
+        "images": [
+          "images/jogger9.jpeg"
+        ]
       }
     ]
   },
@@ -1889,19 +2843,28 @@
     "createdAt": "2026-08-16",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger10.jpeg"
+        "image": "images/jogger10.jpeg",
+        "images": [
+          "images/jogger10.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger10.jpeg"
+        "image": "images/jogger10.jpeg",
+        "images": [
+          "images/jogger10.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger10.jpeg"
+        "image": "images/jogger10.jpeg",
+        "images": [
+          "images/jogger10.jpeg"
+        ]
       }
     ]
   },
@@ -1937,19 +2900,28 @@
     "createdAt": "2026-08-13",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger11.jpeg"
+        "image": "images/jogger11.jpeg",
+        "images": [
+          "images/jogger11.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger11.jpeg"
+        "image": "images/jogger11.jpeg",
+        "images": [
+          "images/jogger11.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger11.jpeg"
+        "image": "images/jogger11.jpeg",
+        "images": [
+          "images/jogger11.jpeg"
+        ]
       }
     ]
   },
@@ -1985,19 +2957,28 @@
     "createdAt": "2026-08-10",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger12.jpeg"
+        "image": "images/jogger12.jpeg",
+        "images": [
+          "images/jogger12.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger12.jpeg"
+        "image": "images/jogger12.jpeg",
+        "images": [
+          "images/jogger12.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger12.jpeg"
+        "image": "images/jogger12.jpeg",
+        "images": [
+          "images/jogger12.jpeg"
+        ]
       }
     ]
   },
@@ -2031,19 +3012,28 @@
     "createdAt": "2026-08-07",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger13.jpeg"
+        "image": "images/jogger13.jpeg",
+        "images": [
+          "images/jogger13.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger13.jpeg"
+        "image": "images/jogger13.jpeg",
+        "images": [
+          "images/jogger13.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger13.jpeg"
+        "image": "images/jogger13.jpeg",
+        "images": [
+          "images/jogger13.jpeg"
+        ]
       }
     ]
   },
@@ -2075,19 +3065,28 @@
     "createdAt": "2026-08-04",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger14.jpeg"
+        "image": "images/jogger14.jpeg",
+        "images": [
+          "images/jogger14.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger14.jpeg"
+        "image": "images/jogger14.jpeg",
+        "images": [
+          "images/jogger14.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger14.jpeg"
+        "image": "images/jogger14.jpeg",
+        "images": [
+          "images/jogger14.jpeg"
+        ]
       }
     ]
   },
@@ -2119,19 +3118,28 @@
     "createdAt": "2026-08-01",
     "material": "80% cotton, 20% polyester French terry",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Charcoal",
-        "image": "images/jogger15.jpeg"
+        "image": "images/jogger15.jpeg",
+        "images": [
+          "images/jogger15.jpeg"
+        ]
       },
       {
         "name": "Black",
-        "image": "images/jogger15.jpeg"
+        "image": "images/jogger15.jpeg",
+        "images": [
+          "images/jogger15.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/jogger15.jpeg"
+        "image": "images/jogger15.jpeg",
+        "images": [
+          "images/jogger15.jpeg"
+        ]
       }
     ]
   },
@@ -2168,15 +3176,21 @@
     "createdAt": "2026-09-11",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans1.jpeg"
+        "image": "images/jeans1.jpeg",
+        "images": [
+          "images/jeans1.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans1.jpeg"
+        "image": "images/jeans1.jpeg",
+        "images": [
+          "images/jeans1.jpeg"
+        ]
       }
     ]
   },
@@ -2213,15 +3227,21 @@
     "createdAt": "2026-09-08",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans2.jpeg"
+        "image": "images/jeans2.jpeg",
+        "images": [
+          "images/jeans2.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans2.jpeg"
+        "image": "images/jeans2.jpeg",
+        "images": [
+          "images/jeans2.jpeg"
+        ]
       }
     ]
   },
@@ -2258,15 +3278,21 @@
     "createdAt": "2026-09-05",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans3.jpeg"
+        "image": "images/jeans3.jpeg",
+        "images": [
+          "images/jeans3.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans3.jpeg"
+        "image": "images/jeans3.jpeg",
+        "images": [
+          "images/jeans3.jpeg"
+        ]
       }
     ]
   },
@@ -2300,15 +3326,21 @@
     "createdAt": "2026-09-02",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans4.jpeg"
+        "image": "images/jeans4.jpeg",
+        "images": [
+          "images/jeans4.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans4.jpeg"
+        "image": "images/jeans4.jpeg",
+        "images": [
+          "images/jeans4.jpeg"
+        ]
       }
     ]
   },
@@ -2342,15 +3374,21 @@
     "createdAt": "2026-08-30",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans5.jpeg"
+        "image": "images/jeans5.jpeg",
+        "images": [
+          "images/jeans5.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans5.jpeg"
+        "image": "images/jeans5.jpeg",
+        "images": [
+          "images/jeans5.jpeg"
+        ]
       }
     ]
   },
@@ -2386,15 +3424,21 @@
     "createdAt": "2026-08-27",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans6.jpeg"
+        "image": "images/jeans6.jpeg",
+        "images": [
+          "images/jeans6.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans6.jpeg"
+        "image": "images/jeans6.jpeg",
+        "images": [
+          "images/jeans6.jpeg"
+        ]
       }
     ]
   },
@@ -2429,15 +3473,21 @@
     "createdAt": "2026-08-24",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans7.jpeg"
+        "image": "images/jeans7.jpeg",
+        "images": [
+          "images/jeans7.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans7.jpeg"
+        "image": "images/jeans7.jpeg",
+        "images": [
+          "images/jeans7.jpeg"
+        ]
       }
     ]
   },
@@ -2472,15 +3522,21 @@
     "createdAt": "2026-08-21",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans8.jpeg"
+        "image": "images/jeans8.jpeg",
+        "images": [
+          "images/jeans8.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans8.jpeg"
+        "image": "images/jeans8.jpeg",
+        "images": [
+          "images/jeans8.jpeg"
+        ]
       }
     ]
   },
@@ -2513,15 +3569,21 @@
     "createdAt": "2026-08-18",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans9.jpeg"
+        "image": "images/jeans9.jpeg",
+        "images": [
+          "images/jeans9.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans9.jpeg"
+        "image": "images/jeans9.jpeg",
+        "images": [
+          "images/jeans9.jpeg"
+        ]
       }
     ]
   },
@@ -2554,15 +3616,21 @@
     "createdAt": "2026-08-15",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans10.jpeg"
+        "image": "images/jeans10.jpeg",
+        "images": [
+          "images/jeans10.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans10.jpeg"
+        "image": "images/jeans10.jpeg",
+        "images": [
+          "images/jeans10.jpeg"
+        ]
       }
     ]
   },
@@ -2597,15 +3665,21 @@
     "createdAt": "2026-08-12",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans11.jpeg"
+        "image": "images/jeans11.jpeg",
+        "images": [
+          "images/jeans11.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans11.jpeg"
+        "image": "images/jeans11.jpeg",
+        "images": [
+          "images/jeans11.jpeg"
+        ]
       }
     ]
   },
@@ -2640,15 +3714,21 @@
     "createdAt": "2026-08-09",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans12.jpeg"
+        "image": "images/jeans12.jpeg",
+        "images": [
+          "images/jeans12.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans12.jpeg"
+        "image": "images/jeans12.jpeg",
+        "images": [
+          "images/jeans12.jpeg"
+        ]
       }
     ]
   },
@@ -2681,15 +3761,21 @@
     "createdAt": "2026-08-06",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans13.jpeg"
+        "image": "images/jeans13.jpeg",
+        "images": [
+          "images/jeans13.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans13.jpeg"
+        "image": "images/jeans13.jpeg",
+        "images": [
+          "images/jeans13.jpeg"
+        ]
       }
     ]
   },
@@ -2720,15 +3806,21 @@
     "createdAt": "2026-08-03",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans14.jpeg"
+        "image": "images/jeans14.jpeg",
+        "images": [
+          "images/jeans14.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans14.jpeg"
+        "image": "images/jeans14.jpeg",
+        "images": [
+          "images/jeans14.jpeg"
+        ]
       }
     ]
   },
@@ -2759,29 +3851,38 @@
     "createdAt": "2026-07-31",
     "material": "99% cotton denim, 1% elastane",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Indigo",
-        "image": "images/jeans15.jpeg"
+        "image": "images/jeans15.jpeg",
+        "images": [
+          "images/jeans15.jpeg"
+        ]
       },
       {
         "name": "Washed Black",
-        "image": "images/jeans15.jpeg"
+        "image": "images/jeans15.jpeg",
+        "images": [
+          "images/jeans15.jpeg"
+        ]
       }
     ]
   },
   {
     "id": "hoodie1",
-    "name": "Cloud Fleece Hoodie",
+    "name": "AMROID HODDIE ZIPPER",
     "category": "winter-wear",
     "subcategory": "hoodies",
-    "image": "images/hoodie1.jpeg",
+    "image": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
     "images": [
-      "images/hoodie1.jpeg"
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE2.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE3.jpeg",
+      "images/ZIPPERDARKGREYREGULARCOTTONHODDIE4.jpeg"
     ],
-    "price": 1879,
-    "originalPrice": 2179,
+    "price": 1040,
+    "originalPrice": 1299,
     "sizes": [
       "S",
       "M",
@@ -2790,16 +3891,15 @@
       "XXL"
     ],
     "colors": [
-      "Stone",
-      "Charcoal",
-      "Olive"
+      "DARK GREY"
     ],
-    "stock": 24,
+    "stock": 4,
     "description": "A soft pullover layer with a roomy hood, ribbed cuffs and a kangaroo pocket. The relaxed shape leaves comfortable space for your favourite tee underneath.",
     "tags": [
       "main-index",
       "new-arrival",
       "product-image",
+      "tshirt-heading",
       "winter-wear-heading"
     ],
     "newArrival": true,
@@ -2809,18 +3909,32 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Stone",
-        "image": "images/hoodie1.jpeg"
-      },
-      {
-        "name": "Charcoal",
-        "image": "images/hoodie1.jpeg"
-      },
-      {
-        "name": "Olive",
-        "image": "images/hoodie1.jpeg"
+        "id": "colour-1",
+        "name": "DARK GREY",
+        "image": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+        "images": [
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE2.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE3.jpeg",
+          "images/ZIPPERDARKGREYREGULARCOTTONHODDIE4.jpeg"
+        ],
+        "price": 1040,
+        "originalPrice": 1299,
+        "discountPercent": 19,
+        "stockBySize": {
+          "S": 0,
+          "M": 1,
+          "L": 1,
+          "XL": 1,
+          "XXL": 1
+        },
+        "stock": 4
       }
-    ]
+    ],
+    "campaignImage": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 19
   },
   {
     "id": "hoodie2",
@@ -2856,19 +3970,28 @@
     "createdAt": "2026-09-07",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie2.jpeg"
+        "image": "images/hoodie2.jpeg",
+        "images": [
+          "images/hoodie2.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie2.jpeg"
+        "image": "images/hoodie2.jpeg",
+        "images": [
+          "images/hoodie2.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie2.jpeg"
+        "image": "images/hoodie2.jpeg",
+        "images": [
+          "images/hoodie2.jpeg"
+        ]
       }
     ]
   },
@@ -2906,19 +4029,28 @@
     "createdAt": "2026-09-04",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie3.jpeg"
+        "image": "images/hoodie3.jpeg",
+        "images": [
+          "images/hoodie3.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie3.jpeg"
+        "image": "images/hoodie3.jpeg",
+        "images": [
+          "images/hoodie3.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie3.jpeg"
+        "image": "images/hoodie3.jpeg",
+        "images": [
+          "images/hoodie3.jpeg"
+        ]
       }
     ]
   },
@@ -2953,19 +4085,28 @@
     "createdAt": "2026-09-01",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie4.jpeg"
+        "image": "images/hoodie4.jpeg",
+        "images": [
+          "images/hoodie4.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie4.jpeg"
+        "image": "images/hoodie4.jpeg",
+        "images": [
+          "images/hoodie4.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie4.jpeg"
+        "image": "images/hoodie4.jpeg",
+        "images": [
+          "images/hoodie4.jpeg"
+        ]
       }
     ]
   },
@@ -3000,19 +4141,28 @@
     "createdAt": "2026-08-29",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie5.jpeg"
+        "image": "images/hoodie5.jpeg",
+        "images": [
+          "images/hoodie5.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie5.jpeg"
+        "image": "images/hoodie5.jpeg",
+        "images": [
+          "images/hoodie5.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie5.jpeg"
+        "image": "images/hoodie5.jpeg",
+        "images": [
+          "images/hoodie5.jpeg"
+        ]
       }
     ]
   },
@@ -3049,19 +4199,28 @@
     "createdAt": "2026-08-26",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie6.jpeg"
+        "image": "images/hoodie6.jpeg",
+        "images": [
+          "images/hoodie6.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie6.jpeg"
+        "image": "images/hoodie6.jpeg",
+        "images": [
+          "images/hoodie6.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie6.jpeg"
+        "image": "images/hoodie6.jpeg",
+        "images": [
+          "images/hoodie6.jpeg"
+        ]
       }
     ]
   },
@@ -3097,19 +4256,28 @@
     "createdAt": "2026-08-23",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie7.jpeg"
+        "image": "images/hoodie7.jpeg",
+        "images": [
+          "images/hoodie7.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie7.jpeg"
+        "image": "images/hoodie7.jpeg",
+        "images": [
+          "images/hoodie7.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie7.jpeg"
+        "image": "images/hoodie7.jpeg",
+        "images": [
+          "images/hoodie7.jpeg"
+        ]
       }
     ]
   },
@@ -3145,19 +4313,28 @@
     "createdAt": "2026-08-20",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie8.jpeg"
+        "image": "images/hoodie8.jpeg",
+        "images": [
+          "images/hoodie8.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie8.jpeg"
+        "image": "images/hoodie8.jpeg",
+        "images": [
+          "images/hoodie8.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie8.jpeg"
+        "image": "images/hoodie8.jpeg",
+        "images": [
+          "images/hoodie8.jpeg"
+        ]
       }
     ]
   },
@@ -3191,19 +4368,28 @@
     "createdAt": "2026-08-17",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie9.jpeg"
+        "image": "images/hoodie9.jpeg",
+        "images": [
+          "images/hoodie9.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie9.jpeg"
+        "image": "images/hoodie9.jpeg",
+        "images": [
+          "images/hoodie9.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie9.jpeg"
+        "image": "images/hoodie9.jpeg",
+        "images": [
+          "images/hoodie9.jpeg"
+        ]
       }
     ]
   },
@@ -3237,19 +4423,28 @@
     "createdAt": "2026-08-14",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie10.jpeg"
+        "image": "images/hoodie10.jpeg",
+        "images": [
+          "images/hoodie10.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie10.jpeg"
+        "image": "images/hoodie10.jpeg",
+        "images": [
+          "images/hoodie10.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie10.jpeg"
+        "image": "images/hoodie10.jpeg",
+        "images": [
+          "images/hoodie10.jpeg"
+        ]
       }
     ]
   },
@@ -3285,19 +4480,28 @@
     "createdAt": "2026-08-11",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie11.jpeg"
+        "image": "images/hoodie11.jpeg",
+        "images": [
+          "images/hoodie11.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie11.jpeg"
+        "image": "images/hoodie11.jpeg",
+        "images": [
+          "images/hoodie11.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie11.jpeg"
+        "image": "images/hoodie11.jpeg",
+        "images": [
+          "images/hoodie11.jpeg"
+        ]
       }
     ]
   },
@@ -3333,19 +4537,28 @@
     "createdAt": "2026-08-08",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie12.jpeg"
+        "image": "images/hoodie12.jpeg",
+        "images": [
+          "images/hoodie12.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie12.jpeg"
+        "image": "images/hoodie12.jpeg",
+        "images": [
+          "images/hoodie12.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie12.jpeg"
+        "image": "images/hoodie12.jpeg",
+        "images": [
+          "images/hoodie12.jpeg"
+        ]
       }
     ]
   },
@@ -3379,19 +4592,28 @@
     "createdAt": "2026-08-05",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie13.jpeg"
+        "image": "images/hoodie13.jpeg",
+        "images": [
+          "images/hoodie13.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie13.jpeg"
+        "image": "images/hoodie13.jpeg",
+        "images": [
+          "images/hoodie13.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie13.jpeg"
+        "image": "images/hoodie13.jpeg",
+        "images": [
+          "images/hoodie13.jpeg"
+        ]
       }
     ]
   },
@@ -3423,19 +4645,28 @@
     "createdAt": "2026-08-02",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie14.jpeg"
+        "image": "images/hoodie14.jpeg",
+        "images": [
+          "images/hoodie14.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie14.jpeg"
+        "image": "images/hoodie14.jpeg",
+        "images": [
+          "images/hoodie14.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie14.jpeg"
+        "image": "images/hoodie14.jpeg",
+        "images": [
+          "images/hoodie14.jpeg"
+        ]
       }
     ]
   },
@@ -3467,33 +4698,53 @@
     "createdAt": "2026-07-30",
     "material": "80% cotton, 20% polyester brushed fleece, 320 GSM",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Stone",
-        "image": "images/hoodie15.jpeg"
+        "image": "images/hoodie15.jpeg",
+        "images": [
+          "images/hoodie15.jpeg"
+        ]
       },
       {
         "name": "Charcoal",
-        "image": "images/hoodie15.jpeg"
+        "image": "images/hoodie15.jpeg",
+        "images": [
+          "images/hoodie15.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/hoodie15.jpeg"
+        "image": "images/hoodie15.jpeg",
+        "images": [
+          "images/hoodie15.jpeg"
+        ]
       }
     ]
   },
   {
     "id": "jacket1",
-    "name": "Everyday Bomber Jacket",
+    "name": "TRACKING JACKET DUEL CHAIN",
     "category": "winter-wear",
     "subcategory": "jackets",
-    "image": "images/jacket1.jpeg",
+    "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
     "images": [
-      "images/jacket1.jpeg"
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET4.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET2.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET3.jpeg",
+      "images/TRACKINGBLACKREGULARPOLYSTERJACKET4.jpeg"
     ],
-    "price": 2799,
-    "originalPrice": 3279,
+    "price": 799,
+    "originalPrice": 999,
     "sizes": [
       "S",
       "M",
@@ -3502,14 +4753,17 @@
       "XXL"
     ],
     "colors": [
-      "Black",
-      "Olive"
+      "CHOCKLETE BROWN",
+      "OFF WHITE",
+      "BLACK"
     ],
-    "stock": 27,
+    "stock": 24,
     "description": "A clean zip-front bomber with a lightly structured silhouette, ribbed collar and practical side pockets. An understated outer layer for cooler days.",
     "tags": [
+      "main-index",
       "new-arrival",
       "product-image",
+      "tshirt-heading",
       "winter-wear-heading"
     ],
     "newArrival": true,
@@ -3519,14 +4773,76 @@
     "catalogueStatus": "ACTIVE",
     "colorVariants": [
       {
-        "name": "Black",
-        "image": "images/jacket1.jpeg"
+        "id": "colour-1",
+        "name": "CHOCKLETE BROWN",
+        "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+        "images": [
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET4.jpeg"
+        ],
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20,
+        "stockBySize": {
+          "S": 0,
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
+        },
+        "stock": 8
       },
       {
-        "name": "Olive",
-        "image": "images/jacket1.jpeg"
+        "id": "colour-2",
+        "name": "OFF WHITE",
+        "image": "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
+        "images": [
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGOFFWHITEREGULARPOLYSTERJACKET4.jpeg"
+        ],
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20,
+        "stockBySize": {
+          "S": 0,
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
+        },
+        "stock": 8
+      },
+      {
+        "id": "colour-3",
+        "name": "BLACK",
+        "image": "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
+        "images": [
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET1.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET2.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET3.jpeg",
+          "images/TRACKINGBLACKREGULARPOLYSTERJACKET4.jpeg"
+        ],
+        "price": 799,
+        "originalPrice": 999,
+        "discountPercent": 20,
+        "stockBySize": {
+          "S": 0,
+          "M": 2,
+          "L": 2,
+          "XL": 2,
+          "XXL": 2
+        },
+        "stock": 8
       }
-    ]
+    ],
+    "campaignImage": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
+    "inventorySchemaVersion": 1,
+    "pricingSchemaVersion": 1,
+    "discountPercent": 20
   },
   {
     "id": "jacket2",
@@ -3561,15 +4877,21 @@
     "createdAt": "2026-09-06",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket2.jpeg"
+        "image": "images/jacket2.jpeg",
+        "images": [
+          "images/jacket2.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket2.jpeg"
+        "image": "images/jacket2.jpeg",
+        "images": [
+          "images/jacket2.jpeg"
+        ]
       }
     ]
   },
@@ -3606,15 +4928,21 @@
     "createdAt": "2026-09-03",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket3.jpeg"
+        "image": "images/jacket3.jpeg",
+        "images": [
+          "images/jacket3.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket3.jpeg"
+        "image": "images/jacket3.jpeg",
+        "images": [
+          "images/jacket3.jpeg"
+        ]
       }
     ]
   },
@@ -3648,15 +4976,21 @@
     "createdAt": "2026-08-31",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket4.jpeg"
+        "image": "images/jacket4.jpeg",
+        "images": [
+          "images/jacket4.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket4.jpeg"
+        "image": "images/jacket4.jpeg",
+        "images": [
+          "images/jacket4.jpeg"
+        ]
       }
     ]
   },
@@ -3690,15 +5024,21 @@
     "createdAt": "2026-08-28",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket5.jpeg"
+        "image": "images/jacket5.jpeg",
+        "images": [
+          "images/jacket5.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket5.jpeg"
+        "image": "images/jacket5.jpeg",
+        "images": [
+          "images/jacket5.jpeg"
+        ]
       }
     ]
   },
@@ -3734,15 +5074,21 @@
     "createdAt": "2026-08-25",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket6.jpeg"
+        "image": "images/jacket6.jpeg",
+        "images": [
+          "images/jacket6.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket6.jpeg"
+        "image": "images/jacket6.jpeg",
+        "images": [
+          "images/jacket6.jpeg"
+        ]
       }
     ]
   },
@@ -3777,15 +5123,21 @@
     "createdAt": "2026-08-22",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket7.jpeg"
+        "image": "images/jacket7.jpeg",
+        "images": [
+          "images/jacket7.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket7.jpeg"
+        "image": "images/jacket7.jpeg",
+        "images": [
+          "images/jacket7.jpeg"
+        ]
       }
     ]
   },
@@ -3820,15 +5172,21 @@
     "createdAt": "2026-08-19",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket8.jpeg"
+        "image": "images/jacket8.jpeg",
+        "images": [
+          "images/jacket8.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket8.jpeg"
+        "image": "images/jacket8.jpeg",
+        "images": [
+          "images/jacket8.jpeg"
+        ]
       }
     ]
   },
@@ -3861,15 +5219,21 @@
     "createdAt": "2026-08-16",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket9.jpeg"
+        "image": "images/jacket9.jpeg",
+        "images": [
+          "images/jacket9.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket9.jpeg"
+        "image": "images/jacket9.jpeg",
+        "images": [
+          "images/jacket9.jpeg"
+        ]
       }
     ]
   },
@@ -3902,15 +5266,21 @@
     "createdAt": "2026-08-13",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket10.jpeg"
+        "image": "images/jacket10.jpeg",
+        "images": [
+          "images/jacket10.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket10.jpeg"
+        "image": "images/jacket10.jpeg",
+        "images": [
+          "images/jacket10.jpeg"
+        ]
       }
     ]
   },
@@ -3945,15 +5315,21 @@
     "createdAt": "2026-08-10",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket11.jpeg"
+        "image": "images/jacket11.jpeg",
+        "images": [
+          "images/jacket11.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket11.jpeg"
+        "image": "images/jacket11.jpeg",
+        "images": [
+          "images/jacket11.jpeg"
+        ]
       }
     ]
   },
@@ -3988,15 +5364,21 @@
     "createdAt": "2026-08-07",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket12.jpeg"
+        "image": "images/jacket12.jpeg",
+        "images": [
+          "images/jacket12.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket12.jpeg"
+        "image": "images/jacket12.jpeg",
+        "images": [
+          "images/jacket12.jpeg"
+        ]
       }
     ]
   },
@@ -4029,15 +5411,21 @@
     "createdAt": "2026-08-04",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket13.jpeg"
+        "image": "images/jacket13.jpeg",
+        "images": [
+          "images/jacket13.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket13.jpeg"
+        "image": "images/jacket13.jpeg",
+        "images": [
+          "images/jacket13.jpeg"
+        ]
       }
     ]
   },
@@ -4068,15 +5456,21 @@
     "createdAt": "2026-08-01",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket14.jpeg"
+        "image": "images/jacket14.jpeg",
+        "images": [
+          "images/jacket14.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket14.jpeg"
+        "image": "images/jacket14.jpeg",
+        "images": [
+          "images/jacket14.jpeg"
+        ]
       }
     ]
   },
@@ -4107,15 +5501,21 @@
     "createdAt": "2026-07-29",
     "material": "100% nylon outer; 100% polyester lining",
     "care": "Cold gentle wash with similar colours. Do not bleach. Air dry. Follow the garment care label.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Black",
-        "image": "images/jacket15.jpeg"
+        "image": "images/jacket15.jpeg",
+        "images": [
+          "images/jacket15.jpeg"
+        ]
       },
       {
         "name": "Olive",
-        "image": "images/jacket15.jpeg"
+        "image": "images/jacket15.jpeg",
+        "images": [
+          "images/jacket15.jpeg"
+        ]
       }
     ]
   },
@@ -4152,15 +5552,21 @@
     "createdAt": "2026-09-08",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt1.jpeg"
+        "image": "images/shirt1.jpeg",
+        "images": [
+          "images/shirt1.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt1.jpeg"
+        "image": "images/shirt1.jpeg",
+        "images": [
+          "images/shirt1.jpeg"
+        ]
       }
     ]
   },
@@ -4197,15 +5603,21 @@
     "createdAt": "2026-09-05",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt2.jpeg"
+        "image": "images/shirt2.jpeg",
+        "images": [
+          "images/shirt2.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt2.jpeg"
+        "image": "images/shirt2.jpeg",
+        "images": [
+          "images/shirt2.jpeg"
+        ]
       }
     ]
   },
@@ -4242,15 +5654,21 @@
     "createdAt": "2026-09-02",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt3.jpeg"
+        "image": "images/shirt3.jpeg",
+        "images": [
+          "images/shirt3.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt3.jpeg"
+        "image": "images/shirt3.jpeg",
+        "images": [
+          "images/shirt3.jpeg"
+        ]
       }
     ]
   },
@@ -4284,15 +5702,21 @@
     "createdAt": "2026-08-30",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt4.jpeg"
+        "image": "images/shirt4.jpeg",
+        "images": [
+          "images/shirt4.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt4.jpeg"
+        "image": "images/shirt4.jpeg",
+        "images": [
+          "images/shirt4.jpeg"
+        ]
       }
     ]
   },
@@ -4326,15 +5750,21 @@
     "createdAt": "2026-08-27",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt5.jpeg"
+        "image": "images/shirt5.jpeg",
+        "images": [
+          "images/shirt5.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt5.jpeg"
+        "image": "images/shirt5.jpeg",
+        "images": [
+          "images/shirt5.jpeg"
+        ]
       }
     ]
   },
@@ -4370,15 +5800,21 @@
     "createdAt": "2026-08-24",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt6.jpeg"
+        "image": "images/shirt6.jpeg",
+        "images": [
+          "images/shirt6.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt6.jpeg"
+        "image": "images/shirt6.jpeg",
+        "images": [
+          "images/shirt6.jpeg"
+        ]
       }
     ]
   },
@@ -4413,15 +5849,21 @@
     "createdAt": "2026-08-21",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt7.jpeg"
+        "image": "images/shirt7.jpeg",
+        "images": [
+          "images/shirt7.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt7.jpeg"
+        "image": "images/shirt7.jpeg",
+        "images": [
+          "images/shirt7.jpeg"
+        ]
       }
     ]
   },
@@ -4456,15 +5898,21 @@
     "createdAt": "2026-08-18",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt8.jpeg"
+        "image": "images/shirt8.jpeg",
+        "images": [
+          "images/shirt8.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt8.jpeg"
+        "image": "images/shirt8.jpeg",
+        "images": [
+          "images/shirt8.jpeg"
+        ]
       }
     ]
   },
@@ -4497,15 +5945,21 @@
     "createdAt": "2026-08-15",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt9.jpeg"
+        "image": "images/shirt9.jpeg",
+        "images": [
+          "images/shirt9.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt9.jpeg"
+        "image": "images/shirt9.jpeg",
+        "images": [
+          "images/shirt9.jpeg"
+        ]
       }
     ]
   },
@@ -4538,15 +5992,21 @@
     "createdAt": "2026-08-12",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt10.jpeg"
+        "image": "images/shirt10.jpeg",
+        "images": [
+          "images/shirt10.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt10.jpeg"
+        "image": "images/shirt10.jpeg",
+        "images": [
+          "images/shirt10.jpeg"
+        ]
       }
     ]
   },
@@ -4581,15 +6041,21 @@
     "createdAt": "2026-08-09",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt11.jpeg"
+        "image": "images/shirt11.jpeg",
+        "images": [
+          "images/shirt11.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt11.jpeg"
+        "image": "images/shirt11.jpeg",
+        "images": [
+          "images/shirt11.jpeg"
+        ]
       }
     ]
   },
@@ -4624,15 +6090,21 @@
     "createdAt": "2026-08-06",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt12.jpeg"
+        "image": "images/shirt12.jpeg",
+        "images": [
+          "images/shirt12.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt12.jpeg"
+        "image": "images/shirt12.jpeg",
+        "images": [
+          "images/shirt12.jpeg"
+        ]
       }
     ]
   },
@@ -4665,15 +6137,21 @@
     "createdAt": "2026-08-03",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt13.jpeg"
+        "image": "images/shirt13.jpeg",
+        "images": [
+          "images/shirt13.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt13.jpeg"
+        "image": "images/shirt13.jpeg",
+        "images": [
+          "images/shirt13.jpeg"
+        ]
       }
     ]
   },
@@ -4704,15 +6182,21 @@
     "createdAt": "2026-07-31",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt14.jpeg"
+        "image": "images/shirt14.jpeg",
+        "images": [
+          "images/shirt14.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt14.jpeg"
+        "image": "images/shirt14.jpeg",
+        "images": [
+          "images/shirt14.jpeg"
+        ]
       }
     ]
   },
@@ -4743,15 +6227,21 @@
     "createdAt": "2026-07-28",
     "material": "100% cotton woven fabric",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru Print",
-        "image": "images/shirt15.jpeg"
+        "image": "images/shirt15.jpeg",
+        "images": [
+          "images/shirt15.jpeg"
+        ]
       },
       {
         "name": "Black Print",
-        "image": "images/shirt15.jpeg"
+        "image": "images/shirt15.jpeg",
+        "images": [
+          "images/shirt15.jpeg"
+        ]
       }
     ]
   },
@@ -4790,19 +6280,28 @@
     "createdAt": "2026-09-07",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt16.jpeg"
+        "image": "images/shirt16.jpeg",
+        "images": [
+          "images/shirt16.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt16.jpeg"
+        "image": "images/shirt16.jpeg",
+        "images": [
+          "images/shirt16.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt16.jpeg"
+        "image": "images/shirt16.jpeg",
+        "images": [
+          "images/shirt16.jpeg"
+        ]
       }
     ]
   },
@@ -4840,19 +6339,28 @@
     "createdAt": "2026-09-04",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt17.jpeg"
+        "image": "images/shirt17.jpeg",
+        "images": [
+          "images/shirt17.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt17.jpeg"
+        "image": "images/shirt17.jpeg",
+        "images": [
+          "images/shirt17.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt17.jpeg"
+        "image": "images/shirt17.jpeg",
+        "images": [
+          "images/shirt17.jpeg"
+        ]
       }
     ]
   },
@@ -4890,19 +6398,28 @@
     "createdAt": "2026-09-01",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt18.jpeg"
+        "image": "images/shirt18.jpeg",
+        "images": [
+          "images/shirt18.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt18.jpeg"
+        "image": "images/shirt18.jpeg",
+        "images": [
+          "images/shirt18.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt18.jpeg"
+        "image": "images/shirt18.jpeg",
+        "images": [
+          "images/shirt18.jpeg"
+        ]
       }
     ]
   },
@@ -4937,19 +6454,28 @@
     "createdAt": "2026-08-29",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt19.jpeg"
+        "image": "images/shirt19.jpeg",
+        "images": [
+          "images/shirt19.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt19.jpeg"
+        "image": "images/shirt19.jpeg",
+        "images": [
+          "images/shirt19.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt19.jpeg"
+        "image": "images/shirt19.jpeg",
+        "images": [
+          "images/shirt19.jpeg"
+        ]
       }
     ]
   },
@@ -4984,19 +6510,28 @@
     "createdAt": "2026-08-26",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt20.jpeg"
+        "image": "images/shirt20.jpeg",
+        "images": [
+          "images/shirt20.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt20.jpeg"
+        "image": "images/shirt20.jpeg",
+        "images": [
+          "images/shirt20.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt20.jpeg"
+        "image": "images/shirt20.jpeg",
+        "images": [
+          "images/shirt20.jpeg"
+        ]
       }
     ]
   },
@@ -5033,19 +6568,28 @@
     "createdAt": "2026-08-23",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt21.jpeg"
+        "image": "images/shirt21.jpeg",
+        "images": [
+          "images/shirt21.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt21.jpeg"
+        "image": "images/shirt21.jpeg",
+        "images": [
+          "images/shirt21.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt21.jpeg"
+        "image": "images/shirt21.jpeg",
+        "images": [
+          "images/shirt21.jpeg"
+        ]
       }
     ]
   },
@@ -5081,19 +6625,28 @@
     "createdAt": "2026-08-20",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt22.jpeg"
+        "image": "images/shirt22.jpeg",
+        "images": [
+          "images/shirt22.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt22.jpeg"
+        "image": "images/shirt22.jpeg",
+        "images": [
+          "images/shirt22.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt22.jpeg"
+        "image": "images/shirt22.jpeg",
+        "images": [
+          "images/shirt22.jpeg"
+        ]
       }
     ]
   },
@@ -5129,19 +6682,28 @@
     "createdAt": "2026-08-17",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt23.jpeg"
+        "image": "images/shirt23.jpeg",
+        "images": [
+          "images/shirt23.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt23.jpeg"
+        "image": "images/shirt23.jpeg",
+        "images": [
+          "images/shirt23.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt23.jpeg"
+        "image": "images/shirt23.jpeg",
+        "images": [
+          "images/shirt23.jpeg"
+        ]
       }
     ]
   },
@@ -5175,19 +6737,28 @@
     "createdAt": "2026-08-14",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt24.jpeg"
+        "image": "images/shirt24.jpeg",
+        "images": [
+          "images/shirt24.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt24.jpeg"
+        "image": "images/shirt24.jpeg",
+        "images": [
+          "images/shirt24.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt24.jpeg"
+        "image": "images/shirt24.jpeg",
+        "images": [
+          "images/shirt24.jpeg"
+        ]
       }
     ]
   },
@@ -5221,19 +6792,28 @@
     "createdAt": "2026-08-11",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt25.jpeg"
+        "image": "images/shirt25.jpeg",
+        "images": [
+          "images/shirt25.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt25.jpeg"
+        "image": "images/shirt25.jpeg",
+        "images": [
+          "images/shirt25.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt25.jpeg"
+        "image": "images/shirt25.jpeg",
+        "images": [
+          "images/shirt25.jpeg"
+        ]
       }
     ]
   },
@@ -5269,19 +6849,28 @@
     "createdAt": "2026-08-08",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt26.jpeg"
+        "image": "images/shirt26.jpeg",
+        "images": [
+          "images/shirt26.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt26.jpeg"
+        "image": "images/shirt26.jpeg",
+        "images": [
+          "images/shirt26.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt26.jpeg"
+        "image": "images/shirt26.jpeg",
+        "images": [
+          "images/shirt26.jpeg"
+        ]
       }
     ]
   },
@@ -5317,19 +6906,28 @@
     "createdAt": "2026-08-05",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt27.jpeg"
+        "image": "images/shirt27.jpeg",
+        "images": [
+          "images/shirt27.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt27.jpeg"
+        "image": "images/shirt27.jpeg",
+        "images": [
+          "images/shirt27.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt27.jpeg"
+        "image": "images/shirt27.jpeg",
+        "images": [
+          "images/shirt27.jpeg"
+        ]
       }
     ]
   },
@@ -5363,19 +6961,28 @@
     "createdAt": "2026-08-02",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt28.jpeg"
+        "image": "images/shirt28.jpeg",
+        "images": [
+          "images/shirt28.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt28.jpeg"
+        "image": "images/shirt28.jpeg",
+        "images": [
+          "images/shirt28.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt28.jpeg"
+        "image": "images/shirt28.jpeg",
+        "images": [
+          "images/shirt28.jpeg"
+        ]
       }
     ]
   },
@@ -5407,19 +7014,28 @@
     "createdAt": "2026-07-30",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt29.jpeg"
+        "image": "images/shirt29.jpeg",
+        "images": [
+          "images/shirt29.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt29.jpeg"
+        "image": "images/shirt29.jpeg",
+        "images": [
+          "images/shirt29.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt29.jpeg"
+        "image": "images/shirt29.jpeg",
+        "images": [
+          "images/shirt29.jpeg"
+        ]
       }
     ]
   },
@@ -5451,19 +7067,28 @@
     "createdAt": "2026-07-27",
     "material": "55% linen, 45% cotton",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Ecru",
-        "image": "images/shirt30.jpeg"
+        "image": "images/shirt30.jpeg",
+        "images": [
+          "images/shirt30.jpeg"
+        ]
       },
       {
         "name": "Stone",
-        "image": "images/shirt30.jpeg"
+        "image": "images/shirt30.jpeg",
+        "images": [
+          "images/shirt30.jpeg"
+        ]
       },
       {
         "name": "Sky Blue",
-        "image": "images/shirt30.jpeg"
+        "image": "images/shirt30.jpeg",
+        "images": [
+          "images/shirt30.jpeg"
+        ]
       }
     ]
   },
@@ -5500,15 +7125,21 @@
     "createdAt": "2026-09-06",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt31.jpeg"
+        "image": "images/shirt31.jpeg",
+        "images": [
+          "images/shirt31.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt31.jpeg"
+        "image": "images/shirt31.jpeg",
+        "images": [
+          "images/shirt31.jpeg"
+        ]
       }
     ]
   },
@@ -5545,15 +7176,21 @@
     "createdAt": "2026-09-03",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt32.jpeg"
+        "image": "images/shirt32.jpeg",
+        "images": [
+          "images/shirt32.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt32.jpeg"
+        "image": "images/shirt32.jpeg",
+        "images": [
+          "images/shirt32.jpeg"
+        ]
       }
     ]
   },
@@ -5590,15 +7227,21 @@
     "createdAt": "2026-08-31",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt33.jpeg"
+        "image": "images/shirt33.jpeg",
+        "images": [
+          "images/shirt33.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt33.jpeg"
+        "image": "images/shirt33.jpeg",
+        "images": [
+          "images/shirt33.jpeg"
+        ]
       }
     ]
   },
@@ -5632,15 +7275,21 @@
     "createdAt": "2026-08-28",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt34.jpeg"
+        "image": "images/shirt34.jpeg",
+        "images": [
+          "images/shirt34.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt34.jpeg"
+        "image": "images/shirt34.jpeg",
+        "images": [
+          "images/shirt34.jpeg"
+        ]
       }
     ]
   },
@@ -5674,15 +7323,21 @@
     "createdAt": "2026-08-25",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt35.jpeg"
+        "image": "images/shirt35.jpeg",
+        "images": [
+          "images/shirt35.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt35.jpeg"
+        "image": "images/shirt35.jpeg",
+        "images": [
+          "images/shirt35.jpeg"
+        ]
       }
     ]
   },
@@ -5718,15 +7373,21 @@
     "createdAt": "2026-08-22",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt36.jpeg"
+        "image": "images/shirt36.jpeg",
+        "images": [
+          "images/shirt36.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt36.jpeg"
+        "image": "images/shirt36.jpeg",
+        "images": [
+          "images/shirt36.jpeg"
+        ]
       }
     ]
   },
@@ -5761,15 +7422,21 @@
     "createdAt": "2026-08-19",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt37.jpeg"
+        "image": "images/shirt37.jpeg",
+        "images": [
+          "images/shirt37.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt37.jpeg"
+        "image": "images/shirt37.jpeg",
+        "images": [
+          "images/shirt37.jpeg"
+        ]
       }
     ]
   },
@@ -5804,15 +7471,21 @@
     "createdAt": "2026-08-16",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt38.jpeg"
+        "image": "images/shirt38.jpeg",
+        "images": [
+          "images/shirt38.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt38.jpeg"
+        "image": "images/shirt38.jpeg",
+        "images": [
+          "images/shirt38.jpeg"
+        ]
       }
     ]
   },
@@ -5845,15 +7518,21 @@
     "createdAt": "2026-08-13",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt39.jpeg"
+        "image": "images/shirt39.jpeg",
+        "images": [
+          "images/shirt39.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt39.jpeg"
+        "image": "images/shirt39.jpeg",
+        "images": [
+          "images/shirt39.jpeg"
+        ]
       }
     ]
   },
@@ -5886,15 +7565,21 @@
     "createdAt": "2026-08-10",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt40.jpeg"
+        "image": "images/shirt40.jpeg",
+        "images": [
+          "images/shirt40.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt40.jpeg"
+        "image": "images/shirt40.jpeg",
+        "images": [
+          "images/shirt40.jpeg"
+        ]
       }
     ]
   },
@@ -5929,15 +7614,21 @@
     "createdAt": "2026-08-07",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt41.jpeg"
+        "image": "images/shirt41.jpeg",
+        "images": [
+          "images/shirt41.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt41.jpeg"
+        "image": "images/shirt41.jpeg",
+        "images": [
+          "images/shirt41.jpeg"
+        ]
       }
     ]
   },
@@ -5972,15 +7663,21 @@
     "createdAt": "2026-08-04",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt42.jpeg"
+        "image": "images/shirt42.jpeg",
+        "images": [
+          "images/shirt42.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt42.jpeg"
+        "image": "images/shirt42.jpeg",
+        "images": [
+          "images/shirt42.jpeg"
+        ]
       }
     ]
   },
@@ -6013,15 +7710,21 @@
     "createdAt": "2026-08-01",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt43.jpeg"
+        "image": "images/shirt43.jpeg",
+        "images": [
+          "images/shirt43.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt43.jpeg"
+        "image": "images/shirt43.jpeg",
+        "images": [
+          "images/shirt43.jpeg"
+        ]
       }
     ]
   },
@@ -6052,15 +7755,21 @@
     "createdAt": "2026-07-29",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt44.jpeg"
+        "image": "images/shirt44.jpeg",
+        "images": [
+          "images/shirt44.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt44.jpeg"
+        "image": "images/shirt44.jpeg",
+        "images": [
+          "images/shirt44.jpeg"
+        ]
       }
     ]
   },
@@ -6091,15 +7800,21 @@
     "createdAt": "2026-07-26",
     "material": "100% cotton poplin",
     "care": "Machine wash cold with similar colours. Wash inside out. Do not bleach. Line dry in shade. Cool iron if needed.",
-    "catalogueStatus": "ACTIVE",
+    "catalogueStatus": "INACTIVE",
     "colorVariants": [
       {
         "name": "Sky Blue",
-        "image": "images/shirt45.jpeg"
+        "image": "images/shirt45.jpeg",
+        "images": [
+          "images/shirt45.jpeg"
+        ]
       },
       {
         "name": "Ecru",
-        "image": "images/shirt45.jpeg"
+        "image": "images/shirt45.jpeg",
+        "images": [
+          "images/shirt45.jpeg"
+        ]
       }
     ]
   }
