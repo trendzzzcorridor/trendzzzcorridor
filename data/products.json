@@ -1,7 +1,7 @@
 [
   {
     "id": "tshirt1",
-    "name": "HORSE",
+    "name": "OVERSIZED HORSE BACK PRINT T-SHIRT",
     "category": "tshirt",
     "subcategory": "relaxed",
     "image": "images/HORSEREDDROPSHOULDERREGULARTSHIRT1.jpeg",
@@ -396,7 +396,7 @@
   },
   {
     "id": "tshirt6",
-    "name": "TOKYO",
+    "name": "OVERSIZED TOKYO BACKPRINT T-SHIRT",
     "category": "tshirt",
     "subcategory": "relaxed",
     "image": "images/TOKYOBLACKDROPSHOULDEROVERSIZEDTSHIRT1.jpeg",
@@ -3871,7 +3871,7 @@
   },
   {
     "id": "hoodie1",
-    "name": "ZIPPER",
+    "name": "AMROID HODDIE ZIPPER",
     "category": "winter-wear",
     "subcategory": "hoodies",
     "image": "images/ZIPPERDARKGREYREGULARCOTTONHODDIE1.jpeg",
@@ -4725,7 +4725,7 @@
   },
   {
     "id": "jacket1",
-    "name": "JACKET",
+    "name": "TRACKING JACKET DUEL CHAIN",
     "category": "winter-wear",
     "subcategory": "jackets",
     "image": "images/TRACKINGCHOCKLETEBROWNREGULARPOLYSTERJACKET1.jpeg",
