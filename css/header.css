@@ -270,3 +270,7 @@
   }
 
 }
+
+/* Keep the expanded main menu inside the available desktop width. */
+.desktop-navigation{flex-wrap:wrap;column-gap:clamp(15px,2.8vw,39px);row-gap:10px}
+.desktop-navigation a[aria-current=page],.sidebar-links a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}

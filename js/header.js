@@ -16,19 +16,20 @@ async function loadHeader() {
     try { const [products,settings]=await Promise.all([getProducts(),getDisplaySettings()]); applyCategoryNavigation(container,products,settings); } catch(error) { console.warn('Category navigation unavailable',error); }
     updateCartBadge();
     container.querySelector('.cart-icon')?.addEventListener('click', async event => { event.preventDefault(); await requireCustomer(() => { location.href = 'cart.html'; }); });
-    const currentPage = location.pathname.split('/').pop() || 'index.html';
-    container.querySelectorAll('.desktop-navigation a').forEach(link => {
-      if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
+    const currentPage = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace(/\.html$/i,'');
+    container.querySelectorAll('.desktop-navigation a,.sidebar-links a').forEach(link => {
+      const href=link.getAttribute('href');
+      if (href && !href.includes('?') && href.replace(/\.html$/i,'') === currentPage) link.setAttribute('aria-current', 'page');
     });
   } catch {
-    container.innerHTML = '<nav class="header-main" aria-label="Basic navigation"><a href="product.html">Catalogue</a><a class="brand-name" href="index.html">Trendzzz Corridor</a><a href="cart.html">Bag</a></nav><p class="notice">The full menu could not load. Please refresh to try again.</p>';
+    container.innerHTML = '<nav class="header-main" aria-label="Basic navigation"><a href="product.html">Catalogue</a><a class="brand-name" href="index.html">Trendzzz Corridor</a><a href="cart.html">Bag</a></nav><nav class="policy-navigation" aria-label="Store information"><a href="privacy-policy.html">Our Policy</a><a href="about-us.html">About Us</a></nav><p class="notice">The full menu could not load. Please refresh to try again.</p>';
   }
 }
 function applyCategoryNavigation(container,products,settings) {
   const active=Object.entries(categoryConfig).filter(([key])=>products.some(p=>p.category===key));
   const pending=Object.entries(categoryConfig).filter(([key])=>!products.some(p=>p.category===key));
   const nav=container.querySelector('.desktop-navigation');
-  if(nav)nav.innerHTML='<a href="product.html?new=1">New arrivals <span class="new-dot" aria-hidden="true"></span></a>'+active.map(([,c])=>'<a href="'+c.page+'">'+escapeHTML(c.label)+'</a>').join('')+'<a href="product.html">The catalogue</a>';
+  if(nav)nav.innerHTML='<a href="product.html?new=1">New arrivals <span class="new-dot" aria-hidden="true"></span></a>'+active.map(([,c])=>'<a href="'+c.page+'">'+escapeHTML(c.label)+'</a>').join('')+'<a href="product.html">The catalogue</a><a href="privacy-policy.html">Our Policy</a><a href="about-us.html">About Us</a>';
   const sidebar=container.querySelector('#sidebar-collections');
   if(sidebar)sidebar.innerHTML=active.map(([key,c])=>'<div class="sidebar-category"><a href="'+c.page+'">'+escapeHTML(c.label)+'</a><div>'+c.subcategories.filter(sub=>products.some(p=>p.category===key&&p.subcategory===sub.id)).map(sub=>'<a href="'+c.page+'#'+sub.id+'">'+escapeHTML(sub.label)+'</a>').join('')+'</div></div>').join('')+(settings.SHOW_EMPTY_CATEGORIES==='COMING_SOON'?pending.map(([,c])=>'<div class="sidebar-category"><a href="'+c.page+'">'+escapeHTML(c.label)+' — Coming soon</a></div>').join(''):'');
   const footer=document.querySelector('[aria-label="Footer collections"]');
@@ -37,7 +38,7 @@ function applyCategoryNavigation(container,products,settings) {
 function loadFooter() {
   const container = document.querySelector('#site-footer');
   if (!container) return;
-  container.innerHTML = `<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html">Trendzzz Corridor</a><p class="footer-tagline">Wear the mood, Own the moment</p><p class="footer-demo">Everyday clothing with your own point of view.</p></div><div><h2 class="footer-heading">The collection</h2><nav class="footer-links" aria-label="Footer collections"><a href="product.html">Explore the collection</a></nav></div><div><h2 class="footer-heading">Here to help</h2><nav class="footer-links" aria-label="Footer help"><a href="my-account.html">My account</a><a href="cart.html">Shopping bag</a><a href="privacy-policy.html">Privacy policy</a></nav></div><div><h2 class="footer-heading">The world of Trendzzz Corridor</h2><nav class="footer-links" aria-label="Footer brand"><a href="product.html">Explore the catalogue</a></nav></div></div><div class="footer-bottom"><span>© ${escapeHTML(new Date().getFullYear())} Trendzzz Corridor · Clothing collection</span></div></footer>`;
+  container.innerHTML = `<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html">Trendzzz Corridor</a><p class="footer-tagline">Wear the mood, Own the moment</p><p class="footer-demo">Everyday clothing with your own point of view.</p></div><div><h2 class="footer-heading">The collection</h2><nav class="footer-links" aria-label="Footer collections"><a href="product.html">Explore the collection</a></nav></div><div><h2 class="footer-heading">Here to help</h2><nav class="footer-links" aria-label="Footer help"><a href="my-account.html">My account</a><a href="cart.html">Shopping bag</a><a href="privacy-policy.html">Our Policy</a></nav></div><div><h2 class="footer-heading">The world of Trendzzz Corridor</h2><nav class="footer-links" aria-label="Footer brand"><a href="product.html">Explore the catalogue</a><a href="about-us.html">About Us</a></nav></div></div><div class="footer-bottom"><span>© ${escapeHTML(new Date().getFullYear())} Trendzzz Corridor · Clothing collection</span></div></footer>`;
 }
 // ==================== SHARED HEADER AND FOOTER LOADING END ====================
 

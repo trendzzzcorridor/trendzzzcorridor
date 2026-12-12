@@ -1,0 +1,8 @@
+# Policy and About Us — development review
+
+- The policy page retains privacy-policy.html, with label Our Policy. Five sections are in the supplied order, each with a native disclosure and responsive 8/6 line preview.
+- User-supplied terms contain conflicting 7-day returns versus damaged-only returns, and ₹99 each versus ₹250 exchange shipping. Both are retained as development draft provisions; a visible draft notice identifies the conflict. Do not promote the draft to production until the owner resolves the conflict and reviews consumer rights, cancellation, refund and disclosure requirements.
+- The copied Fuse/Shopify identity was replaced with the actual brand, Cloudflare, Firebase and WhatsApp checkout. Automatic order emails, security questions and Shopify cookie references were removed because they do not match the current workflow. COD, coupons, checks and pre-orders are conditional; confirm availability before launch. Bangalore dispatch location was omitted pending confirmation. Shipping estimates, processing times, support hours and holiday schedule were retained as supplied; verify before production.
+- Confirm legal operator name/address and any applicable grievance contact, current data processing/retention/marketing practices, and policy effective date before production. This is a development draft, not a legal compliance certification.
+- All policy emails use support@Trendzzzcorridor.com.
+- Upload the actual portraits to images/webphoto/tarundhurve.jpeg and images/webphoto/kashyaksahu.jpeg. Initials display if absent. Tarun's filename was chosen to match the requested naming convention. Roles follow the supplied reference; only Kashyak's phone was present in the supplied team cards.
